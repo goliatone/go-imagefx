@@ -1,0 +1,5 @@
+{
+ "inherits": ["wasm-unknown"],
+ "ldflags": ["--max-memory=536870912"],
+ "default-stack-size": 65536
+}

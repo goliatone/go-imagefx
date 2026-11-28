@@ -1,0 +1,58 @@
+[
+  {
+    "name": "tiff-orientation-5.tiff",
+    "legacySize": [
+      33,
+      19
+    ],
+    "legacyPixelSHA256": "7b8bf32394cf5fdd08757aaf7009908c9f8c82cebdc89eff6064bdeca57515ad",
+    "expectedSize": [
+      19,
+      33
+    ],
+    "expectedPixelSHA256": "c5abc82d82aaa8088ad130f7dc30702f0cfe5652919582b0005e29c51b85e9d4",
+    "reason": "Pillow 13 raw RGBA TIFF mmap path misinterprets EXIF-swapped dimensions; explicit source-coordinate transpose is the orientation contract. This supplemental input is not a T02 frozen artifact."
+  },
+  {
+    "name": "tiff-orientation-6.tiff",
+    "legacySize": [
+      33,
+      19
+    ],
+    "legacyPixelSHA256": "87fa1daf80d3ad14746796c20247029ede0e80cb971559f3aa465f0b6f572b6b",
+    "expectedSize": [
+      19,
+      33
+    ],
+    "expectedPixelSHA256": "2d879aabd34f41b9d974556a4218fe82b0befcb6b6cd58ff16fd2aa675ee7bff",
+    "reason": "Pillow 13 raw RGBA TIFF mmap path misinterprets EXIF-swapped dimensions; explicit source-coordinate transpose is the orientation contract. This supplemental input is not a T02 frozen artifact."
+  },
+  {
+    "name": "tiff-orientation-7.tiff",
+    "legacySize": [
+      33,
+      19
+    ],
+    "legacyPixelSHA256": "d0cda8f0c34b984b08fc804ade3067ffbcabac43d7c040220f9ebde2812cd82d",
+    "expectedSize": [
+      19,
+      33
+    ],
+    "expectedPixelSHA256": "5284f9ae78a98a5ae880e3ad396877d954e0d08dc99095db971172e549e046b8",
+    "reason": "Pillow 13 raw RGBA TIFF mmap path misinterprets EXIF-swapped dimensions; explicit source-coordinate transpose is the orientation contract. This supplemental input is not a T02 frozen artifact."
+  },
+  {
+    "name": "tiff-orientation-8.tiff",
+    "legacySize": [
+      33,
+      19
+    ],
+    "legacyPixelSHA256": "5b8f9a9fea8018b3c4a1d70234142fb734c21e3480d347a2d3491532224eed85",
+    "expectedSize": [
+      19,
+      33
+    ],
+    "expectedPixelSHA256": "d2898d2266c9bf8267a02015ea6722390e895224b7d512df84b247781c44d715",
+    "reason": "Pillow 13 raw RGBA TIFF mmap path misinterprets EXIF-swapped dimensions; explicit source-coordinate transpose is the orientation contract. This supplemental input is not a T02 frozen artifact."
+  }
+]

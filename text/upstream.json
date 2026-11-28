@@ -1,0 +1,8 @@
+{
+  "source": "https://github.com/python-pillow/Pillow",
+  "tag": "13.0.0",
+  "adaptedFrom": {
+    "src/_imagingft.c": "0149f17db673a5a13a1619c74c2675781896e66f1ab6132f90088548fbfebf82"
+  },
+  "implementation": "native.c adapts basic layout, metrics and monochrome bitmap arithmetic; font bytes and product policy are caller-owned"
+}

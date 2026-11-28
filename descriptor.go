@@ -1,0 +1,54 @@
+package imagefx
+
+import "fmt"
+
+type Locality uint32
+
+const (
+	Point        Locality = 1
+	Scanline     Locality = 2
+	Neighborhood Locality = 3
+	WholeFrame   Locality = 4
+)
+
+type Parameter struct {
+	Name     string
+	Min, Max float64
+	Integer  bool
+}
+
+// Descriptor describes a reusable kernel, not a Studio plugin or print schedule.
+type Descriptor struct {
+	ID            uint32
+	Version       uint32
+	Name          string
+	Input, Output Format
+	Locality      Locality
+	Parameters    []Parameter
+}
+
+const (
+	Posterize      uint32 = 1
+	FloydSteinberg uint32 = 2
+)
+
+// Descriptors returns independent metadata. No application alias/default is stored.
+func Descriptors() []Descriptor {
+	return append([]Descriptor{
+		{Posterize, 1, "posterize", Gray8, Gray8, Point, []Parameter{{"levels", 2, 16, true}}},
+		{FloydSteinberg, 1, "floyd-steinberg", Transmission8, Transmission1, Scanline, []Parameter{{"grainMm", .05, 2, false}}},
+	}, catalogDescriptors()...)
+}
+func Describe(id, version uint32) (Descriptor, error) {
+	for _, d := range Descriptors() {
+		if d.ID == id && d.Version == version {
+			return d, nil
+		}
+	}
+	return Descriptor{}, fmt.Errorf("%w: operation %d version %d", ErrUnsupported, id, version)
+}
+
+type Operation struct {
+	ID, Version uint32
+	Parameters  []float64
+}

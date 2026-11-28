@@ -1,0 +1,6 @@
+Aileron Regular, limited character subset embedded by Pillow 13.0.0 ImageFont.py.
+Source: https://github.com/python-pillow/Pillow/blob/13.0.0/src/PIL/ImageFont.py
+Original font: https://dotcolon.net/fonts/aileron
+The embedded font's copyright name record states: "No Rights Reserved."
+The bytes are unchanged from the frozen reference's ImageFont.load_default(size=12).
+Application-owned print font; the reusable text package accepts caller-owned fonts.

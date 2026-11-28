@@ -1,0 +1,35 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd "$(dirname "$0")"
+version:get() { cat .version; }
+version:bump() {
+  local level=${1:-patch} major minor patch
+  IFS=. read -r major minor patch < .version
+  [[ $major =~ ^[0-9]+$ && $minor =~ ^[0-9]+$ && $patch =~ ^[0-9]+$ ]] || { echo 'Invalid .version' >&2; return 1; }
+  case "$level" in patch) ((patch+=1));; minor) ((minor+=1)); patch=0;; major) ((major+=1)); minor=0; patch=0;; *) echo 'Use patch, minor, or major' >&2; return 1;; esac
+  printf '%s.%s.%s\n' "$major" "$minor" "$patch"
+}
+release() {
+  local level=${1:-patch} tag branch
+  command -v git-cliff >/dev/null || { echo 'Install git-cliff first' >&2; return 1; }
+  git rev-parse --is-inside-work-tree >/dev/null
+  [[ -z $(git status --porcelain) ]] || { echo 'Commit all changes before releasing' >&2; return 1; }
+  [[ -z $(go mod edit -json | grep '"Replace"' || true) ]] || { echo 'Remove local module replacements before releasing' >&2; return 1; }
+  branch=$(git symbolic-ref --quiet --short HEAD) || { echo 'A branch is required' >&2; return 1; }
+  git remote get-url origin >/dev/null
+  tag="v$(version:bump "$level")"
+  git rev-parse -q --verify "refs/tags/$tag" >/dev/null && { echo "Tag $tag already exists" >&2; return 1; }
+  go test ./...
+  git cliff --tag "$tag" --output CHANGELOG.md
+  printf '%s\n' "${tag#v}" > .version
+  git add .version CHANGELOG.md
+  git commit -m "chore: release $tag"
+  git tag -a "$tag" -m "Release $tag"
+  git push origin "$branch"
+  git push origin "$tag"
+}
+case "${1:-help}" in
+  version:get|version:bump|release) task=$1; shift; "$task" "$@";;
+  help|-h|--help) echo 'Usage: ./taskfile {version:get|version:bump [patch|minor|major]|release [patch|minor|major]}' ;;
+  *) echo "Unknown task: $1" >&2; exit 2;;
+esac

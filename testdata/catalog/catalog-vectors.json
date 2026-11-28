@@ -1,0 +1,7151 @@
+{
+  "baseline": "cf98364858693073e0d8c63bf05a56a383c4a028",
+  "cases": [
+    {
+      "name": "frozen-adaptive-threshold",
+      "plugin": "studio.adaptive-threshold",
+      "request": "frozen-adaptive-threshold.request.bin",
+      "response": "frozen-adaptive-threshold.response.bin",
+      "requestSHA256": "da4350670ebfb48637eaacf2787fc0692b75c009cf1718dd70a8b8988a3a1b02",
+      "responseSHA256": "312b33b13fbf0ce4c76095ad3f0d279b3cf0be5d3b77e490ba37decf164fca5a",
+      "instance": {
+        "implementationVersion": "1.0.0",
+        "instanceId": "baseline",
+        "params": {
+          "bias": 8,
+          "invert": false,
+          "radiusMm": 1
+        },
+        "plugin": "studio.adaptive-threshold",
+        "schemaVersion": 1
+      },
+      "context": {
+        "dpi": 300,
+        "widthMm": 5.418666666666667,
+        "heightMm": 4.063999999999999,
+        "origin": [
+          0,
+          0
+        ],
+        "seed": 137,
+        "durations": [
+          60.0,
+          120.0,
+          180.0
+        ]
+      },
+      "film": {
+        "index": 1,
+        "phaseEnd": 1.0,
+        "phaseStart": 0.0,
+        "seconds": 360.0
+      }
+    },
+    {
+      "name": "frozen-color-screen",
+      "plugin": "studio.color-screen",
+      "request": "frozen-color-screen.request.bin",
+      "response": "frozen-color-screen.response.bin",
+      "requestSHA256": "c446e735f27831f3859e3905a0797d6afca61f05cc79d491e20180729f86f64e",
+      "responseSHA256": "d2c5d6cd633dad0811c90a943a8959bd047603f33d44e3bdae5063125ccd78d0",
+      "instance": {
+        "implementationVersion": "1.0.0",
+        "instanceId": "baseline",
+        "params": {
+          "angle": 15,
+          "lpi": 20,
+          "pattern": "dots"
+        },
+        "plugin": "studio.color-screen",
+        "schemaVersion": 1
+      },
+      "context": {
+        "dpi": 300,
+        "widthMm": 5.418666666666667,
+        "heightMm": 4.063999999999999,
+        "origin": [
+          0,
+          0
+        ],
+        "seed": 137,
+        "durations": [
+          60.0,
+          120.0,
+          180.0
+        ]
+      },
+      "film": {
+        "index": 1,
+        "phaseEnd": 1.0,
+        "phaseStart": 0.0,
+        "seconds": 360.0
+      }
+    },
+    {
+      "name": "frozen-contour",
+      "plugin": "studio.contour",
+      "request": "frozen-contour.request.bin",
+      "response": "frozen-contour.response.bin",
+      "requestSHA256": "7ce8b060983cf9d5772e3b79de1e48aed368798b936629e80eeac311a30e5eed",
+      "responseSHA256": "70d9b739b13b9c0eadac8205a3efb8b3be5fc01cd57d315d750dbc50853265ec",
+      "instance": {
+        "implementationVersion": "1.0.0",
+        "instanceId": "baseline",
+        "params": {
+          "invert": false,
+          "threshold": 32,
+          "widthMm": 0.2
+        },
+        "plugin": "studio.contour",
+        "schemaVersion": 1
+      },
+      "context": {
+        "dpi": 300,
+        "widthMm": 5.418666666666667,
+        "heightMm": 4.063999999999999,
+        "origin": [
+          0,
+          0
+        ],
+        "seed": 137,
+        "durations": [
+          60.0,
+          120.0,
+          180.0
+        ]
+      },
+      "film": {}
+    },
+    {
+      "name": "frozen-cumulative-halftone-0",
+      "plugin": "studio.cumulative-halftone",
+      "request": "frozen-cumulative-halftone-0.request.bin",
+      "response": "frozen-cumulative-halftone-0.response.bin",
+      "requestSHA256": "46ea5e1083a5466dbd005cbb071223b01cf07ac58ca2c1b8202832419d91af95",
+      "responseSHA256": "755fc6c7f64a7ad762d6894c13815e70f3ae2273ad7e69f7b4e5480727fcfcdf",
+      "instance": {
+        "implementationVersion": "1.0.0",
+        "instanceId": "baseline",
+        "params": {
+          "lpi": 15
+        },
+        "plugin": "studio.cumulative-halftone",
+        "schemaVersion": 1
+      },
+      "context": {
+        "dpi": 300,
+        "widthMm": 5.418666666666667,
+        "heightMm": 4.063999999999999,
+        "origin": [
+          0,
+          0
+        ],
+        "seed": 137,
+        "durations": [
+          60.0,
+          120.0,
+          180.0
+        ]
+      },
+      "film": {
+        "index": 1,
+        "phaseEnd": 0.16666666666666666,
+        "phaseStart": 0.0,
+        "seconds": 60.0
+      }
+    },
+    {
+      "name": "frozen-cumulative-halftone-1",
+      "plugin": "studio.cumulative-halftone",
+      "request": "frozen-cumulative-halftone-1.request.bin",
+      "response": "frozen-cumulative-halftone-1.response.bin",
+      "requestSHA256": "14e0a7a13707cbfb02e9e109770eacc5f7375e6d69590b435cfa9e21d20616b1",
+      "responseSHA256": "49c4d1797a6806cbb4164b001836ad1581e5e585127febf6a741a618749f1289",
+      "instance": {
+        "implementationVersion": "1.0.0",
+        "instanceId": "baseline",
+        "params": {
+          "lpi": 15
+        },
+        "plugin": "studio.cumulative-halftone",
+        "schemaVersion": 1
+      },
+      "context": {
+        "dpi": 300,
+        "widthMm": 5.418666666666667,
+        "heightMm": 4.063999999999999,
+        "origin": [
+          0,
+          0
+        ],
+        "seed": 137,
+        "durations": [
+          60.0,
+          120.0,
+          180.0
+        ]
+      },
+      "film": {
+        "index": 2,
+        "phaseEnd": 0.5,
+        "phaseStart": 0.16666666666666666,
+        "seconds": 120.0
+      }
+    },
+    {
+      "name": "frozen-cumulative-halftone-2",
+      "plugin": "studio.cumulative-halftone",
+      "request": "frozen-cumulative-halftone-2.request.bin",
+      "response": "frozen-cumulative-halftone-2.response.bin",
+      "requestSHA256": "7fd71b9ffd02c405e4fec12656daa15486894aa1152230a05ecc1d47efc93d3d",
+      "responseSHA256": "27bc15d01aa7b40d635edc1ae0e58ff410feed324257056dd6f33627112185fd",
+      "instance": {
+        "implementationVersion": "1.0.0",
+        "instanceId": "baseline",
+        "params": {
+          "lpi": 15
+        },
+        "plugin": "studio.cumulative-halftone",
+        "schemaVersion": 1
+      },
+      "context": {
+        "dpi": 300,
+        "widthMm": 5.418666666666667,
+        "heightMm": 4.063999999999999,
+        "origin": [
+          0,
+          0
+        ],
+        "seed": 137,
+        "durations": [
+          60.0,
+          120.0,
+          180.0
+        ]
+      },
+      "film": {
+        "index": 3,
+        "phaseEnd": 1.0,
+        "phaseStart": 0.5,
+        "seconds": 180.0
+      }
+    },
+    {
+      "name": "frozen-curves",
+      "plugin": "studio.curves",
+      "request": "frozen-curves.request.bin",
+      "response": "frozen-curves.response.bin",
+      "requestSHA256": "09d218fe56b9a44633c118ac6300fe2c12ff1fcab3366c1eb443eb394d429835",
+      "responseSHA256": "b19bd437062fee9d718e7f776fcd2930857672e2a8c87658529fec8dbf1b1be1",
+      "instance": {
+        "implementationVersion": "1.0.0",
+        "instanceId": "baseline",
+        "params": {
+          "highlights": 192,
+          "midtones": 128,
+          "shadows": 64
+        },
+        "plugin": "studio.curves",
+        "schemaVersion": 1
+      },
+      "context": {
+        "dpi": 300,
+        "widthMm": 5.418666666666667,
+        "heightMm": 4.063999999999999,
+        "origin": [
+          0,
+          0
+        ],
+        "seed": 137,
+        "durations": [
+          60.0,
+          120.0,
+          180.0
+        ]
+      },
+      "film": {}
+    },
+    {
+      "name": "frozen-distress",
+      "plugin": "studio.distress",
+      "request": "frozen-distress.request.bin",
+      "response": "frozen-distress.response.bin",
+      "requestSHA256": "13697d064a280cbfebc87496ca8ffdc21359b40d0f054ac76dc6d20cc0b64063",
+      "responseSHA256": "f0ed8b694343f43ff7057113a993ff09029c474db7b2fba157d38d5e3b539f2c",
+      "instance": {
+        "implementationVersion": "1.0.0",
+        "instanceId": "baseline",
+        "params": {
+          "density": 20,
+          "seed": 1,
+          "sizeMm": 0.6,
+          "strength": 100,
+          "tone": "light"
+        },
+        "plugin": "studio.distress",
+        "schemaVersion": 1
+      },
+      "context": {
+        "dpi": 300,
+        "widthMm": 5.418666666666667,
+        "heightMm": 4.063999999999999,
+        "origin": [
+          0,
+          0
+        ],
+        "seed": 137,
+        "durations": [
+          60.0,
+          120.0,
+          180.0
+        ]
+      },
+      "film": {}
+    },
+    {
+      "name": "frozen-dither",
+      "plugin": "studio.dither",
+      "request": "frozen-dither.request.bin",
+      "response": "frozen-dither.response.bin",
+      "requestSHA256": "79b602666ba816bd4f7d564d99009d62aa8e1254077626eb3d7582866b99d97f",
+      "responseSHA256": "3e0fb17642d1bb0b0a0218a6bae9a6b2319389c643ed8979099cf02dd3e8af0f",
+      "instance": {
+        "implementationVersion": "1.0.0",
+        "instanceId": "baseline",
+        "params": {
+          "algorithm": "floyd-steinberg",
+          "grainMm": 0.15
+        },
+        "plugin": "studio.dither",
+        "schemaVersion": 1
+      },
+      "context": {
+        "dpi": 300,
+        "widthMm": 5.418666666666667,
+        "heightMm": 4.063999999999999,
+        "origin": [
+          0,
+          0
+        ],
+        "seed": 137,
+        "durations": [
+          60.0,
+          120.0,
+          180.0
+        ]
+      },
+      "film": {
+        "index": 1,
+        "phaseEnd": 1.0,
+        "phaseStart": 0.0,
+        "seconds": 360.0
+      }
+    },
+    {
+      "name": "frozen-grain",
+      "plugin": "studio.grain",
+      "request": "frozen-grain.request.bin",
+      "response": "frozen-grain.response.bin",
+      "requestSHA256": "0b1d26e8f9ae652e5bdd15e2fd20ade18cee335a2dd77a0e1ba51642f0b30de6",
+      "responseSHA256": "20f1d38131d7fcbfbbfc0189e4a01903ffad2294e102d595df5be66dcda624d8",
+      "instance": {
+        "implementationVersion": "1.0.0",
+        "instanceId": "baseline",
+        "params": {
+          "seed": 1,
+          "sizeMm": 0.2,
+          "strength": 20
+        },
+        "plugin": "studio.grain",
+        "schemaVersion": 1
+      },
+      "context": {
+        "dpi": 300,
+        "widthMm": 5.418666666666667,
+        "heightMm": 4.063999999999999,
+        "origin": [
+          0,
+          0
+        ],
+        "seed": 137,
+        "durations": [
+          60.0,
+          120.0,
+          180.0
+        ]
+      },
+      "film": {}
+    },
+    {
+      "name": "frozen-halftone",
+      "plugin": "studio.halftone",
+      "request": "frozen-halftone.request.bin",
+      "response": "frozen-halftone.response.bin",
+      "requestSHA256": "3510f1f8724ae25ae8532682c34e92e10a9ffb2f3e6f8e4c8a518a54ffaaeed3",
+      "responseSHA256": "95f88e4b9de3d0fd12b9c3ff8058709973d8bfea859828f1ed8a0e84de0238ae",
+      "instance": {
+        "implementationVersion": "1.0.0",
+        "instanceId": "baseline",
+        "params": {
+          "lpi": 15
+        },
+        "plugin": "studio.halftone",
+        "schemaVersion": 1
+      },
+      "context": {
+        "dpi": 300,
+        "widthMm": 5.418666666666667,
+        "heightMm": 4.063999999999999,
+        "origin": [
+          0,
+          0
+        ],
+        "seed": 137,
+        "durations": [
+          60.0,
+          120.0,
+          180.0
+        ]
+      },
+      "film": {
+        "index": 1,
+        "phaseEnd": 1.0,
+        "phaseStart": 0.0,
+        "seconds": 360.0
+      }
+    },
+    {
+      "name": "frozen-hatch",
+      "plugin": "studio.hatch",
+      "request": "frozen-hatch.request.bin",
+      "response": "frozen-hatch.response.bin",
+      "requestSHA256": "4e636e42bf7045ac76e5150f94472e07c8fb75ae34df24a3b50d4ff310897359",
+      "responseSHA256": "c8fe4094684455638ac7ce6d662f180e22a12d0d46401a587679118723522c50",
+      "instance": {
+        "implementationVersion": "1.0.0",
+        "instanceId": "baseline",
+        "params": {
+          "angle": 45,
+          "invert": false,
+          "layers": 2,
+          "spacingMm": 1,
+          "strokeMm": 0.15
+        },
+        "plugin": "studio.hatch",
+        "schemaVersion": 1
+      },
+      "context": {
+        "dpi": 300,
+        "widthMm": 5.418666666666667,
+        "heightMm": 4.063999999999999,
+        "origin": [
+          0,
+          0
+        ],
+        "seed": 137,
+        "durations": [
+          60.0,
+          120.0,
+          180.0
+        ]
+      },
+      "film": {
+        "index": 1,
+        "phaseEnd": 1.0,
+        "phaseStart": 0.0,
+        "seconds": 360.0
+      }
+    },
+    {
+      "name": "frozen-levels",
+      "plugin": "studio.levels",
+      "request": "frozen-levels.request.bin",
+      "response": "frozen-levels.response.bin",
+      "requestSHA256": "2b4928525e34668225c2290138256b78f1736b76a042b3ddf4f38409f048e1de",
+      "responseSHA256": "245e90fd1012dec1c3018845524957f8894beeba2b896b71adf4f759e802ea18",
+      "instance": {
+        "implementationVersion": "1.0.0",
+        "instanceId": "baseline",
+        "params": {
+          "black": 0,
+          "gamma": 1,
+          "white": 255
+        },
+        "plugin": "studio.levels",
+        "schemaVersion": 1
+      },
+      "context": {
+        "dpi": 300,
+        "widthMm": 5.418666666666667,
+        "heightMm": 4.063999999999999,
+        "origin": [
+          0,
+          0
+        ],
+        "seed": 137,
+        "durations": [
+          60.0,
+          120.0,
+          180.0
+        ]
+      },
+      "film": {}
+    },
+    {
+      "name": "frozen-palette",
+      "plugin": "studio.palette",
+      "request": "frozen-palette.request.bin",
+      "response": "frozen-palette.response.bin",
+      "requestSHA256": "2eab32f5971db556db236f88939785e255dc68d1fbc55c691c0f10b5d43deb30",
+      "responseSHA256": "b9262e9aa7cf08253ce4946353d040c8d7703239455497971335532f52635e8e",
+      "instance": {
+        "implementationVersion": "1.0.0",
+        "instanceId": "baseline",
+        "params": {
+          "color1": "#000000",
+          "color2": "#555555",
+          "color3": "#aaaaaa",
+          "color4": "#ffffff",
+          "color5": "#ff0000",
+          "color6": "#00ff00",
+          "color7": "#0000ff",
+          "color8": "#ffff00",
+          "colors": 4,
+          "method": "nearest"
+        },
+        "plugin": "studio.palette",
+        "schemaVersion": 1
+      },
+      "context": {
+        "dpi": 300,
+        "widthMm": 5.418666666666667,
+        "heightMm": 4.063999999999999,
+        "origin": [
+          0,
+          0
+        ],
+        "seed": 137,
+        "durations": [
+          60.0,
+          120.0,
+          180.0
+        ]
+      },
+      "film": {}
+    },
+    {
+      "name": "frozen-photocopy",
+      "plugin": "studio.photocopy",
+      "request": "frozen-photocopy.request.bin",
+      "response": "frozen-photocopy.response.bin",
+      "requestSHA256": "02258d6d60ed12dffa3b2da3246beb5a1223d4ce83c270f3a6500dea010bf088",
+      "responseSHA256": "fb94208c3e1370e21b03d27f2fc19717497f991fdca83eba1cfb26e2848c6d19",
+      "instance": {
+        "implementationVersion": "1.0.0",
+        "instanceId": "baseline",
+        "params": {
+          "cutoff": 128,
+          "detail": 100,
+          "invert": false,
+          "radiusMm": 1
+        },
+        "plugin": "studio.photocopy",
+        "schemaVersion": 1
+      },
+      "context": {
+        "dpi": 300,
+        "widthMm": 5.418666666666667,
+        "heightMm": 4.063999999999999,
+        "origin": [
+          0,
+          0
+        ],
+        "seed": 137,
+        "durations": [
+          60.0,
+          120.0,
+          180.0
+        ]
+      },
+      "film": {
+        "index": 1,
+        "phaseEnd": 1.0,
+        "phaseStart": 0.0,
+        "seconds": 360.0
+      }
+    },
+    {
+      "name": "frozen-photographic",
+      "plugin": "studio.photographic",
+      "request": "frozen-photographic.request.bin",
+      "response": "frozen-photographic.response.bin",
+      "requestSHA256": "93a918d1cc3fd92e1dd1a09621c2bf854336b55c5099b76fd2e9f9163ec36714",
+      "responseSHA256": "5fb2d8b7dea3a16e779664ae51ce1e45585119fc3cf9e871ec2932ba840e922a",
+      "instance": {
+        "implementationVersion": "1.0.0",
+        "instanceId": "baseline",
+        "params": {},
+        "plugin": "studio.photographic",
+        "schemaVersion": 1
+      },
+      "context": {
+        "dpi": 300,
+        "widthMm": 5.418666666666667,
+        "heightMm": 4.063999999999999,
+        "origin": [
+          0,
+          0
+        ],
+        "seed": 137,
+        "durations": [
+          60.0,
+          120.0,
+          180.0
+        ]
+      },
+      "film": {
+        "index": 1,
+        "phaseEnd": 1.0,
+        "phaseStart": 0.0,
+        "seconds": 360.0
+      }
+    },
+    {
+      "name": "frozen-posterize",
+      "plugin": "studio.posterize",
+      "request": "frozen-posterize.request.bin",
+      "response": "frozen-posterize.response.bin",
+      "requestSHA256": "8c72586a7d43ae8b119b26c04acd4ced2c17ca555d1687f0993dc7b2f1efde1d",
+      "responseSHA256": "899fdaa3ad250a1de94b1740bb5a99ed72d4a2c8501bda3bc684ee0dff798b0f",
+      "instance": {
+        "implementationVersion": "1.0.0",
+        "instanceId": "baseline",
+        "params": {
+          "levels": 4
+        },
+        "plugin": "studio.posterize",
+        "schemaVersion": 1
+      },
+      "context": {
+        "dpi": 300,
+        "widthMm": 5.418666666666667,
+        "heightMm": 4.063999999999999,
+        "origin": [
+          0,
+          0
+        ],
+        "seed": 137,
+        "durations": [
+          60.0,
+          120.0,
+          180.0
+        ]
+      },
+      "film": {}
+    },
+    {
+      "name": "frozen-smoothing",
+      "plugin": "studio.smoothing",
+      "request": "frozen-smoothing.request.bin",
+      "response": "frozen-smoothing.response.bin",
+      "requestSHA256": "068853aa722d9f4a4a6f9ed01ec4900512ba9eaf89b49fc7f6be7bb50adfd0d7",
+      "responseSHA256": "d1004f0c0e5ade5ace4ca642dbe7554c2c4903ce267f82d51299168ad1fe3b8a",
+      "instance": {
+        "implementationVersion": "1.0.0",
+        "instanceId": "baseline",
+        "params": {
+          "edgeThreshold": 24,
+          "radiusPx": 1,
+          "strength": 0.5
+        },
+        "plugin": "studio.smoothing",
+        "schemaVersion": 1
+      },
+      "context": {
+        "dpi": 300,
+        "widthMm": 5.418666666666667,
+        "heightMm": 4.063999999999999,
+        "origin": [
+          0,
+          0
+        ],
+        "seed": 137,
+        "durations": [
+          60.0,
+          120.0,
+          180.0
+        ]
+      },
+      "film": {}
+    },
+    {
+      "name": "frozen-solarize",
+      "plugin": "studio.solarize",
+      "request": "frozen-solarize.request.bin",
+      "response": "frozen-solarize.response.bin",
+      "requestSHA256": "762b7c227e091669d216971e30dd3e505e110e2b78cda2203a579e1408ae3eee",
+      "responseSHA256": "bbba70fe702bb5ea05d4f47753546a79706586df280c923229beb59e99734064",
+      "instance": {
+        "implementationVersion": "1.0.0",
+        "instanceId": "baseline",
+        "params": {
+          "strength": 1,
+          "threshold": 128
+        },
+        "plugin": "studio.solarize",
+        "schemaVersion": 1
+      },
+      "context": {
+        "dpi": 300,
+        "widthMm": 5.418666666666667,
+        "heightMm": 4.063999999999999,
+        "origin": [
+          0,
+          0
+        ],
+        "seed": 137,
+        "durations": [
+          60.0,
+          120.0,
+          180.0
+        ]
+      },
+      "film": {}
+    },
+    {
+      "name": "frozen-speckle-cleanup",
+      "plugin": "studio.speckle-cleanup",
+      "request": "frozen-speckle-cleanup.request.bin",
+      "response": "frozen-speckle-cleanup.response.bin",
+      "requestSHA256": "9143409f51eea4ebceed65761bba68aaa6526e2bd31a4f98a1e78d07bf8f999d",
+      "responseSHA256": "38e7d8d70e3cc7ded2e2e13eb35a0844dc85f16a0f4f7c2153ec1f48e96e9717",
+      "instance": {
+        "implementationVersion": "1.0.0",
+        "instanceId": "baseline",
+        "params": {
+          "contrast": 192,
+          "radiusMm": 0.15,
+          "strength": 1
+        },
+        "plugin": "studio.speckle-cleanup",
+        "schemaVersion": 1
+      },
+      "context": {
+        "dpi": 300,
+        "widthMm": 5.418666666666667,
+        "heightMm": 4.063999999999999,
+        "origin": [
+          0,
+          0
+        ],
+        "seed": 137,
+        "durations": [
+          60.0,
+          120.0,
+          180.0
+        ]
+      },
+      "film": {}
+    },
+    {
+      "name": "frozen-stipple",
+      "plugin": "studio.stipple",
+      "request": "frozen-stipple.request.bin",
+      "response": "frozen-stipple.response.bin",
+      "requestSHA256": "b9cd04e04ec435703c86f5e7dd3b7d9bc2570cc0bd3f9aef28eb416c7bf12748",
+      "responseSHA256": "ae406405e81ded0970aac268c6d04e60a5cdd7bb8c1880c3907309ceab294ca8",
+      "instance": {
+        "implementationVersion": "1.0.0",
+        "instanceId": "baseline",
+        "params": {
+          "density": 100,
+          "diameterMm": 0.2,
+          "invert": false,
+          "seed": 1,
+          "spacingMm": 0.6
+        },
+        "plugin": "studio.stipple",
+        "schemaVersion": 1
+      },
+      "context": {
+        "dpi": 300,
+        "widthMm": 5.418666666666667,
+        "heightMm": 4.063999999999999,
+        "origin": [
+          0,
+          0
+        ],
+        "seed": 137,
+        "durations": [
+          60.0,
+          120.0,
+          180.0
+        ]
+      },
+      "film": {
+        "index": 1,
+        "phaseEnd": 1.0,
+        "phaseStart": 0.0,
+        "seconds": 360.0
+      }
+    },
+    {
+      "name": "frozen-threshold",
+      "plugin": "studio.threshold",
+      "request": "frozen-threshold.request.bin",
+      "response": "frozen-threshold.response.bin",
+      "requestSHA256": "5ef01866ed08e6eed4f46e457aa4cea5e06357b83356ca9e454c1282efcab4b5",
+      "responseSHA256": "f66f65e43d567bd4858411b65d798102b86281a00f8f64486db0cbf06041d32d",
+      "instance": {
+        "implementationVersion": "1.0.0",
+        "instanceId": "baseline",
+        "params": {
+          "cutoff": 128,
+          "invert": false
+        },
+        "plugin": "studio.threshold",
+        "schemaVersion": 1
+      },
+      "context": {
+        "dpi": 300,
+        "widthMm": 5.418666666666667,
+        "heightMm": 4.063999999999999,
+        "origin": [
+          0,
+          0
+        ],
+        "seed": 137,
+        "durations": [
+          60.0,
+          120.0,
+          180.0
+        ]
+      },
+      "film": {
+        "index": 1,
+        "phaseEnd": 1.0,
+        "phaseStart": 0.0,
+        "seconds": 360.0
+      }
+    },
+    {
+      "name": "frozen-woodcut",
+      "plugin": "studio.woodcut",
+      "request": "frozen-woodcut.request.bin",
+      "response": "frozen-woodcut.response.bin",
+      "requestSHA256": "544702f51b057faef42d11783910c90a95827fa53dff7f6c0afbca698a4136ea",
+      "responseSHA256": "eaa0ed4747c07deb77c2f34a4ef33c20420e31be8c829c8ae23281823dfdbb18",
+      "instance": {
+        "implementationVersion": "1.0.0",
+        "instanceId": "baseline",
+        "params": {
+          "contourStrength": 1,
+          "invert": false,
+          "levels": 3,
+          "threshold": 32,
+          "widthMm": 0.2
+        },
+        "plugin": "studio.woodcut",
+        "schemaVersion": 1
+      },
+      "context": {
+        "dpi": 300,
+        "widthMm": 5.418666666666667,
+        "heightMm": 4.063999999999999,
+        "origin": [
+          0,
+          0
+        ],
+        "seed": 137,
+        "durations": [
+          60.0,
+          120.0,
+          180.0
+        ]
+      },
+      "film": {}
+    },
+    {
+      "name": "adaptive-threshold-0",
+      "plugin": "studio.adaptive-threshold",
+      "request": "adaptive-threshold-0.request.bin",
+      "response": "adaptive-threshold-0.response.bin",
+      "requestSHA256": "e6377006e1516ef262f84713802f63a1776e86d140c50aa932636d6ff79921bb",
+      "responseSHA256": "1f1dfdf1b15b46723a5a063c54944f0eccfeb61d6e0976a639010901cfc91bcd",
+      "instance": {
+        "instanceId": "vector",
+        "plugin": "studio.adaptive-threshold",
+        "schemaVersion": 1,
+        "implementationVersion": "1.0.0",
+        "params": {
+          "radiusMm": 1,
+          "bias": 8,
+          "invert": false
+        }
+      },
+      "context": {
+        "dpi": 300,
+        "widthMm": 10.752666666666666,
+        "heightMm": 7.874,
+        "origin": [
+          0,
+          0
+        ],
+        "seed": 137,
+        "durations": [
+          17.0,
+          41.0,
+          83.0
+        ]
+      },
+      "film": {
+        "index": 1,
+        "seconds": 141.0,
+        "phaseStart": 0.0,
+        "phaseEnd": 1.0
+      }
+    },
+    {
+      "name": "adaptive-threshold-1",
+      "plugin": "studio.adaptive-threshold",
+      "request": "adaptive-threshold-1.request.bin",
+      "response": "adaptive-threshold-1.response.bin",
+      "requestSHA256": "a0df01e4cef587d141417ce4c4e1c50365e942b07829c7bd7c81b35f3390bd48",
+      "responseSHA256": "394e4c80e657feaee8239eb62a8d2dd126320d25ac7705363603ef6e3fcd3f81",
+      "instance": {
+        "instanceId": "vector",
+        "plugin": "studio.adaptive-threshold",
+        "schemaVersion": 1,
+        "implementationVersion": "1.0.0",
+        "params": {
+          "radiusMm": 0.1,
+          "bias": 8,
+          "invert": false
+        }
+      },
+      "context": {
+        "dpi": 300,
+        "widthMm": 1.6086666666666665,
+        "heightMm": 1.1006666666666667,
+        "origin": [
+          0,
+          0
+        ],
+        "seed": 137,
+        "durations": [
+          17.0,
+          41.0,
+          83.0
+        ]
+      },
+      "film": {
+        "index": 1,
+        "seconds": 141.0,
+        "phaseStart": 0.0,
+        "phaseEnd": 1.0
+      }
+    },
+    {
+      "name": "adaptive-threshold-2",
+      "plugin": "studio.adaptive-threshold",
+      "request": "adaptive-threshold-2.request.bin",
+      "response": "adaptive-threshold-2.response.bin",
+      "requestSHA256": "626267ab7c480af36955d43c35bdb65e7fd52998d049ca81dcd20bfd59aca1c4",
+      "responseSHA256": "573c6478cc58a0719e30234b090bd8c5dda9e03e458832eb23263e5654343e3a",
+      "instance": {
+        "instanceId": "vector",
+        "plugin": "studio.adaptive-threshold",
+        "schemaVersion": 1,
+        "implementationVersion": "1.0.0",
+        "params": {
+          "radiusMm": 5,
+          "bias": 8,
+          "invert": false
+        }
+      },
+      "context": {
+        "dpi": 300,
+        "widthMm": 1.6086666666666665,
+        "heightMm": 1.1006666666666667,
+        "origin": [
+          0,
+          0
+        ],
+        "seed": 137,
+        "durations": [
+          17.0,
+          41.0,
+          83.0
+        ]
+      },
+      "film": {
+        "index": 1,
+        "seconds": 141.0,
+        "phaseStart": 0.0,
+        "phaseEnd": 1.0
+      }
+    },
+    {
+      "name": "adaptive-threshold-3",
+      "plugin": "studio.adaptive-threshold",
+      "request": "adaptive-threshold-3.request.bin",
+      "response": "adaptive-threshold-3.response.bin",
+      "requestSHA256": "9bae1283ddbab9eda49ac5d7d889ab361f2490834342bb4ae4884aaa569ef751",
+      "responseSHA256": "c8454fe36b805b1e8d5ad84a72d5457c60b7cf223bd7a46d803c9a6e22846a03",
+      "instance": {
+        "instanceId": "vector",
+        "plugin": "studio.adaptive-threshold",
+        "schemaVersion": 1,
+        "implementationVersion": "1.0.0",
+        "params": {
+          "radiusMm": 1,
+          "bias": -64,
+          "invert": false
+        }
+      },
+      "context": {
+        "dpi": 300,
+        "widthMm": 1.6086666666666665,
+        "heightMm": 1.1006666666666667,
+        "origin": [
+          0,
+          0
+        ],
+        "seed": 137,
+        "durations": [
+          17.0,
+          41.0,
+          83.0
+        ]
+      },
+      "film": {
+        "index": 1,
+        "seconds": 141.0,
+        "phaseStart": 0.0,
+        "phaseEnd": 1.0
+      }
+    },
+    {
+      "name": "adaptive-threshold-4",
+      "plugin": "studio.adaptive-threshold",
+      "request": "adaptive-threshold-4.request.bin",
+      "response": "adaptive-threshold-4.response.bin",
+      "requestSHA256": "eef0ffecf3a043ef2de9f03480792ab036a12e4c03b89c58350456f7e01e9142",
+      "responseSHA256": "7dbf0d7261ae96ddde8547eb5c7415ab2b5d67bd85880460d7670c5ac0b5c9e8",
+      "instance": {
+        "instanceId": "vector",
+        "plugin": "studio.adaptive-threshold",
+        "schemaVersion": 1,
+        "implementationVersion": "1.0.0",
+        "params": {
+          "radiusMm": 1,
+          "bias": 64,
+          "invert": false
+        }
+      },
+      "context": {
+        "dpi": 300,
+        "widthMm": 1.6086666666666665,
+        "heightMm": 1.1006666666666667,
+        "origin": [
+          0,
+          0
+        ],
+        "seed": 137,
+        "durations": [
+          17.0,
+          41.0,
+          83.0
+        ]
+      },
+      "film": {
+        "index": 1,
+        "seconds": 141.0,
+        "phaseStart": 0.0,
+        "phaseEnd": 1.0
+      }
+    },
+    {
+      "name": "adaptive-threshold-5",
+      "plugin": "studio.adaptive-threshold",
+      "request": "adaptive-threshold-5.request.bin",
+      "response": "adaptive-threshold-5.response.bin",
+      "requestSHA256": "11e591ceb65933635bddf9d9b7d35bff898c932db2f65b43c2b9f30adb6b2256",
+      "responseSHA256": "c69272f2def5a89637699e4aa03803bd1ad0092a710f36d317d821e4585f54ab",
+      "instance": {
+        "instanceId": "vector",
+        "plugin": "studio.adaptive-threshold",
+        "schemaVersion": 1,
+        "implementationVersion": "1.0.0",
+        "params": {
+          "radiusMm": 1,
+          "bias": 8,
+          "invert": false
+        }
+      },
+      "context": {
+        "dpi": 300,
+        "widthMm": 1.6086666666666665,
+        "heightMm": 1.1006666666666667,
+        "origin": [
+          0,
+          0
+        ],
+        "seed": 137,
+        "durations": [
+          17.0,
+          41.0,
+          83.0
+        ]
+      },
+      "film": {
+        "index": 1,
+        "seconds": 141.0,
+        "phaseStart": 0.0,
+        "phaseEnd": 1.0
+      }
+    },
+    {
+      "name": "adaptive-threshold-6",
+      "plugin": "studio.adaptive-threshold",
+      "request": "adaptive-threshold-6.request.bin",
+      "response": "adaptive-threshold-6.response.bin",
+      "requestSHA256": "66e88d4ff9128a9b2761eab1e45f1332ebb2f6c7176536218370fbaad02bc24a",
+      "responseSHA256": "461f772a8817e9c09f7009732468c40837111e2fa6e899fed0b0afe587dd554a",
+      "instance": {
+        "instanceId": "vector",
+        "plugin": "studio.adaptive-threshold",
+        "schemaVersion": 1,
+        "implementationVersion": "1.0.0",
+        "params": {
+          "radiusMm": 1,
+          "bias": 8,
+          "invert": true
+        }
+      },
+      "context": {
+        "dpi": 300,
+        "widthMm": 1.6086666666666665,
+        "heightMm": 1.1006666666666667,
+        "origin": [
+          0,
+          0
+        ],
+        "seed": 137,
+        "durations": [
+          17.0,
+          41.0,
+          83.0
+        ]
+      },
+      "film": {
+        "index": 1,
+        "seconds": 141.0,
+        "phaseStart": 0.0,
+        "phaseEnd": 1.0
+      }
+    },
+    {
+      "name": "color-screen-0",
+      "plugin": "studio.color-screen",
+      "request": "color-screen-0.request.bin",
+      "response": "color-screen-0.response.bin",
+      "requestSHA256": "03ceb31d8254d3b6ea7339114a80420d1dbc617bdfc64725f4a04a13a1f2f70b",
+      "responseSHA256": "8038ced7c1e4dfa430d91acd8e3e20ec39d38b4f310021d8463696ecfc71a62c",
+      "instance": {
+        "instanceId": "vector",
+        "plugin": "studio.color-screen",
+        "schemaVersion": 1,
+        "implementationVersion": "1.0.0",
+        "params": {
+          "pattern": "dots",
+          "lpi": 20,
+          "angle": 15
+        }
+      },
+      "context": {
+        "dpi": 300,
+        "widthMm": 10.752666666666666,
+        "heightMm": 7.874,
+        "origin": [
+          0,
+          0
+        ],
+        "seed": 137,
+        "durations": [
+          17.0,
+          41.0,
+          83.0
+        ]
+      },
+      "film": {
+        "index": 1,
+        "seconds": 141.0,
+        "phaseStart": 0.0,
+        "phaseEnd": 1.0
+      }
+    },
+    {
+      "name": "color-screen-1",
+      "plugin": "studio.color-screen",
+      "request": "color-screen-1.request.bin",
+      "response": "color-screen-1.response.bin",
+      "requestSHA256": "fc2ca703895903440d64ca5dfa2e00dbe753f035ece29759cc1eebb1a595edac",
+      "responseSHA256": "d9cabc4ec2fcc67b69ea792e9f90c5b57652f16ca023f730ce0d3cb00fd0db13",
+      "instance": {
+        "instanceId": "vector",
+        "plugin": "studio.color-screen",
+        "schemaVersion": 1,
+        "implementationVersion": "1.0.0",
+        "params": {
+          "pattern": "continuous",
+          "lpi": 20,
+          "angle": 15
+        }
+      },
+      "context": {
+        "dpi": 300,
+        "widthMm": 1.6086666666666665,
+        "heightMm": 1.1006666666666667,
+        "origin": [
+          0,
+          0
+        ],
+        "seed": 137,
+        "durations": [
+          17.0,
+          41.0,
+          83.0
+        ]
+      },
+      "film": {
+        "index": 1,
+        "seconds": 141.0,
+        "phaseStart": 0.0,
+        "phaseEnd": 1.0
+      }
+    },
+    {
+      "name": "color-screen-2",
+      "plugin": "studio.color-screen",
+      "request": "color-screen-2.request.bin",
+      "response": "color-screen-2.response.bin",
+      "requestSHA256": "8c183b79dbac6becf38cc24178d7a39ed5551efd1d5859300fa9b84d2b93a016",
+      "responseSHA256": "2345d5e780fc6451b68b7620501f2ea3f0015b65349ea4971935a0c7af9a8698",
+      "instance": {
+        "instanceId": "vector",
+        "plugin": "studio.color-screen",
+        "schemaVersion": 1,
+        "implementationVersion": "1.0.0",
+        "params": {
+          "pattern": "dots",
+          "lpi": 20,
+          "angle": 15
+        }
+      },
+      "context": {
+        "dpi": 300,
+        "widthMm": 1.6086666666666665,
+        "heightMm": 1.1006666666666667,
+        "origin": [
+          0,
+          0
+        ],
+        "seed": 137,
+        "durations": [
+          17.0,
+          41.0,
+          83.0
+        ]
+      },
+      "film": {
+        "index": 1,
+        "seconds": 141.0,
+        "phaseStart": 0.0,
+        "phaseEnd": 1.0
+      }
+    },
+    {
+      "name": "color-screen-3",
+      "plugin": "studio.color-screen",
+      "request": "color-screen-3.request.bin",
+      "response": "color-screen-3.response.bin",
+      "requestSHA256": "a9745a26d87104d7cb1083623465a6f5bdb535185de10637b4931d900f059d95",
+      "responseSHA256": "5a96a1bead4f338cf3380c9e7753e7261465df071ebd6dd6958bc0645d1a1fb8",
+      "instance": {
+        "instanceId": "vector",
+        "plugin": "studio.color-screen",
+        "schemaVersion": 1,
+        "implementationVersion": "1.0.0",
+        "params": {
+          "pattern": "lines",
+          "lpi": 20,
+          "angle": 15
+        }
+      },
+      "context": {
+        "dpi": 300,
+        "widthMm": 1.6086666666666665,
+        "heightMm": 1.1006666666666667,
+        "origin": [
+          0,
+          0
+        ],
+        "seed": 137,
+        "durations": [
+          17.0,
+          41.0,
+          83.0
+        ]
+      },
+      "film": {
+        "index": 1,
+        "seconds": 141.0,
+        "phaseStart": 0.0,
+        "phaseEnd": 1.0
+      }
+    },
+    {
+      "name": "color-screen-4",
+      "plugin": "studio.color-screen",
+      "request": "color-screen-4.request.bin",
+      "response": "color-screen-4.response.bin",
+      "requestSHA256": "e8b97bf572d461b6fbcfc7b1c610344f40d1b8998cfe31f6319d8528bd8d3308",
+      "responseSHA256": "9c7dca11b0f85d1618be08c30058167be15049150b20207ecc389dfe3451e0d4",
+      "instance": {
+        "instanceId": "vector",
+        "plugin": "studio.color-screen",
+        "schemaVersion": 1,
+        "implementationVersion": "1.0.0",
+        "params": {
+          "pattern": "dots",
+          "lpi": 5,
+          "angle": 15
+        }
+      },
+      "context": {
+        "dpi": 300,
+        "widthMm": 1.6086666666666665,
+        "heightMm": 1.1006666666666667,
+        "origin": [
+          0,
+          0
+        ],
+        "seed": 137,
+        "durations": [
+          17.0,
+          41.0,
+          83.0
+        ]
+      },
+      "film": {
+        "index": 1,
+        "seconds": 141.0,
+        "phaseStart": 0.0,
+        "phaseEnd": 1.0
+      }
+    },
+    {
+      "name": "color-screen-5",
+      "plugin": "studio.color-screen",
+      "request": "color-screen-5.request.bin",
+      "response": "color-screen-5.response.bin",
+      "requestSHA256": "45c299aebf714a5dd9d96a06bc73a902c03112404ab53a3f041f6e3d6672c6e3",
+      "responseSHA256": "db03e0428df7082d4d0b0f90e36a2916cf20b5d7b13e7a231a5365c7039cf014",
+      "instance": {
+        "instanceId": "vector",
+        "plugin": "studio.color-screen",
+        "schemaVersion": 1,
+        "implementationVersion": "1.0.0",
+        "params": {
+          "pattern": "dots",
+          "lpi": 75,
+          "angle": 15
+        }
+      },
+      "context": {
+        "dpi": 300,
+        "widthMm": 1.6086666666666665,
+        "heightMm": 1.1006666666666667,
+        "origin": [
+          0,
+          0
+        ],
+        "seed": 137,
+        "durations": [
+          17.0,
+          41.0,
+          83.0
+        ]
+      },
+      "film": {
+        "index": 1,
+        "seconds": 141.0,
+        "phaseStart": 0.0,
+        "phaseEnd": 1.0
+      }
+    },
+    {
+      "name": "color-screen-6",
+      "plugin": "studio.color-screen",
+      "request": "color-screen-6.request.bin",
+      "response": "color-screen-6.response.bin",
+      "requestSHA256": "ea41a6301f4f15c83118a2bd13586a3ff95bf2eb09f1489ebf7d6e011864cd07",
+      "responseSHA256": "0b762d284a7e9cdeea9bdaaf1daea90407dd3ea1a32ad0dba5b133f3beb1073b",
+      "instance": {
+        "instanceId": "vector",
+        "plugin": "studio.color-screen",
+        "schemaVersion": 1,
+        "implementationVersion": "1.0.0",
+        "params": {
+          "pattern": "dots",
+          "lpi": 20,
+          "angle": 0
+        }
+      },
+      "context": {
+        "dpi": 300,
+        "widthMm": 1.6086666666666665,
+        "heightMm": 1.1006666666666667,
+        "origin": [
+          0,
+          0
+        ],
+        "seed": 137,
+        "durations": [
+          17.0,
+          41.0,
+          83.0
+        ]
+      },
+      "film": {
+        "index": 1,
+        "seconds": 141.0,
+        "phaseStart": 0.0,
+        "phaseEnd": 1.0
+      }
+    },
+    {
+      "name": "color-screen-7",
+      "plugin": "studio.color-screen",
+      "request": "color-screen-7.request.bin",
+      "response": "color-screen-7.response.bin",
+      "requestSHA256": "2a26f1ae7366ed9b00a3c596efd0fcca49454062c7ece6dcf4204a7ad8a9ec95",
+      "responseSHA256": "440cc150fa9ae877489e48918f8eae7a972ebd831f15ab62e30b8f67978448be",
+      "instance": {
+        "instanceId": "vector",
+        "plugin": "studio.color-screen",
+        "schemaVersion": 1,
+        "implementationVersion": "1.0.0",
+        "params": {
+          "pattern": "dots",
+          "lpi": 20,
+          "angle": 179
+        }
+      },
+      "context": {
+        "dpi": 300,
+        "widthMm": 1.6086666666666665,
+        "heightMm": 1.1006666666666667,
+        "origin": [
+          0,
+          0
+        ],
+        "seed": 137,
+        "durations": [
+          17.0,
+          41.0,
+          83.0
+        ]
+      },
+      "film": {
+        "index": 1,
+        "seconds": 141.0,
+        "phaseStart": 0.0,
+        "phaseEnd": 1.0
+      }
+    },
+    {
+      "name": "color-screen-8",
+      "plugin": "studio.color-screen",
+      "request": "color-screen-8.request.bin",
+      "response": "color-screen-8.response.bin",
+      "requestSHA256": "fe2d68f57f4d44e24e18d87aaef59c50c1b5c47c6fb79236bb59236d8ea5df5c",
+      "responseSHA256": "7d0b7ba32046a2d6962634af71f6140cef50046933618fbe466900c4d253ac94",
+      "instance": {
+        "instanceId": "vector",
+        "plugin": "studio.color-screen",
+        "schemaVersion": 1,
+        "implementationVersion": "1.0.0",
+        "params": {
+          "angle": 45,
+          "lpi": 20,
+          "pattern": "dots"
+        }
+      },
+      "context": {
+        "dpi": 300,
+        "widthMm": 1.6086666666666665,
+        "heightMm": 1.1006666666666667,
+        "origin": [
+          0,
+          0
+        ],
+        "seed": 137,
+        "durations": [
+          17.0,
+          41.0,
+          83.0
+        ]
+      },
+      "film": {
+        "index": 1,
+        "seconds": 141.0,
+        "phaseStart": 0.0,
+        "phaseEnd": 1.0
+      }
+    },
+    {
+      "name": "color-screen-9",
+      "plugin": "studio.color-screen",
+      "request": "color-screen-9.request.bin",
+      "response": "color-screen-9.response.bin",
+      "requestSHA256": "f5a9165021135fd74b27afc0969e570bae1dd8aaa5d151446cbd056e19aad07a",
+      "responseSHA256": "95b5ec889b21380d1bc2799a662ffd51442ed7852fa33d7dd2afd85d13b715fc",
+      "instance": {
+        "instanceId": "vector",
+        "plugin": "studio.color-screen",
+        "schemaVersion": 1,
+        "implementationVersion": "1.0.0",
+        "params": {
+          "angle": 45,
+          "lpi": 20,
+          "pattern": "lines"
+        }
+      },
+      "context": {
+        "dpi": 300,
+        "widthMm": 1.6086666666666665,
+        "heightMm": 1.1006666666666667,
+        "origin": [
+          0,
+          0
+        ],
+        "seed": 137,
+        "durations": [
+          17.0,
+          41.0,
+          83.0
+        ]
+      },
+      "film": {
+        "index": 1,
+        "seconds": 141.0,
+        "phaseStart": 0.0,
+        "phaseEnd": 1.0
+      }
+    },
+    {
+      "name": "color-screen-10",
+      "plugin": "studio.color-screen",
+      "request": "color-screen-10.request.bin",
+      "response": "color-screen-10.response.bin",
+      "requestSHA256": "bd308d2d25f9197e18e760fafad1fbe600b61ba045822ae8b2d6eef99a635aa9",
+      "responseSHA256": "cedde87413572f3bbc475ff830ff7b0b04f6d1a431f933d52f94e41bc99631bb",
+      "instance": {
+        "instanceId": "vector",
+        "plugin": "studio.color-screen",
+        "schemaVersion": 1,
+        "implementationVersion": "1.0.0",
+        "params": {
+          "angle": 90,
+          "lpi": 20,
+          "pattern": "dots"
+        }
+      },
+      "context": {
+        "dpi": 300,
+        "widthMm": 1.6086666666666665,
+        "heightMm": 1.1006666666666667,
+        "origin": [
+          0,
+          0
+        ],
+        "seed": 137,
+        "durations": [
+          17.0,
+          41.0,
+          83.0
+        ]
+      },
+      "film": {
+        "index": 1,
+        "seconds": 141.0,
+        "phaseStart": 0.0,
+        "phaseEnd": 1.0
+      }
+    },
+    {
+      "name": "color-screen-11",
+      "plugin": "studio.color-screen",
+      "request": "color-screen-11.request.bin",
+      "response": "color-screen-11.response.bin",
+      "requestSHA256": "cefc510c5f74e4dd8fcc80159ed81b8c231af4e5f71fe73ce4be0f1772854045",
+      "responseSHA256": "09c319e6a2c45e9a0d1633bd7c453a8fb8f3a5adf2bf7d046757cb638b8176e4",
+      "instance": {
+        "instanceId": "vector",
+        "plugin": "studio.color-screen",
+        "schemaVersion": 1,
+        "implementationVersion": "1.0.0",
+        "params": {
+          "angle": 90,
+          "lpi": 20,
+          "pattern": "lines"
+        }
+      },
+      "context": {
+        "dpi": 300,
+        "widthMm": 1.6086666666666665,
+        "heightMm": 1.1006666666666667,
+        "origin": [
+          0,
+          0
+        ],
+        "seed": 137,
+        "durations": [
+          17.0,
+          41.0,
+          83.0
+        ]
+      },
+      "film": {
+        "index": 1,
+        "seconds": 141.0,
+        "phaseStart": 0.0,
+        "phaseEnd": 1.0
+      }
+    },
+    {
+      "name": "color-screen-12",
+      "plugin": "studio.color-screen",
+      "request": "color-screen-12.request.bin",
+      "response": "color-screen-12.response.bin",
+      "requestSHA256": "b5707fdfd9b180e044c332bdffd855d0f4c9c7680778d882d20c882c2ccdafde",
+      "responseSHA256": "cd79b3162dc11eea246307789cdbeae7c27b341155baf92bd34b15a9253e6474",
+      "instance": {
+        "instanceId": "vector",
+        "plugin": "studio.color-screen",
+        "schemaVersion": 1,
+        "implementationVersion": "1.0.0",
+        "params": {
+          "angle": 135,
+          "lpi": 20,
+          "pattern": "dots"
+        }
+      },
+      "context": {
+        "dpi": 300,
+        "widthMm": 1.6086666666666665,
+        "heightMm": 1.1006666666666667,
+        "origin": [
+          0,
+          0
+        ],
+        "seed": 137,
+        "durations": [
+          17.0,
+          41.0,
+          83.0
+        ]
+      },
+      "film": {
+        "index": 1,
+        "seconds": 141.0,
+        "phaseStart": 0.0,
+        "phaseEnd": 1.0
+      }
+    },
+    {
+      "name": "color-screen-13",
+      "plugin": "studio.color-screen",
+      "request": "color-screen-13.request.bin",
+      "response": "color-screen-13.response.bin",
+      "requestSHA256": "9525eafabc5788ca302f40e6f359514f2e50df1ba19f28c36b6220b6901329ea",
+      "responseSHA256": "c0b7a0b181949921c23c4f9a560227401d1106a9b33c05265f63da5e8597202f",
+      "instance": {
+        "instanceId": "vector",
+        "plugin": "studio.color-screen",
+        "schemaVersion": 1,
+        "implementationVersion": "1.0.0",
+        "params": {
+          "angle": 135,
+          "lpi": 20,
+          "pattern": "lines"
+        }
+      },
+      "context": {
+        "dpi": 300,
+        "widthMm": 1.6086666666666665,
+        "heightMm": 1.1006666666666667,
+        "origin": [
+          0,
+          0
+        ],
+        "seed": 137,
+        "durations": [
+          17.0,
+          41.0,
+          83.0
+        ]
+      },
+      "film": {
+        "index": 1,
+        "seconds": 141.0,
+        "phaseStart": 0.0,
+        "phaseEnd": 1.0
+      }
+    },
+    {
+      "name": "color-screen-14",
+      "plugin": "studio.color-screen",
+      "request": "color-screen-14.request.bin",
+      "response": "color-screen-14.response.bin",
+      "requestSHA256": "39cc2e3b23bb87be65b6a77a2c79ad0aa3aedebccef3d48e495cfbe874af1f69",
+      "responseSHA256": "f611172fe9b23451b5f9a7a3c067c1d686c1d9b1acb06a44bb1596720d5afa9c",
+      "instance": {
+        "instanceId": "vector",
+        "plugin": "studio.color-screen",
+        "schemaVersion": 1,
+        "implementationVersion": "1.0.0",
+        "params": {
+          "angle": 23.7,
+          "lpi": 20,
+          "pattern": "dots"
+        }
+      },
+      "context": {
+        "dpi": 300,
+        "widthMm": 1.6086666666666665,
+        "heightMm": 1.1006666666666667,
+        "origin": [
+          0,
+          0
+        ],
+        "seed": 137,
+        "durations": [
+          17.0,
+          41.0,
+          83.0
+        ]
+      },
+      "film": {
+        "index": 1,
+        "seconds": 141.0,
+        "phaseStart": 0.0,
+        "phaseEnd": 1.0
+      }
+    },
+    {
+      "name": "color-screen-15",
+      "plugin": "studio.color-screen",
+      "request": "color-screen-15.request.bin",
+      "response": "color-screen-15.response.bin",
+      "requestSHA256": "596dc8b80b060c5b04141c89e64598d64c11d27da22d5fe74e9ef475f8a0633a",
+      "responseSHA256": "13f5e45905c829d40a1123985e48ac51ce76f84d1ff3161d49011208dae3aec1",
+      "instance": {
+        "instanceId": "vector",
+        "plugin": "studio.color-screen",
+        "schemaVersion": 1,
+        "implementationVersion": "1.0.0",
+        "params": {
+          "angle": 23.7,
+          "lpi": 20,
+          "pattern": "lines"
+        }
+      },
+      "context": {
+        "dpi": 300,
+        "widthMm": 1.6086666666666665,
+        "heightMm": 1.1006666666666667,
+        "origin": [
+          0,
+          0
+        ],
+        "seed": 137,
+        "durations": [
+          17.0,
+          41.0,
+          83.0
+        ]
+      },
+      "film": {
+        "index": 1,
+        "seconds": 141.0,
+        "phaseStart": 0.0,
+        "phaseEnd": 1.0
+      }
+    },
+    {
+      "name": "contour-0",
+      "plugin": "studio.contour",
+      "request": "contour-0.request.bin",
+      "response": "contour-0.response.bin",
+      "requestSHA256": "67898b2afd6aea12a799035d3271cc948419eebe4b1a4dae32001f28901f47a7",
+      "responseSHA256": "4fa7e9c534fa0c63951e88a48a432a6f9ade51d48379e407fa38f60498cd969d",
+      "instance": {
+        "instanceId": "vector",
+        "plugin": "studio.contour",
+        "schemaVersion": 1,
+        "implementationVersion": "1.0.0",
+        "params": {
+          "threshold": 32,
+          "widthMm": 0.2,
+          "invert": false
+        }
+      },
+      "context": {
+        "dpi": 300,
+        "widthMm": 10.752666666666666,
+        "heightMm": 7.874,
+        "origin": [
+          0,
+          0
+        ],
+        "seed": 137,
+        "durations": [
+          17.0,
+          41.0,
+          83.0
+        ]
+      },
+      "film": {}
+    },
+    {
+      "name": "contour-1",
+      "plugin": "studio.contour",
+      "request": "contour-1.request.bin",
+      "response": "contour-1.response.bin",
+      "requestSHA256": "76bc98b22bf7f4b46ddcd0df41f9fdb95a726d6269ecc0bb922e1b24475a20a8",
+      "responseSHA256": "7bc1aaa048d961637a3b135ed2acfb65989785c15e950a67656f62982f48a13d",
+      "instance": {
+        "instanceId": "vector",
+        "plugin": "studio.contour",
+        "schemaVersion": 1,
+        "implementationVersion": "1.0.0",
+        "params": {
+          "threshold": 1,
+          "widthMm": 0.2,
+          "invert": false
+        }
+      },
+      "context": {
+        "dpi": 300,
+        "widthMm": 1.6086666666666665,
+        "heightMm": 1.1006666666666667,
+        "origin": [
+          0,
+          0
+        ],
+        "seed": 137,
+        "durations": [
+          17.0,
+          41.0,
+          83.0
+        ]
+      },
+      "film": {}
+    },
+    {
+      "name": "contour-2",
+      "plugin": "studio.contour",
+      "request": "contour-2.request.bin",
+      "response": "contour-2.response.bin",
+      "requestSHA256": "2c58ab109a60325c7a3097ccddaf3f73deabdc0627d432d1d9797b09ae3a6b22",
+      "responseSHA256": "8e971cd3de37f5165f739b6f5dbd9b52b6497295b92271979f1e3140cda81f12",
+      "instance": {
+        "instanceId": "vector",
+        "plugin": "studio.contour",
+        "schemaVersion": 1,
+        "implementationVersion": "1.0.0",
+        "params": {
+          "threshold": 255,
+          "widthMm": 0.2,
+          "invert": false
+        }
+      },
+      "context": {
+        "dpi": 300,
+        "widthMm": 1.6086666666666665,
+        "heightMm": 1.1006666666666667,
+        "origin": [
+          0,
+          0
+        ],
+        "seed": 137,
+        "durations": [
+          17.0,
+          41.0,
+          83.0
+        ]
+      },
+      "film": {}
+    },
+    {
+      "name": "contour-3",
+      "plugin": "studio.contour",
+      "request": "contour-3.request.bin",
+      "response": "contour-3.response.bin",
+      "requestSHA256": "59feec5578d58babecae98eb4b94f6d6838ff63ff2f9acf1c839df5d3011f3c3",
+      "responseSHA256": "bacca504b26bd8ac3cf6e87a61eca4806d27fe22b5157f5b303bacb69a42e4ce",
+      "instance": {
+        "instanceId": "vector",
+        "plugin": "studio.contour",
+        "schemaVersion": 1,
+        "implementationVersion": "1.0.0",
+        "params": {
+          "threshold": 32,
+          "widthMm": 0.05,
+          "invert": false
+        }
+      },
+      "context": {
+        "dpi": 300,
+        "widthMm": 1.6086666666666665,
+        "heightMm": 1.1006666666666667,
+        "origin": [
+          0,
+          0
+        ],
+        "seed": 137,
+        "durations": [
+          17.0,
+          41.0,
+          83.0
+        ]
+      },
+      "film": {}
+    },
+    {
+      "name": "contour-4",
+      "plugin": "studio.contour",
+      "request": "contour-4.request.bin",
+      "response": "contour-4.response.bin",
+      "requestSHA256": "c5a3fb569666c7ea01cfab3fc035bcb422b272c25c83aa4ef6b81118d0357099",
+      "responseSHA256": "24a1cdc077c6db46b0d35bd854216c574d5dcb016244b47bc96461da7fe9cfc7",
+      "instance": {
+        "instanceId": "vector",
+        "plugin": "studio.contour",
+        "schemaVersion": 1,
+        "implementationVersion": "1.0.0",
+        "params": {
+          "threshold": 32,
+          "widthMm": 2,
+          "invert": false
+        }
+      },
+      "context": {
+        "dpi": 300,
+        "widthMm": 1.6086666666666665,
+        "heightMm": 1.1006666666666667,
+        "origin": [
+          0,
+          0
+        ],
+        "seed": 137,
+        "durations": [
+          17.0,
+          41.0,
+          83.0
+        ]
+      },
+      "film": {}
+    },
+    {
+      "name": "contour-5",
+      "plugin": "studio.contour",
+      "request": "contour-5.request.bin",
+      "response": "contour-5.response.bin",
+      "requestSHA256": "57fbe5cca0171b37353834a239b9e4f1e6aab7e9e83dc0d00501096b32d1fb56",
+      "responseSHA256": "1f52026e5753024f8e8068a54e50bb25fc46f6f52cef89eaee8d252e1f945a5e",
+      "instance": {
+        "instanceId": "vector",
+        "plugin": "studio.contour",
+        "schemaVersion": 1,
+        "implementationVersion": "1.0.0",
+        "params": {
+          "threshold": 32,
+          "widthMm": 0.2,
+          "invert": false
+        }
+      },
+      "context": {
+        "dpi": 300,
+        "widthMm": 1.6086666666666665,
+        "heightMm": 1.1006666666666667,
+        "origin": [
+          0,
+          0
+        ],
+        "seed": 137,
+        "durations": [
+          17.0,
+          41.0,
+          83.0
+        ]
+      },
+      "film": {}
+    },
+    {
+      "name": "contour-6",
+      "plugin": "studio.contour",
+      "request": "contour-6.request.bin",
+      "response": "contour-6.response.bin",
+      "requestSHA256": "4954b6ab15b415a15c5ebfc0e5b8f9c97efcbbc4b69d56c10eac5148ed22d9df",
+      "responseSHA256": "fd05a250817d977224232231855df05e13145e3b19b3c0c1f4bb8b3f05870083",
+      "instance": {
+        "instanceId": "vector",
+        "plugin": "studio.contour",
+        "schemaVersion": 1,
+        "implementationVersion": "1.0.0",
+        "params": {
+          "threshold": 32,
+          "widthMm": 0.2,
+          "invert": true
+        }
+      },
+      "context": {
+        "dpi": 300,
+        "widthMm": 1.6086666666666665,
+        "heightMm": 1.1006666666666667,
+        "origin": [
+          0,
+          0
+        ],
+        "seed": 137,
+        "durations": [
+          17.0,
+          41.0,
+          83.0
+        ]
+      },
+      "film": {}
+    },
+    {
+      "name": "cumulative-halftone-0-0",
+      "plugin": "studio.cumulative-halftone",
+      "request": "cumulative-halftone-0-0.request.bin",
+      "response": "cumulative-halftone-0-0.response.bin",
+      "requestSHA256": "de6cebaa27f8775742b22f984be4044a931743c9c5a50728be42932a55031b19",
+      "responseSHA256": "1bb57695a9da17ce4a72ea0fd8d8b263ea6bae5a11091f6ad7c1be29ec131c83",
+      "instance": {
+        "instanceId": "vector",
+        "plugin": "studio.cumulative-halftone",
+        "schemaVersion": 1,
+        "implementationVersion": "1.0.0",
+        "params": {
+          "lpi": 15
+        }
+      },
+      "context": {
+        "dpi": 300,
+        "widthMm": 10.752666666666666,
+        "heightMm": 7.874,
+        "origin": [
+          0,
+          0
+        ],
+        "seed": 137,
+        "durations": [
+          17.0,
+          41.0,
+          83.0
+        ]
+      },
+      "film": {
+        "index": 1,
+        "seconds": 17.0,
+        "phaseStart": 0.0,
+        "phaseEnd": 0.12056737588652482
+      }
+    },
+    {
+      "name": "cumulative-halftone-0-1",
+      "plugin": "studio.cumulative-halftone",
+      "request": "cumulative-halftone-0-1.request.bin",
+      "response": "cumulative-halftone-0-1.response.bin",
+      "requestSHA256": "a08b6cb123de55b3023e2e685734bdd205b07952b7c8e82f9e274104150fb7d7",
+      "responseSHA256": "cf51b1297a10a1509bda7c2b0ac50a66cf9995ba8175db2037f7ae79fdbed8c7",
+      "instance": {
+        "instanceId": "vector",
+        "plugin": "studio.cumulative-halftone",
+        "schemaVersion": 1,
+        "implementationVersion": "1.0.0",
+        "params": {
+          "lpi": 15
+        }
+      },
+      "context": {
+        "dpi": 300,
+        "widthMm": 10.752666666666666,
+        "heightMm": 7.874,
+        "origin": [
+          0,
+          0
+        ],
+        "seed": 137,
+        "durations": [
+          17.0,
+          41.0,
+          83.0
+        ]
+      },
+      "film": {
+        "index": 2,
+        "seconds": 41.0,
+        "phaseStart": 0.12056737588652482,
+        "phaseEnd": 0.41134751773049644
+      }
+    },
+    {
+      "name": "cumulative-halftone-0-2",
+      "plugin": "studio.cumulative-halftone",
+      "request": "cumulative-halftone-0-2.request.bin",
+      "response": "cumulative-halftone-0-2.response.bin",
+      "requestSHA256": "539adb174f7b234eecc50bcf2c8d4b9f052fdaa2159ad5d635c6747a6540c6cc",
+      "responseSHA256": "c7b60c1ec07ec190ad5f054ad9f9f2a8201e59ffb42a79a83eed3d6420dad154",
+      "instance": {
+        "instanceId": "vector",
+        "plugin": "studio.cumulative-halftone",
+        "schemaVersion": 1,
+        "implementationVersion": "1.0.0",
+        "params": {
+          "lpi": 15
+        }
+      },
+      "context": {
+        "dpi": 300,
+        "widthMm": 10.752666666666666,
+        "heightMm": 7.874,
+        "origin": [
+          0,
+          0
+        ],
+        "seed": 137,
+        "durations": [
+          17.0,
+          41.0,
+          83.0
+        ]
+      },
+      "film": {
+        "index": 3,
+        "seconds": 83.0,
+        "phaseStart": 0.41134751773049644,
+        "phaseEnd": 1.0
+      }
+    },
+    {
+      "name": "cumulative-halftone-1-0",
+      "plugin": "studio.cumulative-halftone",
+      "request": "cumulative-halftone-1-0.request.bin",
+      "response": "cumulative-halftone-1-0.response.bin",
+      "requestSHA256": "938c23e28bb122ee0295fae5a6f53c03ea42a3679765f361ba9685e5887fcf67",
+      "responseSHA256": "8d9f4097bf2db557a0c015ccfbda873a2c78a74edab3c7a51f36d1125a030235",
+      "instance": {
+        "instanceId": "vector",
+        "plugin": "studio.cumulative-halftone",
+        "schemaVersion": 1,
+        "implementationVersion": "1.0.0",
+        "params": {
+          "lpi": 5
+        }
+      },
+      "context": {
+        "dpi": 300,
+        "widthMm": 1.6086666666666665,
+        "heightMm": 1.1006666666666667,
+        "origin": [
+          0,
+          0
+        ],
+        "seed": 137,
+        "durations": [
+          17.0,
+          41.0,
+          83.0
+        ]
+      },
+      "film": {
+        "index": 1,
+        "seconds": 17.0,
+        "phaseStart": 0.0,
+        "phaseEnd": 0.12056737588652482
+      }
+    },
+    {
+      "name": "cumulative-halftone-1-1",
+      "plugin": "studio.cumulative-halftone",
+      "request": "cumulative-halftone-1-1.request.bin",
+      "response": "cumulative-halftone-1-1.response.bin",
+      "requestSHA256": "cf3cf03f93645e33ed2ad79580725619715b533b2c587b3337d76c0cc4432caa",
+      "responseSHA256": "1d026df69d2123c7c8025c98cfbef962c4699cd016655ba80fa19419d640252e",
+      "instance": {
+        "instanceId": "vector",
+        "plugin": "studio.cumulative-halftone",
+        "schemaVersion": 1,
+        "implementationVersion": "1.0.0",
+        "params": {
+          "lpi": 5
+        }
+      },
+      "context": {
+        "dpi": 300,
+        "widthMm": 1.6086666666666665,
+        "heightMm": 1.1006666666666667,
+        "origin": [
+          0,
+          0
+        ],
+        "seed": 137,
+        "durations": [
+          17.0,
+          41.0,
+          83.0
+        ]
+      },
+      "film": {
+        "index": 2,
+        "seconds": 41.0,
+        "phaseStart": 0.12056737588652482,
+        "phaseEnd": 0.41134751773049644
+      }
+    },
+    {
+      "name": "cumulative-halftone-1-2",
+      "plugin": "studio.cumulative-halftone",
+      "request": "cumulative-halftone-1-2.request.bin",
+      "response": "cumulative-halftone-1-2.response.bin",
+      "requestSHA256": "013256b432b96bc6b89190f9b20fe0a5141fa746fa0020caf3ef6af99c9f3ecb",
+      "responseSHA256": "46f672e74c92dcc300437969f10c0496dc8aa9d2cbb2aed4b70c6d71aeb0c3a3",
+      "instance": {
+        "instanceId": "vector",
+        "plugin": "studio.cumulative-halftone",
+        "schemaVersion": 1,
+        "implementationVersion": "1.0.0",
+        "params": {
+          "lpi": 5
+        }
+      },
+      "context": {
+        "dpi": 300,
+        "widthMm": 1.6086666666666665,
+        "heightMm": 1.1006666666666667,
+        "origin": [
+          0,
+          0
+        ],
+        "seed": 137,
+        "durations": [
+          17.0,
+          41.0,
+          83.0
+        ]
+      },
+      "film": {
+        "index": 3,
+        "seconds": 83.0,
+        "phaseStart": 0.41134751773049644,
+        "phaseEnd": 1.0
+      }
+    },
+    {
+      "name": "cumulative-halftone-2-0",
+      "plugin": "studio.cumulative-halftone",
+      "request": "cumulative-halftone-2-0.request.bin",
+      "response": "cumulative-halftone-2-0.response.bin",
+      "requestSHA256": "2ea8c52a5b22ff2d8f1f574d684a4f1023613ddb05df7e967be6678fee70f203",
+      "responseSHA256": "e89ba518f7a4931a8856a7dcd3edea0c4b66db1a9adf9657c6fb1928f3383a4a",
+      "instance": {
+        "instanceId": "vector",
+        "plugin": "studio.cumulative-halftone",
+        "schemaVersion": 1,
+        "implementationVersion": "1.0.0",
+        "params": {
+          "lpi": 75
+        }
+      },
+      "context": {
+        "dpi": 300,
+        "widthMm": 1.6086666666666665,
+        "heightMm": 1.1006666666666667,
+        "origin": [
+          0,
+          0
+        ],
+        "seed": 137,
+        "durations": [
+          17.0,
+          41.0,
+          83.0
+        ]
+      },
+      "film": {
+        "index": 1,
+        "seconds": 17.0,
+        "phaseStart": 0.0,
+        "phaseEnd": 0.12056737588652482
+      }
+    },
+    {
+      "name": "cumulative-halftone-2-1",
+      "plugin": "studio.cumulative-halftone",
+      "request": "cumulative-halftone-2-1.request.bin",
+      "response": "cumulative-halftone-2-1.response.bin",
+      "requestSHA256": "a04572f3e5db73be2d43bedd1345fc82e94a1169cf61ce64f698bd4e0ae779db",
+      "responseSHA256": "6761af3556421f6c2b55664b4beed78aab0335be6024b6df85b3a7e0de081047",
+      "instance": {
+        "instanceId": "vector",
+        "plugin": "studio.cumulative-halftone",
+        "schemaVersion": 1,
+        "implementationVersion": "1.0.0",
+        "params": {
+          "lpi": 75
+        }
+      },
+      "context": {
+        "dpi": 300,
+        "widthMm": 1.6086666666666665,
+        "heightMm": 1.1006666666666667,
+        "origin": [
+          0,
+          0
+        ],
+        "seed": 137,
+        "durations": [
+          17.0,
+          41.0,
+          83.0
+        ]
+      },
+      "film": {
+        "index": 2,
+        "seconds": 41.0,
+        "phaseStart": 0.12056737588652482,
+        "phaseEnd": 0.41134751773049644
+      }
+    },
+    {
+      "name": "cumulative-halftone-2-2",
+      "plugin": "studio.cumulative-halftone",
+      "request": "cumulative-halftone-2-2.request.bin",
+      "response": "cumulative-halftone-2-2.response.bin",
+      "requestSHA256": "0523dc00e4dd7faccb3878e3a4108b6e4fd2adb4dbef263f418a3a78517fd292",
+      "responseSHA256": "d7b59be30a4b1389ccd6de6c0de70b377670c233173867d7a1d0bf6366b57b73",
+      "instance": {
+        "instanceId": "vector",
+        "plugin": "studio.cumulative-halftone",
+        "schemaVersion": 1,
+        "implementationVersion": "1.0.0",
+        "params": {
+          "lpi": 75
+        }
+      },
+      "context": {
+        "dpi": 300,
+        "widthMm": 1.6086666666666665,
+        "heightMm": 1.1006666666666667,
+        "origin": [
+          0,
+          0
+        ],
+        "seed": 137,
+        "durations": [
+          17.0,
+          41.0,
+          83.0
+        ]
+      },
+      "film": {
+        "index": 3,
+        "seconds": 83.0,
+        "phaseStart": 0.41134751773049644,
+        "phaseEnd": 1.0
+      }
+    },
+    {
+      "name": "curves-0",
+      "plugin": "studio.curves",
+      "request": "curves-0.request.bin",
+      "response": "curves-0.response.bin",
+      "requestSHA256": "e00625474a3b8045c4a2408cbd74d5abe02af5691933d6bc4c7bd5d026c57ec2",
+      "responseSHA256": "bfe2a7500dc7a57357e7e5cb0c39454dc257d6c04c26ce65493e1379491d2fd3",
+      "instance": {
+        "instanceId": "vector",
+        "plugin": "studio.curves",
+        "schemaVersion": 1,
+        "implementationVersion": "1.0.0",
+        "params": {
+          "shadows": 64,
+          "midtones": 128,
+          "highlights": 192
+        }
+      },
+      "context": {
+        "dpi": 300,
+        "widthMm": 10.752666666666666,
+        "heightMm": 7.874,
+        "origin": [
+          0,
+          0
+        ],
+        "seed": 137,
+        "durations": [
+          17.0,
+          41.0,
+          83.0
+        ]
+      },
+      "film": {}
+    },
+    {
+      "name": "curves-1",
+      "plugin": "studio.curves",
+      "request": "curves-1.request.bin",
+      "response": "curves-1.response.bin",
+      "requestSHA256": "6fe9ef465890f4d4546867502972ebce427ce716b789e6a45a4f81d71cc21a2c",
+      "responseSHA256": "51441719c50bea13f2a60f50445d86d8bd43c0eb84546e8c34e1d808185faa58",
+      "instance": {
+        "instanceId": "vector",
+        "plugin": "studio.curves",
+        "schemaVersion": 1,
+        "implementationVersion": "1.0.0",
+        "params": {
+          "shadows": 0,
+          "midtones": 128,
+          "highlights": 192
+        }
+      },
+      "context": {
+        "dpi": 300,
+        "widthMm": 1.6086666666666665,
+        "heightMm": 1.1006666666666667,
+        "origin": [
+          0,
+          0
+        ],
+        "seed": 137,
+        "durations": [
+          17.0,
+          41.0,
+          83.0
+        ]
+      },
+      "film": {}
+    },
+    {
+      "name": "curves-6",
+      "plugin": "studio.curves",
+      "request": "curves-6.request.bin",
+      "response": "curves-6.response.bin",
+      "requestSHA256": "0693a9541737000496a14cd6f8608ff7a0b592a0c258b8325ba70b2e6ee7d9ab",
+      "responseSHA256": "3bb78527e06c2663b0611936ef0409e8897470ba93a07a03afff2af79404f54b",
+      "instance": {
+        "instanceId": "vector",
+        "plugin": "studio.curves",
+        "schemaVersion": 1,
+        "implementationVersion": "1.0.0",
+        "params": {
+          "shadows": 64,
+          "midtones": 128,
+          "highlights": 255
+        }
+      },
+      "context": {
+        "dpi": 300,
+        "widthMm": 1.6086666666666665,
+        "heightMm": 1.1006666666666667,
+        "origin": [
+          0,
+          0
+        ],
+        "seed": 137,
+        "durations": [
+          17.0,
+          41.0,
+          83.0
+        ]
+      },
+      "film": {}
+    },
+    {
+      "name": "curves-7",
+      "plugin": "studio.curves",
+      "request": "curves-7.request.bin",
+      "response": "curves-7.response.bin",
+      "requestSHA256": "fc0577c364fd3cd8dcc64dc26ebdd4bf2730498adab70ce36b5c111bd058164e",
+      "responseSHA256": "35318b7cda30b71666adbafefde52011b475b52d997bc965a6617c9ac470bab1",
+      "instance": {
+        "instanceId": "vector",
+        "plugin": "studio.curves",
+        "schemaVersion": 1,
+        "implementationVersion": "1.0.0",
+        "params": {
+          "shadows": 17,
+          "midtones": 113,
+          "highlights": 231
+        }
+      },
+      "context": {
+        "dpi": 300,
+        "widthMm": 1.6086666666666665,
+        "heightMm": 1.1006666666666667,
+        "origin": [
+          0,
+          0
+        ],
+        "seed": 137,
+        "durations": [
+          17.0,
+          41.0,
+          83.0
+        ]
+      },
+      "film": {}
+    },
+    {
+      "name": "distress-0",
+      "plugin": "studio.distress",
+      "request": "distress-0.request.bin",
+      "response": "distress-0.response.bin",
+      "requestSHA256": "6be83460936de6e09c9ea767c3ff6a4cc6838bc320def3421b832c4644341aa9",
+      "responseSHA256": "43361f69b4bfe45c12731a423edc5af9fc04367cff86d6c0c7c220e546872507",
+      "instance": {
+        "instanceId": "vector",
+        "plugin": "studio.distress",
+        "schemaVersion": 1,
+        "implementationVersion": "1.0.0",
+        "params": {
+          "sizeMm": 0.6,
+          "strength": 100,
+          "seed": 1,
+          "density": 20,
+          "tone": "light"
+        }
+      },
+      "context": {
+        "dpi": 300,
+        "widthMm": 10.752666666666666,
+        "heightMm": 7.874,
+        "origin": [
+          -11,
+          17
+        ],
+        "seed": 137,
+        "durations": [
+          17.0,
+          41.0,
+          83.0
+        ]
+      },
+      "film": {}
+    },
+    {
+      "name": "distress-1",
+      "plugin": "studio.distress",
+      "request": "distress-1.request.bin",
+      "response": "distress-1.response.bin",
+      "requestSHA256": "8d54b0357d0b65fa2c5bd39aa79f464be8f9232f51510828d3638e504c4e462f",
+      "responseSHA256": "165e6e10ebbda887bcc70bc3162107b292e7047f2107d93775918f8a2c2b7f1c",
+      "instance": {
+        "instanceId": "vector",
+        "plugin": "studio.distress",
+        "schemaVersion": 1,
+        "implementationVersion": "1.0.0",
+        "params": {
+          "sizeMm": 0.05,
+          "strength": 100,
+          "seed": 1,
+          "density": 20,
+          "tone": "light"
+        }
+      },
+      "context": {
+        "dpi": 300,
+        "widthMm": 1.6086666666666665,
+        "heightMm": 1.1006666666666667,
+        "origin": [
+          -11,
+          17
+        ],
+        "seed": 137,
+        "durations": [
+          17.0,
+          41.0,
+          83.0
+        ]
+      },
+      "film": {}
+    },
+    {
+      "name": "distress-2",
+      "plugin": "studio.distress",
+      "request": "distress-2.request.bin",
+      "response": "distress-2.response.bin",
+      "requestSHA256": "c417ed14deb87abb50ab598f9e4577b95f2ae582b53b2b5ccc58f92f727d4894",
+      "responseSHA256": "63a381c4a91eff43640b6c7de5b5ce01842b51401cbcc323dc0d293169a0605e",
+      "instance": {
+        "instanceId": "vector",
+        "plugin": "studio.distress",
+        "schemaVersion": 1,
+        "implementationVersion": "1.0.0",
+        "params": {
+          "sizeMm": 5,
+          "strength": 100,
+          "seed": 1,
+          "density": 20,
+          "tone": "light"
+        }
+      },
+      "context": {
+        "dpi": 300,
+        "widthMm": 1.6086666666666665,
+        "heightMm": 1.1006666666666667,
+        "origin": [
+          -11,
+          17
+        ],
+        "seed": 137,
+        "durations": [
+          17.0,
+          41.0,
+          83.0
+        ]
+      },
+      "film": {}
+    },
+    {
+      "name": "distress-3",
+      "plugin": "studio.distress",
+      "request": "distress-3.request.bin",
+      "response": "distress-3.response.bin",
+      "requestSHA256": "0cbcbeffb91c5a370ccd8f6e0559f9ed9e819f18382f41941c2fc090e767248e",
+      "responseSHA256": "213fa26ce0b6020ab8aa0117120e77197a73b9af49dfac0e63fc4475a31b5434",
+      "instance": {
+        "instanceId": "vector",
+        "plugin": "studio.distress",
+        "schemaVersion": 1,
+        "implementationVersion": "1.0.0",
+        "params": {
+          "sizeMm": 0.6,
+          "strength": 0,
+          "seed": 1,
+          "density": 20,
+          "tone": "light"
+        }
+      },
+      "context": {
+        "dpi": 300,
+        "widthMm": 1.6086666666666665,
+        "heightMm": 1.1006666666666667,
+        "origin": [
+          -11,
+          17
+        ],
+        "seed": 137,
+        "durations": [
+          17.0,
+          41.0,
+          83.0
+        ]
+      },
+      "film": {}
+    },
+    {
+      "name": "distress-4",
+      "plugin": "studio.distress",
+      "request": "distress-4.request.bin",
+      "response": "distress-4.response.bin",
+      "requestSHA256": "5ab5a9d9364ac55c844ae47822a2fd2f60fb741216c499dffa7b9264f9f4cef9",
+      "responseSHA256": "8cd8cd35e4d3457d3c2a41bc664e5012fdbe3f95ad7bbbf5ac6bb338508dc52f",
+      "instance": {
+        "instanceId": "vector",
+        "plugin": "studio.distress",
+        "schemaVersion": 1,
+        "implementationVersion": "1.0.0",
+        "params": {
+          "sizeMm": 0.6,
+          "strength": 100,
+          "seed": 1,
+          "density": 20,
+          "tone": "light"
+        }
+      },
+      "context": {
+        "dpi": 300,
+        "widthMm": 1.6086666666666665,
+        "heightMm": 1.1006666666666667,
+        "origin": [
+          -11,
+          17
+        ],
+        "seed": 137,
+        "durations": [
+          17.0,
+          41.0,
+          83.0
+        ]
+      },
+      "film": {}
+    },
+    {
+      "name": "distress-5",
+      "plugin": "studio.distress",
+      "request": "distress-5.request.bin",
+      "response": "distress-5.response.bin",
+      "requestSHA256": "bc36fc3ddbafdba28da66b0c652b324dcf513446c874d3be67bb2edea72751eb",
+      "responseSHA256": "7ff934b2212f7e9255879c18ef9ee7b6160728f729de9a3d044ac27f30a3d6b2",
+      "instance": {
+        "instanceId": "vector",
+        "plugin": "studio.distress",
+        "schemaVersion": 1,
+        "implementationVersion": "1.0.0",
+        "params": {
+          "sizeMm": 0.6,
+          "strength": 100,
+          "seed": 0,
+          "density": 20,
+          "tone": "light"
+        }
+      },
+      "context": {
+        "dpi": 300,
+        "widthMm": 1.6086666666666665,
+        "heightMm": 1.1006666666666667,
+        "origin": [
+          -11,
+          17
+        ],
+        "seed": 137,
+        "durations": [
+          17.0,
+          41.0,
+          83.0
+        ]
+      },
+      "film": {}
+    },
+    {
+      "name": "distress-6",
+      "plugin": "studio.distress",
+      "request": "distress-6.request.bin",
+      "response": "distress-6.response.bin",
+      "requestSHA256": "4517b13203399d8b39b05b13b85f51320c68c33c153fe9e6cbdf7dd6cf133ad4",
+      "responseSHA256": "bee319933e4f55d51f6497aaa7718465a2ccd880cc587578744f0873b216bfc3",
+      "instance": {
+        "instanceId": "vector",
+        "plugin": "studio.distress",
+        "schemaVersion": 1,
+        "implementationVersion": "1.0.0",
+        "params": {
+          "sizeMm": 0.6,
+          "strength": 100,
+          "seed": 4294967295,
+          "density": 20,
+          "tone": "light"
+        }
+      },
+      "context": {
+        "dpi": 300,
+        "widthMm": 1.6086666666666665,
+        "heightMm": 1.1006666666666667,
+        "origin": [
+          -11,
+          17
+        ],
+        "seed": 137,
+        "durations": [
+          17.0,
+          41.0,
+          83.0
+        ]
+      },
+      "film": {}
+    },
+    {
+      "name": "distress-7",
+      "plugin": "studio.distress",
+      "request": "distress-7.request.bin",
+      "response": "distress-7.response.bin",
+      "requestSHA256": "703f4a198ec9e4e5bc2693eca658ffff103bf81aefc71ac1c250842e2c9460bc",
+      "responseSHA256": "38a4debd9b12468932dd6d1523dc00d9c387b09891319f640d22a388996ffd4d",
+      "instance": {
+        "instanceId": "vector",
+        "plugin": "studio.distress",
+        "schemaVersion": 1,
+        "implementationVersion": "1.0.0",
+        "params": {
+          "sizeMm": 0.6,
+          "strength": 100,
+          "seed": 1,
+          "density": 0,
+          "tone": "light"
+        }
+      },
+      "context": {
+        "dpi": 300,
+        "widthMm": 1.6086666666666665,
+        "heightMm": 1.1006666666666667,
+        "origin": [
+          -11,
+          17
+        ],
+        "seed": 137,
+        "durations": [
+          17.0,
+          41.0,
+          83.0
+        ]
+      },
+      "film": {}
+    },
+    {
+      "name": "distress-8",
+      "plugin": "studio.distress",
+      "request": "distress-8.request.bin",
+      "response": "distress-8.response.bin",
+      "requestSHA256": "62bd52d6b1a0b947f7cf06cf076979b4195afc79b7b08731679c9db319b08aed",
+      "responseSHA256": "c996dda4b35bfa6cf712b8e6efe0097b24f0a3fa2c853540ef8a5ec723f71672",
+      "instance": {
+        "instanceId": "vector",
+        "plugin": "studio.distress",
+        "schemaVersion": 1,
+        "implementationVersion": "1.0.0",
+        "params": {
+          "sizeMm": 0.6,
+          "strength": 100,
+          "seed": 1,
+          "density": 100,
+          "tone": "light"
+        }
+      },
+      "context": {
+        "dpi": 300,
+        "widthMm": 1.6086666666666665,
+        "heightMm": 1.1006666666666667,
+        "origin": [
+          -11,
+          17
+        ],
+        "seed": 137,
+        "durations": [
+          17.0,
+          41.0,
+          83.0
+        ]
+      },
+      "film": {}
+    },
+    {
+      "name": "distress-9",
+      "plugin": "studio.distress",
+      "request": "distress-9.request.bin",
+      "response": "distress-9.response.bin",
+      "requestSHA256": "c1476c8fc3a7b008913392f12da307e940e3ad30d8c2b6ab0b1285ce3f22f7e3",
+      "responseSHA256": "3fbc65ccd62a09aded6988711121a6c0db97a6d4ae7da77508c8163b9c4af903",
+      "instance": {
+        "instanceId": "vector",
+        "plugin": "studio.distress",
+        "schemaVersion": 1,
+        "implementationVersion": "1.0.0",
+        "params": {
+          "sizeMm": 0.6,
+          "strength": 100,
+          "seed": 1,
+          "density": 20,
+          "tone": "light"
+        }
+      },
+      "context": {
+        "dpi": 300,
+        "widthMm": 1.6086666666666665,
+        "heightMm": 1.1006666666666667,
+        "origin": [
+          -11,
+          17
+        ],
+        "seed": 137,
+        "durations": [
+          17.0,
+          41.0,
+          83.0
+        ]
+      },
+      "film": {}
+    },
+    {
+      "name": "distress-10",
+      "plugin": "studio.distress",
+      "request": "distress-10.request.bin",
+      "response": "distress-10.response.bin",
+      "requestSHA256": "20aaf3c5703cd070e7967709cd21cc61dbd3484a76e303655c48bfc636ae05b4",
+      "responseSHA256": "c455eeb112f54ee6f2815f6d816269ad601b954ee9c3adb3ff8cfbe3e35f8247",
+      "instance": {
+        "instanceId": "vector",
+        "plugin": "studio.distress",
+        "schemaVersion": 1,
+        "implementationVersion": "1.0.0",
+        "params": {
+          "sizeMm": 0.6,
+          "strength": 100,
+          "seed": 1,
+          "density": 20,
+          "tone": "dark"
+        }
+      },
+      "context": {
+        "dpi": 300,
+        "widthMm": 1.6086666666666665,
+        "heightMm": 1.1006666666666667,
+        "origin": [
+          -11,
+          17
+        ],
+        "seed": 137,
+        "durations": [
+          17.0,
+          41.0,
+          83.0
+        ]
+      },
+      "film": {}
+    },
+    {
+      "name": "distress-extended-origin",
+      "plugin": "studio.distress",
+      "request": "distress-extended-origin.request.bin",
+      "response": "distress-extended-origin.response.bin",
+      "requestSHA256": "2fde374f7737cfd3b8ccc4a6280e004e1c05d4ad2a8e05445b3e4f1871aba48e",
+      "responseSHA256": "3248282d8494f820524b56c444e099a0bbc603120c5834081d0802bce305691c",
+      "instance": {
+        "instanceId": "vector",
+        "plugin": "studio.distress",
+        "schemaVersion": 1,
+        "implementationVersion": "1.0.0",
+        "params": {
+          "sizeMm": 0.6,
+          "strength": 100,
+          "seed": 1,
+          "density": 20,
+          "tone": "light"
+        }
+      },
+      "context": {
+        "dpi": 300,
+        "widthMm": 1.6086666666666665,
+        "heightMm": 1.1006666666666667,
+        "origin": [
+          9007199254740991,
+          -9007199254740991
+        ],
+        "seed": 137,
+        "durations": [
+          17.0,
+          41.0,
+          83.0
+        ]
+      },
+      "film": {}
+    },
+    {
+      "name": "dither-0",
+      "plugin": "studio.dither",
+      "request": "dither-0.request.bin",
+      "response": "dither-0.response.bin",
+      "requestSHA256": "104a587e34f6c834960490fb93510bc7097eab171c03c39619f889e654666b91",
+      "responseSHA256": "86663b546f23bdf4d06f4ded17136db98dc87d70ec61527d7842143940757e5d",
+      "instance": {
+        "instanceId": "vector",
+        "plugin": "studio.dither",
+        "schemaVersion": 1,
+        "implementationVersion": "1.0.0",
+        "params": {
+          "algorithm": "floyd-steinberg",
+          "grainMm": 0.15
+        }
+      },
+      "context": {
+        "dpi": 300,
+        "widthMm": 10.752666666666666,
+        "heightMm": 7.874,
+        "origin": [
+          0,
+          0
+        ],
+        "seed": 137,
+        "durations": [
+          17.0,
+          41.0,
+          83.0
+        ]
+      },
+      "film": {
+        "index": 1,
+        "seconds": 141.0,
+        "phaseStart": 0.0,
+        "phaseEnd": 1.0
+      }
+    },
+    {
+      "name": "dither-1",
+      "plugin": "studio.dither",
+      "request": "dither-1.request.bin",
+      "response": "dither-1.response.bin",
+      "requestSHA256": "446a92cddb16cd8fe5e9ea455a2b06ed589901d1a731175c5355f56fb10cca72",
+      "responseSHA256": "187e3933e6db8ff4a4def3ffea78395c620941eba5a370dcb59a13f346841b17",
+      "instance": {
+        "instanceId": "vector",
+        "plugin": "studio.dither",
+        "schemaVersion": 1,
+        "implementationVersion": "1.0.0",
+        "params": {
+          "algorithm": "floyd-steinberg",
+          "grainMm": 0.15
+        }
+      },
+      "context": {
+        "dpi": 300,
+        "widthMm": 1.6086666666666665,
+        "heightMm": 1.1006666666666667,
+        "origin": [
+          0,
+          0
+        ],
+        "seed": 137,
+        "durations": [
+          17.0,
+          41.0,
+          83.0
+        ]
+      },
+      "film": {
+        "index": 1,
+        "seconds": 141.0,
+        "phaseStart": 0.0,
+        "phaseEnd": 1.0
+      }
+    },
+    {
+      "name": "dither-2",
+      "plugin": "studio.dither",
+      "request": "dither-2.request.bin",
+      "response": "dither-2.response.bin",
+      "requestSHA256": "2339a0522adfd962b549cdd86449274acfd50121f2df8e6a86475b342d970669",
+      "responseSHA256": "66822467af094a567a95909e4cdc366daea4e6d25621a84ccdb6c65723fd3eb7",
+      "instance": {
+        "instanceId": "vector",
+        "plugin": "studio.dither",
+        "schemaVersion": 1,
+        "implementationVersion": "1.0.0",
+        "params": {
+          "algorithm": "bayer-4",
+          "grainMm": 0.15
+        }
+      },
+      "context": {
+        "dpi": 300,
+        "widthMm": 1.6086666666666665,
+        "heightMm": 1.1006666666666667,
+        "origin": [
+          0,
+          0
+        ],
+        "seed": 137,
+        "durations": [
+          17.0,
+          41.0,
+          83.0
+        ]
+      },
+      "film": {
+        "index": 1,
+        "seconds": 141.0,
+        "phaseStart": 0.0,
+        "phaseEnd": 1.0
+      }
+    },
+    {
+      "name": "dither-3",
+      "plugin": "studio.dither",
+      "request": "dither-3.request.bin",
+      "response": "dither-3.response.bin",
+      "requestSHA256": "75ec2dcf31da7386fa91e4c75da0867d78de7f1bbfd81e7a9fd493c3dca11ab8",
+      "responseSHA256": "bc3757555cc7e4597ed81f9b32c48073c95a9c486781f36ea397f4812cdb3ca4",
+      "instance": {
+        "instanceId": "vector",
+        "plugin": "studio.dither",
+        "schemaVersion": 1,
+        "implementationVersion": "1.0.0",
+        "params": {
+          "algorithm": "floyd-steinberg",
+          "grainMm": 0.05
+        }
+      },
+      "context": {
+        "dpi": 300,
+        "widthMm": 1.6086666666666665,
+        "heightMm": 1.1006666666666667,
+        "origin": [
+          0,
+          0
+        ],
+        "seed": 137,
+        "durations": [
+          17.0,
+          41.0,
+          83.0
+        ]
+      },
+      "film": {
+        "index": 1,
+        "seconds": 141.0,
+        "phaseStart": 0.0,
+        "phaseEnd": 1.0
+      }
+    },
+    {
+      "name": "dither-4",
+      "plugin": "studio.dither",
+      "request": "dither-4.request.bin",
+      "response": "dither-4.response.bin",
+      "requestSHA256": "0490d045684b8ecf506f1aaee2d542c021e6e8487b3c25ea27ff534db5e66afc",
+      "responseSHA256": "158ae13ffc30631506df4992fb47b99c9f13de1f4af0678e164dc607c0e07218",
+      "instance": {
+        "instanceId": "vector",
+        "plugin": "studio.dither",
+        "schemaVersion": 1,
+        "implementationVersion": "1.0.0",
+        "params": {
+          "algorithm": "floyd-steinberg",
+          "grainMm": 2
+        }
+      },
+      "context": {
+        "dpi": 300,
+        "widthMm": 1.6086666666666665,
+        "heightMm": 1.1006666666666667,
+        "origin": [
+          0,
+          0
+        ],
+        "seed": 137,
+        "durations": [
+          17.0,
+          41.0,
+          83.0
+        ]
+      },
+      "film": {
+        "index": 1,
+        "seconds": 141.0,
+        "phaseStart": 0.0,
+        "phaseEnd": 1.0
+      }
+    },
+    {
+      "name": "grain-0",
+      "plugin": "studio.grain",
+      "request": "grain-0.request.bin",
+      "response": "grain-0.response.bin",
+      "requestSHA256": "a310ab15d3df54c219f07513e5561a5ec50ce58760f371b73dacd81ea0a209b9",
+      "responseSHA256": "c712096c73ea1ba789837eb14cd3512811eee584dc4d81eb8d37c8fdd0291586",
+      "instance": {
+        "instanceId": "vector",
+        "plugin": "studio.grain",
+        "schemaVersion": 1,
+        "implementationVersion": "1.0.0",
+        "params": {
+          "sizeMm": 0.2,
+          "strength": 20,
+          "seed": 1
+        }
+      },
+      "context": {
+        "dpi": 300,
+        "widthMm": 10.752666666666666,
+        "heightMm": 7.874,
+        "origin": [
+          -11,
+          17
+        ],
+        "seed": 137,
+        "durations": [
+          17.0,
+          41.0,
+          83.0
+        ]
+      },
+      "film": {}
+    },
+    {
+      "name": "grain-1",
+      "plugin": "studio.grain",
+      "request": "grain-1.request.bin",
+      "response": "grain-1.response.bin",
+      "requestSHA256": "943daf4c54a3261ce38d49b31f082aba95b52124f05c23d77f62cf21a984e027",
+      "responseSHA256": "3b688b321d180606c93214d5dcad21a531778e74bd85175efeedb84e2655c613",
+      "instance": {
+        "instanceId": "vector",
+        "plugin": "studio.grain",
+        "schemaVersion": 1,
+        "implementationVersion": "1.0.0",
+        "params": {
+          "sizeMm": 0.05,
+          "strength": 20,
+          "seed": 1
+        }
+      },
+      "context": {
+        "dpi": 300,
+        "widthMm": 1.6086666666666665,
+        "heightMm": 1.1006666666666667,
+        "origin": [
+          -11,
+          17
+        ],
+        "seed": 137,
+        "durations": [
+          17.0,
+          41.0,
+          83.0
+        ]
+      },
+      "film": {}
+    },
+    {
+      "name": "grain-2",
+      "plugin": "studio.grain",
+      "request": "grain-2.request.bin",
+      "response": "grain-2.response.bin",
+      "requestSHA256": "7e2c641255a859fbec4b13f58538daa03989217afbd7362f52cf7390d5478d6e",
+      "responseSHA256": "89072b924e62d3b887c17f2050efdeb4aadb20a4ce94dd28f38bb28259c5e100",
+      "instance": {
+        "instanceId": "vector",
+        "plugin": "studio.grain",
+        "schemaVersion": 1,
+        "implementationVersion": "1.0.0",
+        "params": {
+          "sizeMm": 5,
+          "strength": 20,
+          "seed": 1
+        }
+      },
+      "context": {
+        "dpi": 300,
+        "widthMm": 1.6086666666666665,
+        "heightMm": 1.1006666666666667,
+        "origin": [
+          -11,
+          17
+        ],
+        "seed": 137,
+        "durations": [
+          17.0,
+          41.0,
+          83.0
+        ]
+      },
+      "film": {}
+    },
+    {
+      "name": "grain-3",
+      "plugin": "studio.grain",
+      "request": "grain-3.request.bin",
+      "response": "grain-3.response.bin",
+      "requestSHA256": "1003d6eb49963f22f6e934796fdf136b7404078d2f7cd251cb37d6ab98d9075c",
+      "responseSHA256": "fcd26975f9f5eab5929d54ef8f0f824f27b1b6dc36d9b830f0f956576b6efc08",
+      "instance": {
+        "instanceId": "vector",
+        "plugin": "studio.grain",
+        "schemaVersion": 1,
+        "implementationVersion": "1.0.0",
+        "params": {
+          "sizeMm": 0.2,
+          "strength": 0,
+          "seed": 1
+        }
+      },
+      "context": {
+        "dpi": 300,
+        "widthMm": 1.6086666666666665,
+        "heightMm": 1.1006666666666667,
+        "origin": [
+          -11,
+          17
+        ],
+        "seed": 137,
+        "durations": [
+          17.0,
+          41.0,
+          83.0
+        ]
+      },
+      "film": {}
+    },
+    {
+      "name": "grain-4",
+      "plugin": "studio.grain",
+      "request": "grain-4.request.bin",
+      "response": "grain-4.response.bin",
+      "requestSHA256": "c72c05a1367fb8c8c0cb4a4869e5b7a19385622ccb9e61d24b83404661da1644",
+      "responseSHA256": "f53521aae706068898fc079fb1c79fc33c79a448c2328cda47ef3d7589a5d35d",
+      "instance": {
+        "instanceId": "vector",
+        "plugin": "studio.grain",
+        "schemaVersion": 1,
+        "implementationVersion": "1.0.0",
+        "params": {
+          "sizeMm": 0.2,
+          "strength": 100,
+          "seed": 1
+        }
+      },
+      "context": {
+        "dpi": 300,
+        "widthMm": 1.6086666666666665,
+        "heightMm": 1.1006666666666667,
+        "origin": [
+          -11,
+          17
+        ],
+        "seed": 137,
+        "durations": [
+          17.0,
+          41.0,
+          83.0
+        ]
+      },
+      "film": {}
+    },
+    {
+      "name": "grain-5",
+      "plugin": "studio.grain",
+      "request": "grain-5.request.bin",
+      "response": "grain-5.response.bin",
+      "requestSHA256": "81e89a7df3e6c3fa6652368971bb254bfca7f7cd7e9948f8d9ab8e6797c99a67",
+      "responseSHA256": "beaf6a62922d3a19c61cdbdf1f5102d63c1804d0e45054a50083170060bdf0ed",
+      "instance": {
+        "instanceId": "vector",
+        "plugin": "studio.grain",
+        "schemaVersion": 1,
+        "implementationVersion": "1.0.0",
+        "params": {
+          "sizeMm": 0.2,
+          "strength": 20,
+          "seed": 0
+        }
+      },
+      "context": {
+        "dpi": 300,
+        "widthMm": 1.6086666666666665,
+        "heightMm": 1.1006666666666667,
+        "origin": [
+          -11,
+          17
+        ],
+        "seed": 137,
+        "durations": [
+          17.0,
+          41.0,
+          83.0
+        ]
+      },
+      "film": {}
+    },
+    {
+      "name": "grain-6",
+      "plugin": "studio.grain",
+      "request": "grain-6.request.bin",
+      "response": "grain-6.response.bin",
+      "requestSHA256": "c6ede91fbe0d208696d929ff740ab8917f617f9a0099b99951279269d2929326",
+      "responseSHA256": "e9f3cd64e4d3847370ea9cc7cb53e110048dd7a4cf63be02a49e66085cf31117",
+      "instance": {
+        "instanceId": "vector",
+        "plugin": "studio.grain",
+        "schemaVersion": 1,
+        "implementationVersion": "1.0.0",
+        "params": {
+          "sizeMm": 0.2,
+          "strength": 20,
+          "seed": 4294967295
+        }
+      },
+      "context": {
+        "dpi": 300,
+        "widthMm": 1.6086666666666665,
+        "heightMm": 1.1006666666666667,
+        "origin": [
+          -11,
+          17
+        ],
+        "seed": 137,
+        "durations": [
+          17.0,
+          41.0,
+          83.0
+        ]
+      },
+      "film": {}
+    },
+    {
+      "name": "grain-extended-origin",
+      "plugin": "studio.grain",
+      "request": "grain-extended-origin.request.bin",
+      "response": "grain-extended-origin.response.bin",
+      "requestSHA256": "3d59d56de332a318dd44c3dabf0550743b4c6a6ff3d824e1f4ed39322985245c",
+      "responseSHA256": "50cc880d0c561601e3e95085636262cbfb72ec6aea3a02afa07bcfb406000e10",
+      "instance": {
+        "instanceId": "vector",
+        "plugin": "studio.grain",
+        "schemaVersion": 1,
+        "implementationVersion": "1.0.0",
+        "params": {
+          "sizeMm": 0.2,
+          "strength": 20,
+          "seed": 1
+        }
+      },
+      "context": {
+        "dpi": 300,
+        "widthMm": 1.6086666666666665,
+        "heightMm": 1.1006666666666667,
+        "origin": [
+          9007199254740991,
+          -9007199254740991
+        ],
+        "seed": 137,
+        "durations": [
+          17.0,
+          41.0,
+          83.0
+        ]
+      },
+      "film": {}
+    },
+    {
+      "name": "halftone-0",
+      "plugin": "studio.halftone",
+      "request": "halftone-0.request.bin",
+      "response": "halftone-0.response.bin",
+      "requestSHA256": "95b93c35c032460b616885feb2d248473a331c25bdfa1789eb233ef57062012e",
+      "responseSHA256": "a5809e8a2ab0fe60800c47ab7ed94efcc234adbc658b8e4f1317232b565c07d5",
+      "instance": {
+        "instanceId": "vector",
+        "plugin": "studio.halftone",
+        "schemaVersion": 1,
+        "implementationVersion": "1.0.0",
+        "params": {
+          "lpi": 15
+        }
+      },
+      "context": {
+        "dpi": 300,
+        "widthMm": 10.752666666666666,
+        "heightMm": 7.874,
+        "origin": [
+          0,
+          0
+        ],
+        "seed": 137,
+        "durations": [
+          17.0,
+          41.0,
+          83.0
+        ]
+      },
+      "film": {
+        "index": 1,
+        "seconds": 141.0,
+        "phaseStart": 0.0,
+        "phaseEnd": 1.0
+      }
+    },
+    {
+      "name": "halftone-1",
+      "plugin": "studio.halftone",
+      "request": "halftone-1.request.bin",
+      "response": "halftone-1.response.bin",
+      "requestSHA256": "0f65e8fe7925412a29f3beb8d8b416ffc7edf134aad4dbcc5c477b734fbf28e9",
+      "responseSHA256": "6bc5ce6e4eebda58bb1d0048e2ec4c003e1575e3fa5c45f61e01f9a6f71990ad",
+      "instance": {
+        "instanceId": "vector",
+        "plugin": "studio.halftone",
+        "schemaVersion": 1,
+        "implementationVersion": "1.0.0",
+        "params": {
+          "lpi": 5
+        }
+      },
+      "context": {
+        "dpi": 300,
+        "widthMm": 1.6086666666666665,
+        "heightMm": 1.1006666666666667,
+        "origin": [
+          0,
+          0
+        ],
+        "seed": 137,
+        "durations": [
+          17.0,
+          41.0,
+          83.0
+        ]
+      },
+      "film": {
+        "index": 1,
+        "seconds": 141.0,
+        "phaseStart": 0.0,
+        "phaseEnd": 1.0
+      }
+    },
+    {
+      "name": "halftone-2",
+      "plugin": "studio.halftone",
+      "request": "halftone-2.request.bin",
+      "response": "halftone-2.response.bin",
+      "requestSHA256": "6b2e68c38fd58fc930420ceac582d8b69413d2817e174477c304445bfc630403",
+      "responseSHA256": "af0e0403f8c6fd91af28a39f86d92b8eb3aaa7891cdc306e6f6c04c6aa33685e",
+      "instance": {
+        "instanceId": "vector",
+        "plugin": "studio.halftone",
+        "schemaVersion": 1,
+        "implementationVersion": "1.0.0",
+        "params": {
+          "lpi": 75
+        }
+      },
+      "context": {
+        "dpi": 300,
+        "widthMm": 1.6086666666666665,
+        "heightMm": 1.1006666666666667,
+        "origin": [
+          0,
+          0
+        ],
+        "seed": 137,
+        "durations": [
+          17.0,
+          41.0,
+          83.0
+        ]
+      },
+      "film": {
+        "index": 1,
+        "seconds": 141.0,
+        "phaseStart": 0.0,
+        "phaseEnd": 1.0
+      }
+    },
+    {
+      "name": "hatch-0",
+      "plugin": "studio.hatch",
+      "request": "hatch-0.request.bin",
+      "response": "hatch-0.response.bin",
+      "requestSHA256": "361d4a11847e0d79c13ffcbce3e47d3c0507e229bdee528d448765853c80d24a",
+      "responseSHA256": "024e7f53133c276d80f88d1fe80f1ffd1524dc4d46b5ff403ed55b91c777dd4a",
+      "instance": {
+        "instanceId": "vector",
+        "plugin": "studio.hatch",
+        "schemaVersion": 1,
+        "implementationVersion": "1.0.0",
+        "params": {
+          "angle": 45,
+          "spacingMm": 1,
+          "strokeMm": 0.15,
+          "layers": 2,
+          "invert": false
+        }
+      },
+      "context": {
+        "dpi": 300,
+        "widthMm": 10.752666666666666,
+        "heightMm": 7.874,
+        "origin": [
+          -11,
+          17
+        ],
+        "seed": 137,
+        "durations": [
+          17.0,
+          41.0,
+          83.0
+        ]
+      },
+      "film": {
+        "index": 1,
+        "seconds": 141.0,
+        "phaseStart": 0.0,
+        "phaseEnd": 1.0
+      }
+    },
+    {
+      "name": "hatch-1",
+      "plugin": "studio.hatch",
+      "request": "hatch-1.request.bin",
+      "response": "hatch-1.response.bin",
+      "requestSHA256": "62bb88fc70445d2e1b0ede06163d50e1c23748aa3792e309946002ed719304e9",
+      "responseSHA256": "d7aaa5f7d3571d06d9eb89e3cb115c33d10d57cd3183a8c9c088541e7be409a0",
+      "instance": {
+        "instanceId": "vector",
+        "plugin": "studio.hatch",
+        "schemaVersion": 1,
+        "implementationVersion": "1.0.0",
+        "params": {
+          "angle": 0,
+          "spacingMm": 1,
+          "strokeMm": 0.15,
+          "layers": 2,
+          "invert": false
+        }
+      },
+      "context": {
+        "dpi": 300,
+        "widthMm": 1.6086666666666665,
+        "heightMm": 1.1006666666666667,
+        "origin": [
+          -11,
+          17
+        ],
+        "seed": 137,
+        "durations": [
+          17.0,
+          41.0,
+          83.0
+        ]
+      },
+      "film": {
+        "index": 1,
+        "seconds": 141.0,
+        "phaseStart": 0.0,
+        "phaseEnd": 1.0
+      }
+    },
+    {
+      "name": "hatch-2",
+      "plugin": "studio.hatch",
+      "request": "hatch-2.request.bin",
+      "response": "hatch-2.response.bin",
+      "requestSHA256": "ea1fad4624110ddb7fba327d109f19c150890d4205bd3dfe61da51d50e5e838e",
+      "responseSHA256": "115f76ab64417dbd6ce32be63e3f25ef19a6196f13f37881a141e8d73502b934",
+      "instance": {
+        "instanceId": "vector",
+        "plugin": "studio.hatch",
+        "schemaVersion": 1,
+        "implementationVersion": "1.0.0",
+        "params": {
+          "angle": 179,
+          "spacingMm": 1,
+          "strokeMm": 0.15,
+          "layers": 2,
+          "invert": false
+        }
+      },
+      "context": {
+        "dpi": 300,
+        "widthMm": 1.6086666666666665,
+        "heightMm": 1.1006666666666667,
+        "origin": [
+          -11,
+          17
+        ],
+        "seed": 137,
+        "durations": [
+          17.0,
+          41.0,
+          83.0
+        ]
+      },
+      "film": {
+        "index": 1,
+        "seconds": 141.0,
+        "phaseStart": 0.0,
+        "phaseEnd": 1.0
+      }
+    },
+    {
+      "name": "hatch-4",
+      "plugin": "studio.hatch",
+      "request": "hatch-4.request.bin",
+      "response": "hatch-4.response.bin",
+      "requestSHA256": "5da9332a0570624357642ccfcf3ac2c45d39876dcde1859f0cb59cbce3078220",
+      "responseSHA256": "ad2ce064ebdbacdf643992586002753d587152b20c079b5ae11727540fb267bd",
+      "instance": {
+        "instanceId": "vector",
+        "plugin": "studio.hatch",
+        "schemaVersion": 1,
+        "implementationVersion": "1.0.0",
+        "params": {
+          "angle": 45,
+          "spacingMm": 5,
+          "strokeMm": 0.15,
+          "layers": 2,
+          "invert": false
+        }
+      },
+      "context": {
+        "dpi": 300,
+        "widthMm": 1.6086666666666665,
+        "heightMm": 1.1006666666666667,
+        "origin": [
+          -11,
+          17
+        ],
+        "seed": 137,
+        "durations": [
+          17.0,
+          41.0,
+          83.0
+        ]
+      },
+      "film": {
+        "index": 1,
+        "seconds": 141.0,
+        "phaseStart": 0.0,
+        "phaseEnd": 1.0
+      }
+    },
+    {
+      "name": "hatch-5",
+      "plugin": "studio.hatch",
+      "request": "hatch-5.request.bin",
+      "response": "hatch-5.response.bin",
+      "requestSHA256": "7dca7436fc09f08c159a4d3b79ce6087374d36694ad6d0e36c1ab9eaa2c74273",
+      "responseSHA256": "5027801a0b4e1300b8eb04a692408b2c7e0d80cd36af6df9108bd05bcd1007aa",
+      "instance": {
+        "instanceId": "vector",
+        "plugin": "studio.hatch",
+        "schemaVersion": 1,
+        "implementationVersion": "1.0.0",
+        "params": {
+          "angle": 45,
+          "spacingMm": 1,
+          "strokeMm": 0.05,
+          "layers": 2,
+          "invert": false
+        }
+      },
+      "context": {
+        "dpi": 300,
+        "widthMm": 1.6086666666666665,
+        "heightMm": 1.1006666666666667,
+        "origin": [
+          -11,
+          17
+        ],
+        "seed": 137,
+        "durations": [
+          17.0,
+          41.0,
+          83.0
+        ]
+      },
+      "film": {
+        "index": 1,
+        "seconds": 141.0,
+        "phaseStart": 0.0,
+        "phaseEnd": 1.0
+      }
+    },
+    {
+      "name": "hatch-7",
+      "plugin": "studio.hatch",
+      "request": "hatch-7.request.bin",
+      "response": "hatch-7.response.bin",
+      "requestSHA256": "6e0a13cf955fad68ee91e1b628b6acd09d90654d751c344c41fe6353f4899791",
+      "responseSHA256": "d7abcec49a39ef6c7df51e749eafcd9531b2397114cbe1556d711cbf2695ccde",
+      "instance": {
+        "instanceId": "vector",
+        "plugin": "studio.hatch",
+        "schemaVersion": 1,
+        "implementationVersion": "1.0.0",
+        "params": {
+          "angle": 45,
+          "spacingMm": 1,
+          "strokeMm": 0.15,
+          "layers": 1,
+          "invert": false
+        }
+      },
+      "context": {
+        "dpi": 300,
+        "widthMm": 1.6086666666666665,
+        "heightMm": 1.1006666666666667,
+        "origin": [
+          -11,
+          17
+        ],
+        "seed": 137,
+        "durations": [
+          17.0,
+          41.0,
+          83.0
+        ]
+      },
+      "film": {
+        "index": 1,
+        "seconds": 141.0,
+        "phaseStart": 0.0,
+        "phaseEnd": 1.0
+      }
+    },
+    {
+      "name": "hatch-8",
+      "plugin": "studio.hatch",
+      "request": "hatch-8.request.bin",
+      "response": "hatch-8.response.bin",
+      "requestSHA256": "2d278340a9906c3af589ae40b32b9e11a50361fbf3a8202f327f5497064c2aff",
+      "responseSHA256": "b211fcc1103266c643aff88bae015bd3c83d0b4613b14bb6b8a37cabf62ce086",
+      "instance": {
+        "instanceId": "vector",
+        "plugin": "studio.hatch",
+        "schemaVersion": 1,
+        "implementationVersion": "1.0.0",
+        "params": {
+          "angle": 45,
+          "spacingMm": 1,
+          "strokeMm": 0.15,
+          "layers": 4,
+          "invert": false
+        }
+      },
+      "context": {
+        "dpi": 300,
+        "widthMm": 1.6086666666666665,
+        "heightMm": 1.1006666666666667,
+        "origin": [
+          -11,
+          17
+        ],
+        "seed": 137,
+        "durations": [
+          17.0,
+          41.0,
+          83.0
+        ]
+      },
+      "film": {
+        "index": 1,
+        "seconds": 141.0,
+        "phaseStart": 0.0,
+        "phaseEnd": 1.0
+      }
+    },
+    {
+      "name": "hatch-9",
+      "plugin": "studio.hatch",
+      "request": "hatch-9.request.bin",
+      "response": "hatch-9.response.bin",
+      "requestSHA256": "e7740ac3619c92bbcfed5f26951558b58eaf29a56a69e56519383d60de472479",
+      "responseSHA256": "063c845c6796e543b92f2d4dde5156e3f6a7214066106e9e0715b0af85ee7135",
+      "instance": {
+        "instanceId": "vector",
+        "plugin": "studio.hatch",
+        "schemaVersion": 1,
+        "implementationVersion": "1.0.0",
+        "params": {
+          "angle": 45,
+          "spacingMm": 1,
+          "strokeMm": 0.15,
+          "layers": 2,
+          "invert": false
+        }
+      },
+      "context": {
+        "dpi": 300,
+        "widthMm": 1.6086666666666665,
+        "heightMm": 1.1006666666666667,
+        "origin": [
+          -11,
+          17
+        ],
+        "seed": 137,
+        "durations": [
+          17.0,
+          41.0,
+          83.0
+        ]
+      },
+      "film": {
+        "index": 1,
+        "seconds": 141.0,
+        "phaseStart": 0.0,
+        "phaseEnd": 1.0
+      }
+    },
+    {
+      "name": "hatch-10",
+      "plugin": "studio.hatch",
+      "request": "hatch-10.request.bin",
+      "response": "hatch-10.response.bin",
+      "requestSHA256": "8d34f0e827d4689dd18a89c79c2f878e708f0a1210de6a287cab6c9b3f614504",
+      "responseSHA256": "78abb47b624589f35bb765aa4cfd73609198130c210025cd652694d68b84086e",
+      "instance": {
+        "instanceId": "vector",
+        "plugin": "studio.hatch",
+        "schemaVersion": 1,
+        "implementationVersion": "1.0.0",
+        "params": {
+          "angle": 45,
+          "spacingMm": 1,
+          "strokeMm": 0.15,
+          "layers": 2,
+          "invert": true
+        }
+      },
+      "context": {
+        "dpi": 300,
+        "widthMm": 1.6086666666666665,
+        "heightMm": 1.1006666666666667,
+        "origin": [
+          -11,
+          17
+        ],
+        "seed": 137,
+        "durations": [
+          17.0,
+          41.0,
+          83.0
+        ]
+      },
+      "film": {
+        "index": 1,
+        "seconds": 141.0,
+        "phaseStart": 0.0,
+        "phaseEnd": 1.0
+      }
+    },
+    {
+      "name": "hatch-extended-origin",
+      "plugin": "studio.hatch",
+      "request": "hatch-extended-origin.request.bin",
+      "response": "hatch-extended-origin.response.bin",
+      "requestSHA256": "94a3a0d2d2c2027ed1565c490ab7ac36a269ba707be1c8ca9eb92d33e2673fa2",
+      "responseSHA256": "85ed10e52b3f16d769b0601f6cba734fd2d29268936602b9dd464acad295893a",
+      "instance": {
+        "instanceId": "vector",
+        "plugin": "studio.hatch",
+        "schemaVersion": 1,
+        "implementationVersion": "1.0.0",
+        "params": {
+          "angle": 45,
+          "spacingMm": 1,
+          "strokeMm": 0.15,
+          "layers": 2,
+          "invert": false
+        }
+      },
+      "context": {
+        "dpi": 300,
+        "widthMm": 1.6086666666666665,
+        "heightMm": 1.1006666666666667,
+        "origin": [
+          9007199254740991,
+          -9007199254740991
+        ],
+        "seed": 137,
+        "durations": [
+          17.0,
+          41.0,
+          83.0
+        ]
+      },
+      "film": {
+        "index": 1,
+        "seconds": 141.0,
+        "phaseStart": 0.0,
+        "phaseEnd": 1.0
+      }
+    },
+    {
+      "name": "levels-0",
+      "plugin": "studio.levels",
+      "request": "levels-0.request.bin",
+      "response": "levels-0.response.bin",
+      "requestSHA256": "d4faa6ca61f5fe482d12e108f4640f280e74c7979af21e85770c9aef6447a055",
+      "responseSHA256": "ded3cc99e57c02a862541d91b3d47caef81eccb11a159e1c029fe8e0f40bf407",
+      "instance": {
+        "instanceId": "vector",
+        "plugin": "studio.levels",
+        "schemaVersion": 1,
+        "implementationVersion": "1.0.0",
+        "params": {
+          "black": 0,
+          "white": 255,
+          "gamma": 1
+        }
+      },
+      "context": {
+        "dpi": 300,
+        "widthMm": 10.752666666666666,
+        "heightMm": 7.874,
+        "origin": [
+          0,
+          0
+        ],
+        "seed": 137,
+        "durations": [
+          17.0,
+          41.0,
+          83.0
+        ]
+      },
+      "film": {}
+    },
+    {
+      "name": "levels-1",
+      "plugin": "studio.levels",
+      "request": "levels-1.request.bin",
+      "response": "levels-1.response.bin",
+      "requestSHA256": "2d606671dcd00b8add7400074e4150542504f5e02ece72f6a91f90ca439bd197",
+      "responseSHA256": "2bf9bea15df8c94cb859713efad46f4093e76193a58cf29e5412cf2fd85b2a4d",
+      "instance": {
+        "instanceId": "vector",
+        "plugin": "studio.levels",
+        "schemaVersion": 1,
+        "implementationVersion": "1.0.0",
+        "params": {
+          "black": 0,
+          "white": 255,
+          "gamma": 1
+        }
+      },
+      "context": {
+        "dpi": 300,
+        "widthMm": 1.6086666666666665,
+        "heightMm": 1.1006666666666667,
+        "origin": [
+          0,
+          0
+        ],
+        "seed": 137,
+        "durations": [
+          17.0,
+          41.0,
+          83.0
+        ]
+      },
+      "film": {}
+    },
+    {
+      "name": "levels-2",
+      "plugin": "studio.levels",
+      "request": "levels-2.request.bin",
+      "response": "levels-2.response.bin",
+      "requestSHA256": "cb13950d39766057563966318af5540a3144e008c26f2f807eb3a84a051878bf",
+      "responseSHA256": "184da28ae6a6b3cbfd7389fbcb789bbe1faa59b7fd328ab9556e3bb564c4611b",
+      "instance": {
+        "instanceId": "vector",
+        "plugin": "studio.levels",
+        "schemaVersion": 1,
+        "implementationVersion": "1.0.0",
+        "params": {
+          "black": 254,
+          "white": 255,
+          "gamma": 1
+        }
+      },
+      "context": {
+        "dpi": 300,
+        "widthMm": 1.6086666666666665,
+        "heightMm": 1.1006666666666667,
+        "origin": [
+          0,
+          0
+        ],
+        "seed": 137,
+        "durations": [
+          17.0,
+          41.0,
+          83.0
+        ]
+      },
+      "film": {}
+    },
+    {
+      "name": "levels-3",
+      "plugin": "studio.levels",
+      "request": "levels-3.request.bin",
+      "response": "levels-3.response.bin",
+      "requestSHA256": "d059e6851d8774439ac5de42a4450dabba9456a1833605bff950da3f3336b09f",
+      "responseSHA256": "d3adb4a0d5150a1c9ab076d9817b0dab1fa09214ca79ed9d3e278804750fb8b9",
+      "instance": {
+        "instanceId": "vector",
+        "plugin": "studio.levels",
+        "schemaVersion": 1,
+        "implementationVersion": "1.0.0",
+        "params": {
+          "black": 0,
+          "white": 1,
+          "gamma": 1
+        }
+      },
+      "context": {
+        "dpi": 300,
+        "widthMm": 1.6086666666666665,
+        "heightMm": 1.1006666666666667,
+        "origin": [
+          0,
+          0
+        ],
+        "seed": 137,
+        "durations": [
+          17.0,
+          41.0,
+          83.0
+        ]
+      },
+      "film": {}
+    },
+    {
+      "name": "levels-4",
+      "plugin": "studio.levels",
+      "request": "levels-4.request.bin",
+      "response": "levels-4.response.bin",
+      "requestSHA256": "fca5dd441accf6ecf62f2e9faf29234cefbd4f588e39c383bc214fd25d48a651",
+      "responseSHA256": "042cfa0f20042f4ee58c16a96f3fcc7bceeb4b4231e7badd390fd8f71802fd46",
+      "instance": {
+        "instanceId": "vector",
+        "plugin": "studio.levels",
+        "schemaVersion": 1,
+        "implementationVersion": "1.0.0",
+        "params": {
+          "black": 0,
+          "white": 255,
+          "gamma": 1
+        }
+      },
+      "context": {
+        "dpi": 300,
+        "widthMm": 1.6086666666666665,
+        "heightMm": 1.1006666666666667,
+        "origin": [
+          0,
+          0
+        ],
+        "seed": 137,
+        "durations": [
+          17.0,
+          41.0,
+          83.0
+        ]
+      },
+      "film": {}
+    },
+    {
+      "name": "levels-5",
+      "plugin": "studio.levels",
+      "request": "levels-5.request.bin",
+      "response": "levels-5.response.bin",
+      "requestSHA256": "6b752cd74aae0e2272a7bf817fe24f7228dfa194a845c371c970d65b12215216",
+      "responseSHA256": "bd4362a59004f84ef4b29f94922930a5b7cc9e4466c3cbc82ba5569058a4a302",
+      "instance": {
+        "instanceId": "vector",
+        "plugin": "studio.levels",
+        "schemaVersion": 1,
+        "implementationVersion": "1.0.0",
+        "params": {
+          "black": 0,
+          "white": 255,
+          "gamma": 0.1
+        }
+      },
+      "context": {
+        "dpi": 300,
+        "widthMm": 1.6086666666666665,
+        "heightMm": 1.1006666666666667,
+        "origin": [
+          0,
+          0
+        ],
+        "seed": 137,
+        "durations": [
+          17.0,
+          41.0,
+          83.0
+        ]
+      },
+      "film": {}
+    },
+    {
+      "name": "levels-6",
+      "plugin": "studio.levels",
+      "request": "levels-6.request.bin",
+      "response": "levels-6.response.bin",
+      "requestSHA256": "9f9d57c1fa34384335584a92a6ce6f73911d486cc0d57868774bb194ca60feb3",
+      "responseSHA256": "5ed962c592d64fb546ab0ca834cc1dc968cdbb7e691118f7e68f47d981adb5c5",
+      "instance": {
+        "instanceId": "vector",
+        "plugin": "studio.levels",
+        "schemaVersion": 1,
+        "implementationVersion": "1.0.0",
+        "params": {
+          "black": 0,
+          "white": 255,
+          "gamma": 4
+        }
+      },
+      "context": {
+        "dpi": 300,
+        "widthMm": 1.6086666666666665,
+        "heightMm": 1.1006666666666667,
+        "origin": [
+          0,
+          0
+        ],
+        "seed": 137,
+        "durations": [
+          17.0,
+          41.0,
+          83.0
+        ]
+      },
+      "film": {}
+    },
+    {
+      "name": "levels-7",
+      "plugin": "studio.levels",
+      "request": "levels-7.request.bin",
+      "response": "levels-7.response.bin",
+      "requestSHA256": "ee8ceddfaa8de7df9fc732a05c0cb750d6d7a5b3c178e34da4453f89a0b548ce",
+      "responseSHA256": "e8080d81aec2eb1c27b09eb4fbc10a4d882a2b8c7c2e8d1f3b3b03a1955afa44",
+      "instance": {
+        "instanceId": "vector",
+        "plugin": "studio.levels",
+        "schemaVersion": 1,
+        "implementationVersion": "1.0.0",
+        "params": {
+          "black": 13,
+          "white": 219,
+          "gamma": 1.7
+        }
+      },
+      "context": {
+        "dpi": 300,
+        "widthMm": 1.6086666666666665,
+        "heightMm": 1.1006666666666667,
+        "origin": [
+          0,
+          0
+        ],
+        "seed": 137,
+        "durations": [
+          17.0,
+          41.0,
+          83.0
+        ]
+      },
+      "film": {}
+    },
+    {
+      "name": "palette-0",
+      "plugin": "studio.palette",
+      "request": "palette-0.request.bin",
+      "response": "palette-0.response.bin",
+      "requestSHA256": "d96d4a4ad196b99c00795b2fa27b1118761cd0c877cab074065514b96c31b6b3",
+      "responseSHA256": "e1aa40c676ecded03cbb7b62797d98c1726ff6e9ad790579426aeca33042bd20",
+      "instance": {
+        "instanceId": "vector",
+        "plugin": "studio.palette",
+        "schemaVersion": 1,
+        "implementationVersion": "1.0.0",
+        "params": {
+          "colors": 4,
+          "method": "nearest",
+          "color1": "#000000",
+          "color2": "#555555",
+          "color3": "#aaaaaa",
+          "color4": "#ffffff",
+          "color5": "#ff0000",
+          "color6": "#00ff00",
+          "color7": "#0000ff",
+          "color8": "#ffff00"
+        }
+      },
+      "context": {
+        "dpi": 300,
+        "widthMm": 10.752666666666666,
+        "heightMm": 7.874,
+        "origin": [
+          0,
+          0
+        ],
+        "seed": 137,
+        "durations": [
+          17.0,
+          41.0,
+          83.0
+        ]
+      },
+      "film": {}
+    },
+    {
+      "name": "palette-1",
+      "plugin": "studio.palette",
+      "request": "palette-1.request.bin",
+      "response": "palette-1.response.bin",
+      "requestSHA256": "c7200c0bacba2c82dc2156ff2489da1f45427875b7beabe02c4ec4e54dbff205",
+      "responseSHA256": "e3c923ab9e9af588b662f1d5a4cc2bd8073392e1c3abc12cfd902537d5f56bfc",
+      "instance": {
+        "instanceId": "vector",
+        "plugin": "studio.palette",
+        "schemaVersion": 1,
+        "implementationVersion": "1.0.0",
+        "params": {
+          "colors": 2,
+          "method": "nearest",
+          "color1": "#000000",
+          "color2": "#555555",
+          "color3": "#aaaaaa",
+          "color4": "#ffffff",
+          "color5": "#ff0000",
+          "color6": "#00ff00",
+          "color7": "#0000ff",
+          "color8": "#ffff00"
+        }
+      },
+      "context": {
+        "dpi": 300,
+        "widthMm": 1.6086666666666665,
+        "heightMm": 1.1006666666666667,
+        "origin": [
+          0,
+          0
+        ],
+        "seed": 137,
+        "durations": [
+          17.0,
+          41.0,
+          83.0
+        ]
+      },
+      "film": {}
+    },
+    {
+      "name": "palette-2",
+      "plugin": "studio.palette",
+      "request": "palette-2.request.bin",
+      "response": "palette-2.response.bin",
+      "requestSHA256": "58b700e209cb6ced31ecfa9befa1820d553d643d0be9518035b32a6b6b43f827",
+      "responseSHA256": "6527b15c9583bf382dbe4ddb3862602be8b7df2f259f589ff55132ce7beb59be",
+      "instance": {
+        "instanceId": "vector",
+        "plugin": "studio.palette",
+        "schemaVersion": 1,
+        "implementationVersion": "1.0.0",
+        "params": {
+          "colors": 8,
+          "method": "nearest",
+          "color1": "#000000",
+          "color2": "#555555",
+          "color3": "#aaaaaa",
+          "color4": "#ffffff",
+          "color5": "#ff0000",
+          "color6": "#00ff00",
+          "color7": "#0000ff",
+          "color8": "#ffff00"
+        }
+      },
+      "context": {
+        "dpi": 300,
+        "widthMm": 1.6086666666666665,
+        "heightMm": 1.1006666666666667,
+        "origin": [
+          0,
+          0
+        ],
+        "seed": 137,
+        "durations": [
+          17.0,
+          41.0,
+          83.0
+        ]
+      },
+      "film": {}
+    },
+    {
+      "name": "palette-3",
+      "plugin": "studio.palette",
+      "request": "palette-3.request.bin",
+      "response": "palette-3.response.bin",
+      "requestSHA256": "b5191659ac46afa0738da23c81ea834604f69c6cec1643f3deb36736b8f2908e",
+      "responseSHA256": "9b6db356f271cf5c693dec472a26f820c63f7059c6f9cb25d1d47b082b92dbf5",
+      "instance": {
+        "instanceId": "vector",
+        "plugin": "studio.palette",
+        "schemaVersion": 1,
+        "implementationVersion": "1.0.0",
+        "params": {
+          "colors": 4,
+          "method": "nearest",
+          "color1": "#000000",
+          "color2": "#555555",
+          "color3": "#aaaaaa",
+          "color4": "#ffffff",
+          "color5": "#ff0000",
+          "color6": "#00ff00",
+          "color7": "#0000ff",
+          "color8": "#ffff00"
+        }
+      },
+      "context": {
+        "dpi": 300,
+        "widthMm": 1.6086666666666665,
+        "heightMm": 1.1006666666666667,
+        "origin": [
+          0,
+          0
+        ],
+        "seed": 137,
+        "durations": [
+          17.0,
+          41.0,
+          83.0
+        ]
+      },
+      "film": {}
+    },
+    {
+      "name": "palette-4",
+      "plugin": "studio.palette",
+      "request": "palette-4.request.bin",
+      "response": "palette-4.response.bin",
+      "requestSHA256": "d0c655cbab1c861e45b661a722480ee5a55a4ff1036d3684adac29419bce85fd",
+      "responseSHA256": "ad619d5ad20165f598e056825aac9a13f309aba272757521cc98aaceadd15e66",
+      "instance": {
+        "instanceId": "vector",
+        "plugin": "studio.palette",
+        "schemaVersion": 1,
+        "implementationVersion": "1.0.0",
+        "params": {
+          "colors": 4,
+          "method": "luminance",
+          "color1": "#000000",
+          "color2": "#555555",
+          "color3": "#aaaaaa",
+          "color4": "#ffffff",
+          "color5": "#ff0000",
+          "color6": "#00ff00",
+          "color7": "#0000ff",
+          "color8": "#ffff00"
+        }
+      },
+      "context": {
+        "dpi": 300,
+        "widthMm": 1.6086666666666665,
+        "heightMm": 1.1006666666666667,
+        "origin": [
+          0,
+          0
+        ],
+        "seed": 137,
+        "durations": [
+          17.0,
+          41.0,
+          83.0
+        ]
+      },
+      "film": {}
+    },
+    {
+      "name": "palette-5",
+      "plugin": "studio.palette",
+      "request": "palette-5.request.bin",
+      "response": "palette-5.response.bin",
+      "requestSHA256": "154966dbf6b21c473f3b96b457af322103abafb919b585645705e18ea271d4a5",
+      "responseSHA256": "ba456e192f1ac4611a4b26a503c4cee696ac869437f7b08ee5288e429f1bdc08",
+      "instance": {
+        "instanceId": "vector",
+        "plugin": "studio.palette",
+        "schemaVersion": 1,
+        "implementationVersion": "1.0.0",
+        "params": {
+          "colors": 4,
+          "method": "nearest",
+          "color1": "#1f4387",
+          "color2": "#555555",
+          "color3": "#aaaaaa",
+          "color4": "#ffffff",
+          "color5": "#ff0000",
+          "color6": "#00ff00",
+          "color7": "#0000ff",
+          "color8": "#ffff00"
+        }
+      },
+      "context": {
+        "dpi": 300,
+        "widthMm": 1.6086666666666665,
+        "heightMm": 1.1006666666666667,
+        "origin": [
+          0,
+          0
+        ],
+        "seed": 137,
+        "durations": [
+          17.0,
+          41.0,
+          83.0
+        ]
+      },
+      "film": {}
+    },
+    {
+      "name": "palette-6",
+      "plugin": "studio.palette",
+      "request": "palette-6.request.bin",
+      "response": "palette-6.response.bin",
+      "requestSHA256": "7fde1d49e9c3e1cb7951f8c584e9326de2dc0d8ff8f81bd737ca3486eb36a07e",
+      "responseSHA256": "0a710df5d86e8d6470ea7a8f3b72509aea8f5962aed11b3799b214ab0e14e3c9",
+      "instance": {
+        "instanceId": "vector",
+        "plugin": "studio.palette",
+        "schemaVersion": 1,
+        "implementationVersion": "1.0.0",
+        "params": {
+          "colors": 4,
+          "method": "nearest",
+          "color1": "#000000",
+          "color2": "#1f4387",
+          "color3": "#aaaaaa",
+          "color4": "#ffffff",
+          "color5": "#ff0000",
+          "color6": "#00ff00",
+          "color7": "#0000ff",
+          "color8": "#ffff00"
+        }
+      },
+      "context": {
+        "dpi": 300,
+        "widthMm": 1.6086666666666665,
+        "heightMm": 1.1006666666666667,
+        "origin": [
+          0,
+          0
+        ],
+        "seed": 137,
+        "durations": [
+          17.0,
+          41.0,
+          83.0
+        ]
+      },
+      "film": {}
+    },
+    {
+      "name": "palette-7",
+      "plugin": "studio.palette",
+      "request": "palette-7.request.bin",
+      "response": "palette-7.response.bin",
+      "requestSHA256": "d77604462252fbbcd8f27db8c2d308007826864e7abd52fe8e1367123b47c5c7",
+      "responseSHA256": "379892be51c84eafb29e97605b0f5414de54bf8b4d2616933e4dc9f195d7713c",
+      "instance": {
+        "instanceId": "vector",
+        "plugin": "studio.palette",
+        "schemaVersion": 1,
+        "implementationVersion": "1.0.0",
+        "params": {
+          "colors": 4,
+          "method": "nearest",
+          "color1": "#000000",
+          "color2": "#555555",
+          "color3": "#1f4387",
+          "color4": "#ffffff",
+          "color5": "#ff0000",
+          "color6": "#00ff00",
+          "color7": "#0000ff",
+          "color8": "#ffff00"
+        }
+      },
+      "context": {
+        "dpi": 300,
+        "widthMm": 1.6086666666666665,
+        "heightMm": 1.1006666666666667,
+        "origin": [
+          0,
+          0
+        ],
+        "seed": 137,
+        "durations": [
+          17.0,
+          41.0,
+          83.0
+        ]
+      },
+      "film": {}
+    },
+    {
+      "name": "palette-8",
+      "plugin": "studio.palette",
+      "request": "palette-8.request.bin",
+      "response": "palette-8.response.bin",
+      "requestSHA256": "912ea4858d91039cb519fb236cc52c5733447c40e286efd053deca4355732ba9",
+      "responseSHA256": "9d3451a5e98965c00e05a0574f5fbfd8f426cf4b64bb92a02fad68f431f6006d",
+      "instance": {
+        "instanceId": "vector",
+        "plugin": "studio.palette",
+        "schemaVersion": 1,
+        "implementationVersion": "1.0.0",
+        "params": {
+          "colors": 4,
+          "method": "nearest",
+          "color1": "#000000",
+          "color2": "#555555",
+          "color3": "#aaaaaa",
+          "color4": "#1f4387",
+          "color5": "#ff0000",
+          "color6": "#00ff00",
+          "color7": "#0000ff",
+          "color8": "#ffff00"
+        }
+      },
+      "context": {
+        "dpi": 300,
+        "widthMm": 1.6086666666666665,
+        "heightMm": 1.1006666666666667,
+        "origin": [
+          0,
+          0
+        ],
+        "seed": 137,
+        "durations": [
+          17.0,
+          41.0,
+          83.0
+        ]
+      },
+      "film": {}
+    },
+    {
+      "name": "palette-9",
+      "plugin": "studio.palette",
+      "request": "palette-9.request.bin",
+      "response": "palette-9.response.bin",
+      "requestSHA256": "309b60c7145068d0dc5d82bcef23ca39091b267812dfc5bca894f19a3a770414",
+      "responseSHA256": "596429e119c51d4433fc58b5bb5e3a80b8ebb635321a0f4e6badd9e4d5c18f53",
+      "instance": {
+        "instanceId": "vector",
+        "plugin": "studio.palette",
+        "schemaVersion": 1,
+        "implementationVersion": "1.0.0",
+        "params": {
+          "colors": 4,
+          "method": "nearest",
+          "color1": "#000000",
+          "color2": "#555555",
+          "color3": "#aaaaaa",
+          "color4": "#ffffff",
+          "color5": "#1f4387",
+          "color6": "#00ff00",
+          "color7": "#0000ff",
+          "color8": "#ffff00"
+        }
+      },
+      "context": {
+        "dpi": 300,
+        "widthMm": 1.6086666666666665,
+        "heightMm": 1.1006666666666667,
+        "origin": [
+          0,
+          0
+        ],
+        "seed": 137,
+        "durations": [
+          17.0,
+          41.0,
+          83.0
+        ]
+      },
+      "film": {}
+    },
+    {
+      "name": "palette-10",
+      "plugin": "studio.palette",
+      "request": "palette-10.request.bin",
+      "response": "palette-10.response.bin",
+      "requestSHA256": "6a7749d4320c634ec731aef3a6cc83b6353bbb32a18e9a636116c7c2a45bc2b8",
+      "responseSHA256": "72f43905ad4a4b26bafdb2d848f5d97b0c40285bf205d8e8c2deac54db25ca7f",
+      "instance": {
+        "instanceId": "vector",
+        "plugin": "studio.palette",
+        "schemaVersion": 1,
+        "implementationVersion": "1.0.0",
+        "params": {
+          "colors": 4,
+          "method": "nearest",
+          "color1": "#000000",
+          "color2": "#555555",
+          "color3": "#aaaaaa",
+          "color4": "#ffffff",
+          "color5": "#ff0000",
+          "color6": "#1f4387",
+          "color7": "#0000ff",
+          "color8": "#ffff00"
+        }
+      },
+      "context": {
+        "dpi": 300,
+        "widthMm": 1.6086666666666665,
+        "heightMm": 1.1006666666666667,
+        "origin": [
+          0,
+          0
+        ],
+        "seed": 137,
+        "durations": [
+          17.0,
+          41.0,
+          83.0
+        ]
+      },
+      "film": {}
+    },
+    {
+      "name": "palette-11",
+      "plugin": "studio.palette",
+      "request": "palette-11.request.bin",
+      "response": "palette-11.response.bin",
+      "requestSHA256": "064129e187abd311366066b0b42df18f0fdacdd34e652a09294678898e68da12",
+      "responseSHA256": "6199728278a29a0b4bc118ff072e8d86bb186fe9523e46a53d8ccc989b00e383",
+      "instance": {
+        "instanceId": "vector",
+        "plugin": "studio.palette",
+        "schemaVersion": 1,
+        "implementationVersion": "1.0.0",
+        "params": {
+          "colors": 4,
+          "method": "nearest",
+          "color1": "#000000",
+          "color2": "#555555",
+          "color3": "#aaaaaa",
+          "color4": "#ffffff",
+          "color5": "#ff0000",
+          "color6": "#00ff00",
+          "color7": "#1f4387",
+          "color8": "#ffff00"
+        }
+      },
+      "context": {
+        "dpi": 300,
+        "widthMm": 1.6086666666666665,
+        "heightMm": 1.1006666666666667,
+        "origin": [
+          0,
+          0
+        ],
+        "seed": 137,
+        "durations": [
+          17.0,
+          41.0,
+          83.0
+        ]
+      },
+      "film": {}
+    },
+    {
+      "name": "palette-12",
+      "plugin": "studio.palette",
+      "request": "palette-12.request.bin",
+      "response": "palette-12.response.bin",
+      "requestSHA256": "c2c9b26a1279828e119356dd5d0c8f58fda1c71982e5b41bca99771edcb6c860",
+      "responseSHA256": "e3446d520b8069d1e13cc66ebbf9207ae0659a267f2f775c14db4aecfbb63552",
+      "instance": {
+        "instanceId": "vector",
+        "plugin": "studio.palette",
+        "schemaVersion": 1,
+        "implementationVersion": "1.0.0",
+        "params": {
+          "colors": 4,
+          "method": "nearest",
+          "color1": "#000000",
+          "color2": "#555555",
+          "color3": "#aaaaaa",
+          "color4": "#ffffff",
+          "color5": "#ff0000",
+          "color6": "#00ff00",
+          "color7": "#0000ff",
+          "color8": "#1f4387"
+        }
+      },
+      "context": {
+        "dpi": 300,
+        "widthMm": 1.6086666666666665,
+        "heightMm": 1.1006666666666667,
+        "origin": [
+          0,
+          0
+        ],
+        "seed": 137,
+        "durations": [
+          17.0,
+          41.0,
+          83.0
+        ]
+      },
+      "film": {}
+    },
+    {
+      "name": "photocopy-0",
+      "plugin": "studio.photocopy",
+      "request": "photocopy-0.request.bin",
+      "response": "photocopy-0.response.bin",
+      "requestSHA256": "764a400a88ca363f198e42b88f71c1ce5b594cb39e55f8da09bddbeb9f1f17e3",
+      "responseSHA256": "7ccf2e29f6ed211a310fc768a01be84471368814e9f3949e8c863c3c2d154e32",
+      "instance": {
+        "instanceId": "vector",
+        "plugin": "studio.photocopy",
+        "schemaVersion": 1,
+        "implementationVersion": "1.0.0",
+        "params": {
+          "cutoff": 128,
+          "detail": 100,
+          "radiusMm": 1,
+          "invert": false
+        }
+      },
+      "context": {
+        "dpi": 300,
+        "widthMm": 10.752666666666666,
+        "heightMm": 7.874,
+        "origin": [
+          0,
+          0
+        ],
+        "seed": 137,
+        "durations": [
+          17.0,
+          41.0,
+          83.0
+        ]
+      },
+      "film": {
+        "index": 1,
+        "seconds": 141.0,
+        "phaseStart": 0.0,
+        "phaseEnd": 1.0
+      }
+    },
+    {
+      "name": "photocopy-1",
+      "plugin": "studio.photocopy",
+      "request": "photocopy-1.request.bin",
+      "response": "photocopy-1.response.bin",
+      "requestSHA256": "a7e8e9e0065145e0b2eeca1f3898697b5cc0100ae60709dadac57c1de29a323f",
+      "responseSHA256": "f6443c96e7572d44c78dd1f31ed21d2ff8e7c188cb40833e24d66072c52b3d86",
+      "instance": {
+        "instanceId": "vector",
+        "plugin": "studio.photocopy",
+        "schemaVersion": 1,
+        "implementationVersion": "1.0.0",
+        "params": {
+          "cutoff": 1,
+          "detail": 100,
+          "radiusMm": 1,
+          "invert": false
+        }
+      },
+      "context": {
+        "dpi": 300,
+        "widthMm": 1.6086666666666665,
+        "heightMm": 1.1006666666666667,
+        "origin": [
+          0,
+          0
+        ],
+        "seed": 137,
+        "durations": [
+          17.0,
+          41.0,
+          83.0
+        ]
+      },
+      "film": {
+        "index": 1,
+        "seconds": 141.0,
+        "phaseStart": 0.0,
+        "phaseEnd": 1.0
+      }
+    },
+    {
+      "name": "photocopy-2",
+      "plugin": "studio.photocopy",
+      "request": "photocopy-2.request.bin",
+      "response": "photocopy-2.response.bin",
+      "requestSHA256": "c8ca0156b840837371decd7f1b7e078b64384d280ef3953c865e7f6d9c3cc825",
+      "responseSHA256": "310d916686d02f383bbfbafc42559f9dbb980fbf14801abda34ecb7b1e6e54fa",
+      "instance": {
+        "instanceId": "vector",
+        "plugin": "studio.photocopy",
+        "schemaVersion": 1,
+        "implementationVersion": "1.0.0",
+        "params": {
+          "cutoff": 254,
+          "detail": 100,
+          "radiusMm": 1,
+          "invert": false
+        }
+      },
+      "context": {
+        "dpi": 300,
+        "widthMm": 1.6086666666666665,
+        "heightMm": 1.1006666666666667,
+        "origin": [
+          0,
+          0
+        ],
+        "seed": 137,
+        "durations": [
+          17.0,
+          41.0,
+          83.0
+        ]
+      },
+      "film": {
+        "index": 1,
+        "seconds": 141.0,
+        "phaseStart": 0.0,
+        "phaseEnd": 1.0
+      }
+    },
+    {
+      "name": "photocopy-3",
+      "plugin": "studio.photocopy",
+      "request": "photocopy-3.request.bin",
+      "response": "photocopy-3.response.bin",
+      "requestSHA256": "4480dd7b5d7d6d83a7d41c9ae3692ddbdd07af81428a166c6478bad20b8e84cb",
+      "responseSHA256": "dd4b8119d79ffb5c745fa3e6af783f8a97c33e922a8109a985d689039df6d1e0",
+      "instance": {
+        "instanceId": "vector",
+        "plugin": "studio.photocopy",
+        "schemaVersion": 1,
+        "implementationVersion": "1.0.0",
+        "params": {
+          "cutoff": 128,
+          "detail": 0,
+          "radiusMm": 1,
+          "invert": false
+        }
+      },
+      "context": {
+        "dpi": 300,
+        "widthMm": 1.6086666666666665,
+        "heightMm": 1.1006666666666667,
+        "origin": [
+          0,
+          0
+        ],
+        "seed": 137,
+        "durations": [
+          17.0,
+          41.0,
+          83.0
+        ]
+      },
+      "film": {
+        "index": 1,
+        "seconds": 141.0,
+        "phaseStart": 0.0,
+        "phaseEnd": 1.0
+      }
+    },
+    {
+      "name": "photocopy-4",
+      "plugin": "studio.photocopy",
+      "request": "photocopy-4.request.bin",
+      "response": "photocopy-4.response.bin",
+      "requestSHA256": "a701c6117042be1d26263cd1967275f85c9b00cfd6f3b5d26f299b7ddbac2c6e",
+      "responseSHA256": "ae1f9dd9ecd5cc871dc846d8b3ae3affe3f6a68cf26b0e7908ce679cda2025fd",
+      "instance": {
+        "instanceId": "vector",
+        "plugin": "studio.photocopy",
+        "schemaVersion": 1,
+        "implementationVersion": "1.0.0",
+        "params": {
+          "cutoff": 128,
+          "detail": 400,
+          "radiusMm": 1,
+          "invert": false
+        }
+      },
+      "context": {
+        "dpi": 300,
+        "widthMm": 1.6086666666666665,
+        "heightMm": 1.1006666666666667,
+        "origin": [
+          0,
+          0
+        ],
+        "seed": 137,
+        "durations": [
+          17.0,
+          41.0,
+          83.0
+        ]
+      },
+      "film": {
+        "index": 1,
+        "seconds": 141.0,
+        "phaseStart": 0.0,
+        "phaseEnd": 1.0
+      }
+    },
+    {
+      "name": "photocopy-5",
+      "plugin": "studio.photocopy",
+      "request": "photocopy-5.request.bin",
+      "response": "photocopy-5.response.bin",
+      "requestSHA256": "27287bcac92541e8b9c8a56dc4cf1e46a41150cafcf6954d82c3d1c657bb950c",
+      "responseSHA256": "e2405b842a2408ed5104da647d05f9fec362d10644fc9f39ee5c06b30d5e5259",
+      "instance": {
+        "instanceId": "vector",
+        "plugin": "studio.photocopy",
+        "schemaVersion": 1,
+        "implementationVersion": "1.0.0",
+        "params": {
+          "cutoff": 128,
+          "detail": 100,
+          "radiusMm": 0.1,
+          "invert": false
+        }
+      },
+      "context": {
+        "dpi": 300,
+        "widthMm": 1.6086666666666665,
+        "heightMm": 1.1006666666666667,
+        "origin": [
+          0,
+          0
+        ],
+        "seed": 137,
+        "durations": [
+          17.0,
+          41.0,
+          83.0
+        ]
+      },
+      "film": {
+        "index": 1,
+        "seconds": 141.0,
+        "phaseStart": 0.0,
+        "phaseEnd": 1.0
+      }
+    },
+    {
+      "name": "photocopy-6",
+      "plugin": "studio.photocopy",
+      "request": "photocopy-6.request.bin",
+      "response": "photocopy-6.response.bin",
+      "requestSHA256": "1f743bd646249edf0952dfee1322eb6206c475db5a717c41ecadbfcb864e6603",
+      "responseSHA256": "64422895fb0f1a986fad17f3ded4f207d9c74c0a60a2cbc34ad3fed314449506",
+      "instance": {
+        "instanceId": "vector",
+        "plugin": "studio.photocopy",
+        "schemaVersion": 1,
+        "implementationVersion": "1.0.0",
+        "params": {
+          "cutoff": 128,
+          "detail": 100,
+          "radiusMm": 5,
+          "invert": false
+        }
+      },
+      "context": {
+        "dpi": 300,
+        "widthMm": 1.6086666666666665,
+        "heightMm": 1.1006666666666667,
+        "origin": [
+          0,
+          0
+        ],
+        "seed": 137,
+        "durations": [
+          17.0,
+          41.0,
+          83.0
+        ]
+      },
+      "film": {
+        "index": 1,
+        "seconds": 141.0,
+        "phaseStart": 0.0,
+        "phaseEnd": 1.0
+      }
+    },
+    {
+      "name": "photocopy-7",
+      "plugin": "studio.photocopy",
+      "request": "photocopy-7.request.bin",
+      "response": "photocopy-7.response.bin",
+      "requestSHA256": "ad47e0111db005e735c4c0b2342a0124138da50b69204404430b5214c016fb18",
+      "responseSHA256": "941e63b90ad3f3e1757c3d5087ee59bd541ff7201bfce8a37e437163693faf0f",
+      "instance": {
+        "instanceId": "vector",
+        "plugin": "studio.photocopy",
+        "schemaVersion": 1,
+        "implementationVersion": "1.0.0",
+        "params": {
+          "cutoff": 128,
+          "detail": 100,
+          "radiusMm": 1,
+          "invert": false
+        }
+      },
+      "context": {
+        "dpi": 300,
+        "widthMm": 1.6086666666666665,
+        "heightMm": 1.1006666666666667,
+        "origin": [
+          0,
+          0
+        ],
+        "seed": 137,
+        "durations": [
+          17.0,
+          41.0,
+          83.0
+        ]
+      },
+      "film": {
+        "index": 1,
+        "seconds": 141.0,
+        "phaseStart": 0.0,
+        "phaseEnd": 1.0
+      }
+    },
+    {
+      "name": "photocopy-8",
+      "plugin": "studio.photocopy",
+      "request": "photocopy-8.request.bin",
+      "response": "photocopy-8.response.bin",
+      "requestSHA256": "d55e84aef9a6046661e4a40ebd87778fc7b8b404a1b19007aa6676fc17cbf1fb",
+      "responseSHA256": "0101481bb4f60cd4c4ebe949a39b7c2da5b6800878c4c90ce3a3dbe05db93f50",
+      "instance": {
+        "instanceId": "vector",
+        "plugin": "studio.photocopy",
+        "schemaVersion": 1,
+        "implementationVersion": "1.0.0",
+        "params": {
+          "cutoff": 128,
+          "detail": 100,
+          "radiusMm": 1,
+          "invert": true
+        }
+      },
+      "context": {
+        "dpi": 300,
+        "widthMm": 1.6086666666666665,
+        "heightMm": 1.1006666666666667,
+        "origin": [
+          0,
+          0
+        ],
+        "seed": 137,
+        "durations": [
+          17.0,
+          41.0,
+          83.0
+        ]
+      },
+      "film": {
+        "index": 1,
+        "seconds": 141.0,
+        "phaseStart": 0.0,
+        "phaseEnd": 1.0
+      }
+    },
+    {
+      "name": "photographic-0",
+      "plugin": "studio.photographic",
+      "request": "photographic-0.request.bin",
+      "response": "photographic-0.response.bin",
+      "requestSHA256": "db686bf30a0f1e8f8b2146177858796989ed01fa166078c8db1e7cb0ab7e982b",
+      "responseSHA256": "40583c17d1c10bcee1676a908c66c663db2b6c1c7420dfd4f7cbddbdca07430b",
+      "instance": {
+        "instanceId": "vector",
+        "plugin": "studio.photographic",
+        "schemaVersion": 1,
+        "implementationVersion": "1.0.0",
+        "params": {}
+      },
+      "context": {
+        "dpi": 300,
+        "widthMm": 10.752666666666666,
+        "heightMm": 7.874,
+        "origin": [
+          0,
+          0
+        ],
+        "seed": 137,
+        "durations": [
+          17.0,
+          41.0,
+          83.0
+        ]
+      },
+      "film": {
+        "index": 1,
+        "seconds": 141.0,
+        "phaseStart": 0.0,
+        "phaseEnd": 1.0
+      }
+    },
+    {
+      "name": "posterize-0",
+      "plugin": "studio.posterize",
+      "request": "posterize-0.request.bin",
+      "response": "posterize-0.response.bin",
+      "requestSHA256": "b230db796d6ded682c4d1acc360058fde1c9672894596dc37104f55eb4cb6fbd",
+      "responseSHA256": "9500fb15265e5041dfdc18e7918c55f72f8b565f66e17667e5f333c448199ecb",
+      "instance": {
+        "instanceId": "vector",
+        "plugin": "studio.posterize",
+        "schemaVersion": 1,
+        "implementationVersion": "1.0.0",
+        "params": {
+          "levels": 4
+        }
+      },
+      "context": {
+        "dpi": 300,
+        "widthMm": 10.752666666666666,
+        "heightMm": 7.874,
+        "origin": [
+          0,
+          0
+        ],
+        "seed": 137,
+        "durations": [
+          17.0,
+          41.0,
+          83.0
+        ]
+      },
+      "film": {}
+    },
+    {
+      "name": "posterize-1",
+      "plugin": "studio.posterize",
+      "request": "posterize-1.request.bin",
+      "response": "posterize-1.response.bin",
+      "requestSHA256": "8d7cbbf9b7f16dd9f2e23f38b299e79c33672cb452aef50d4d2eb24fd3fb14f6",
+      "responseSHA256": "83870208aaf653c8368a9c952bc7c12ac45cc699102350cd74b8ccba9af39a24",
+      "instance": {
+        "instanceId": "vector",
+        "plugin": "studio.posterize",
+        "schemaVersion": 1,
+        "implementationVersion": "1.0.0",
+        "params": {
+          "levels": 2
+        }
+      },
+      "context": {
+        "dpi": 300,
+        "widthMm": 1.6086666666666665,
+        "heightMm": 1.1006666666666667,
+        "origin": [
+          0,
+          0
+        ],
+        "seed": 137,
+        "durations": [
+          17.0,
+          41.0,
+          83.0
+        ]
+      },
+      "film": {}
+    },
+    {
+      "name": "posterize-2",
+      "plugin": "studio.posterize",
+      "request": "posterize-2.request.bin",
+      "response": "posterize-2.response.bin",
+      "requestSHA256": "1628816446efeb6c8b758343f21862f42dd465667c8f90881f995b41595368e1",
+      "responseSHA256": "a5abcc50a7a42677c22d87365edcd9b7befd83a172240fc3b1ef76ef6d5196bd",
+      "instance": {
+        "instanceId": "vector",
+        "plugin": "studio.posterize",
+        "schemaVersion": 1,
+        "implementationVersion": "1.0.0",
+        "params": {
+          "levels": 16
+        }
+      },
+      "context": {
+        "dpi": 300,
+        "widthMm": 1.6086666666666665,
+        "heightMm": 1.1006666666666667,
+        "origin": [
+          0,
+          0
+        ],
+        "seed": 137,
+        "durations": [
+          17.0,
+          41.0,
+          83.0
+        ]
+      },
+      "film": {}
+    },
+    {
+      "name": "smoothing-0",
+      "plugin": "studio.smoothing",
+      "request": "smoothing-0.request.bin",
+      "response": "smoothing-0.response.bin",
+      "requestSHA256": "dce99a82ed541cf8ea8671f7a38abc5fa64e86a1d0a8d9e99c5d6e6a2e1a2dcb",
+      "responseSHA256": "9f45201e81cdaaa1ad291d31c40c0fc3e1740959dc1dca16218aa663e8fe2a83",
+      "instance": {
+        "instanceId": "vector",
+        "plugin": "studio.smoothing",
+        "schemaVersion": 1,
+        "implementationVersion": "1.0.0",
+        "params": {
+          "radiusPx": 1,
+          "strength": 0.5,
+          "edgeThreshold": 24
+        }
+      },
+      "context": {
+        "dpi": 300,
+        "widthMm": 10.752666666666666,
+        "heightMm": 7.874,
+        "origin": [
+          0,
+          0
+        ],
+        "seed": 137,
+        "durations": [
+          17.0,
+          41.0,
+          83.0
+        ]
+      },
+      "film": {}
+    },
+    {
+      "name": "smoothing-1",
+      "plugin": "studio.smoothing",
+      "request": "smoothing-1.request.bin",
+      "response": "smoothing-1.response.bin",
+      "requestSHA256": "2e5384ace43cb73388a1e75e39ba3706542f0cf8fc1e4ddf5cd55f83c5d12c54",
+      "responseSHA256": "7e134fc3038a8d0910cb4985427cb1d26e349be1295f950d8e806e675761bf2e",
+      "instance": {
+        "instanceId": "vector",
+        "plugin": "studio.smoothing",
+        "schemaVersion": 1,
+        "implementationVersion": "1.0.0",
+        "params": {
+          "radiusPx": 0,
+          "strength": 0.5,
+          "edgeThreshold": 24
+        }
+      },
+      "context": {
+        "dpi": 300,
+        "widthMm": 1.6086666666666665,
+        "heightMm": 1.1006666666666667,
+        "origin": [
+          0,
+          0
+        ],
+        "seed": 137,
+        "durations": [
+          17.0,
+          41.0,
+          83.0
+        ]
+      },
+      "film": {}
+    },
+    {
+      "name": "smoothing-2",
+      "plugin": "studio.smoothing",
+      "request": "smoothing-2.request.bin",
+      "response": "smoothing-2.response.bin",
+      "requestSHA256": "da140302c6734c869b259e311218b6f403d66323a3d3d3645de05b32c7970658",
+      "responseSHA256": "8d46c392b6f7b0f8d37b70a8d5d734831c7f34f3b5f15e52e0a0c640e78141fa",
+      "instance": {
+        "instanceId": "vector",
+        "plugin": "studio.smoothing",
+        "schemaVersion": 1,
+        "implementationVersion": "1.0.0",
+        "params": {
+          "radiusPx": 2,
+          "strength": 0.5,
+          "edgeThreshold": 24
+        }
+      },
+      "context": {
+        "dpi": 300,
+        "widthMm": 1.6086666666666665,
+        "heightMm": 1.1006666666666667,
+        "origin": [
+          0,
+          0
+        ],
+        "seed": 137,
+        "durations": [
+          17.0,
+          41.0,
+          83.0
+        ]
+      },
+      "film": {}
+    },
+    {
+      "name": "smoothing-3",
+      "plugin": "studio.smoothing",
+      "request": "smoothing-3.request.bin",
+      "response": "smoothing-3.response.bin",
+      "requestSHA256": "d6cdce6f0ecf38280d5c4bcde58f45c3bba9ded2cd7de312c8a2fc68251972cc",
+      "responseSHA256": "d0abd34c285705208a2d5fa01d8f12758e88947c06fa6bbe864075ffdd517444",
+      "instance": {
+        "instanceId": "vector",
+        "plugin": "studio.smoothing",
+        "schemaVersion": 1,
+        "implementationVersion": "1.0.0",
+        "params": {
+          "radiusPx": 1,
+          "strength": 0,
+          "edgeThreshold": 24
+        }
+      },
+      "context": {
+        "dpi": 300,
+        "widthMm": 1.6086666666666665,
+        "heightMm": 1.1006666666666667,
+        "origin": [
+          0,
+          0
+        ],
+        "seed": 137,
+        "durations": [
+          17.0,
+          41.0,
+          83.0
+        ]
+      },
+      "film": {}
+    },
+    {
+      "name": "smoothing-4",
+      "plugin": "studio.smoothing",
+      "request": "smoothing-4.request.bin",
+      "response": "smoothing-4.response.bin",
+      "requestSHA256": "ce2e301e6eff3d1d8e7124f363ec1a5c3c2cbeb3a78a65daf41a1ca313e5b303",
+      "responseSHA256": "75a619b0a5957db66b1041dafd06786d526cb3c66bbbf6c3b45d72d31e1dc37a",
+      "instance": {
+        "instanceId": "vector",
+        "plugin": "studio.smoothing",
+        "schemaVersion": 1,
+        "implementationVersion": "1.0.0",
+        "params": {
+          "radiusPx": 1,
+          "strength": 1,
+          "edgeThreshold": 24
+        }
+      },
+      "context": {
+        "dpi": 300,
+        "widthMm": 1.6086666666666665,
+        "heightMm": 1.1006666666666667,
+        "origin": [
+          0,
+          0
+        ],
+        "seed": 137,
+        "durations": [
+          17.0,
+          41.0,
+          83.0
+        ]
+      },
+      "film": {}
+    },
+    {
+      "name": "smoothing-5",
+      "plugin": "studio.smoothing",
+      "request": "smoothing-5.request.bin",
+      "response": "smoothing-5.response.bin",
+      "requestSHA256": "2a5ead2df3ac9a2735cf453deb431da6626b7926cbab3c04a2145ffcb88c6bb4",
+      "responseSHA256": "fa00343aad78c5bc2d5f975cfb872434faec5d42a040fcbf579f19a0a2948b77",
+      "instance": {
+        "instanceId": "vector",
+        "plugin": "studio.smoothing",
+        "schemaVersion": 1,
+        "implementationVersion": "1.0.0",
+        "params": {
+          "radiusPx": 1,
+          "strength": 0.5,
+          "edgeThreshold": 0
+        }
+      },
+      "context": {
+        "dpi": 300,
+        "widthMm": 1.6086666666666665,
+        "heightMm": 1.1006666666666667,
+        "origin": [
+          0,
+          0
+        ],
+        "seed": 137,
+        "durations": [
+          17.0,
+          41.0,
+          83.0
+        ]
+      },
+      "film": {}
+    },
+    {
+      "name": "smoothing-6",
+      "plugin": "studio.smoothing",
+      "request": "smoothing-6.request.bin",
+      "response": "smoothing-6.response.bin",
+      "requestSHA256": "cdf59ec1281bcc4460bf776912ef1eba6c2c09d4baa12df7d320eeb74204ad43",
+      "responseSHA256": "9a5a774360cfce8e77109a182b61e17876b3f209d2eb3ab6fbf30a0d854d254f",
+      "instance": {
+        "instanceId": "vector",
+        "plugin": "studio.smoothing",
+        "schemaVersion": 1,
+        "implementationVersion": "1.0.0",
+        "params": {
+          "radiusPx": 1,
+          "strength": 0.5,
+          "edgeThreshold": 255
+        }
+      },
+      "context": {
+        "dpi": 300,
+        "widthMm": 1.6086666666666665,
+        "heightMm": 1.1006666666666667,
+        "origin": [
+          0,
+          0
+        ],
+        "seed": 137,
+        "durations": [
+          17.0,
+          41.0,
+          83.0
+        ]
+      },
+      "film": {}
+    },
+    {
+      "name": "solarize-0",
+      "plugin": "studio.solarize",
+      "request": "solarize-0.request.bin",
+      "response": "solarize-0.response.bin",
+      "requestSHA256": "6f24238438d1acc1cf4c8b5ab41adec69cc2cfe207d71987371bf86f6a3ef166",
+      "responseSHA256": "0238a30e74859b0f15a0feaf02b0ab8a64c7dd0bbe94e6a081818590d95579d0",
+      "instance": {
+        "instanceId": "vector",
+        "plugin": "studio.solarize",
+        "schemaVersion": 1,
+        "implementationVersion": "1.0.0",
+        "params": {
+          "threshold": 128,
+          "strength": 1
+        }
+      },
+      "context": {
+        "dpi": 300,
+        "widthMm": 10.752666666666666,
+        "heightMm": 7.874,
+        "origin": [
+          0,
+          0
+        ],
+        "seed": 137,
+        "durations": [
+          17.0,
+          41.0,
+          83.0
+        ]
+      },
+      "film": {}
+    },
+    {
+      "name": "solarize-1",
+      "plugin": "studio.solarize",
+      "request": "solarize-1.request.bin",
+      "response": "solarize-1.response.bin",
+      "requestSHA256": "23bdaa038ddce19f591af6125280d3e3f0b3a8764f8c65b9124fa40681d00597",
+      "responseSHA256": "5f66205d708b2526335c9414bf55bffa94a935f88282aa520c0a2ba05966d956",
+      "instance": {
+        "instanceId": "vector",
+        "plugin": "studio.solarize",
+        "schemaVersion": 1,
+        "implementationVersion": "1.0.0",
+        "params": {
+          "threshold": 0,
+          "strength": 1
+        }
+      },
+      "context": {
+        "dpi": 300,
+        "widthMm": 1.6086666666666665,
+        "heightMm": 1.1006666666666667,
+        "origin": [
+          0,
+          0
+        ],
+        "seed": 137,
+        "durations": [
+          17.0,
+          41.0,
+          83.0
+        ]
+      },
+      "film": {}
+    },
+    {
+      "name": "solarize-2",
+      "plugin": "studio.solarize",
+      "request": "solarize-2.request.bin",
+      "response": "solarize-2.response.bin",
+      "requestSHA256": "1a587d51b234fa11e4353da6cf2898d8c9d6564019fc489283d1087109936742",
+      "responseSHA256": "3719196fb4212445525501971e59dda5db3674ce53b0045775d4570d9f8ed023",
+      "instance": {
+        "instanceId": "vector",
+        "plugin": "studio.solarize",
+        "schemaVersion": 1,
+        "implementationVersion": "1.0.0",
+        "params": {
+          "threshold": 256,
+          "strength": 1
+        }
+      },
+      "context": {
+        "dpi": 300,
+        "widthMm": 1.6086666666666665,
+        "heightMm": 1.1006666666666667,
+        "origin": [
+          0,
+          0
+        ],
+        "seed": 137,
+        "durations": [
+          17.0,
+          41.0,
+          83.0
+        ]
+      },
+      "film": {}
+    },
+    {
+      "name": "solarize-3",
+      "plugin": "studio.solarize",
+      "request": "solarize-3.request.bin",
+      "response": "solarize-3.response.bin",
+      "requestSHA256": "31c8b9236b76f3b1209a91d9655f729f8f8226a37650f432070cdcb432ad34f9",
+      "responseSHA256": "bd1bf6b447c734834fe5583df6f4dfc88f45fb26ea9ba732ce0c92704ac9e703",
+      "instance": {
+        "instanceId": "vector",
+        "plugin": "studio.solarize",
+        "schemaVersion": 1,
+        "implementationVersion": "1.0.0",
+        "params": {
+          "threshold": 128,
+          "strength": 0
+        }
+      },
+      "context": {
+        "dpi": 300,
+        "widthMm": 1.6086666666666665,
+        "heightMm": 1.1006666666666667,
+        "origin": [
+          0,
+          0
+        ],
+        "seed": 137,
+        "durations": [
+          17.0,
+          41.0,
+          83.0
+        ]
+      },
+      "film": {}
+    },
+    {
+      "name": "solarize-4",
+      "plugin": "studio.solarize",
+      "request": "solarize-4.request.bin",
+      "response": "solarize-4.response.bin",
+      "requestSHA256": "29d4c60c037f08a09c1554bc36946786e51427e74bb9a57081a73798b8c93ed9",
+      "responseSHA256": "d676356068780d5a9ff8a3bb974ca0c3b8f9e4fc9a81035901a3a5377d644d2d",
+      "instance": {
+        "instanceId": "vector",
+        "plugin": "studio.solarize",
+        "schemaVersion": 1,
+        "implementationVersion": "1.0.0",
+        "params": {
+          "threshold": 128,
+          "strength": 1
+        }
+      },
+      "context": {
+        "dpi": 300,
+        "widthMm": 1.6086666666666665,
+        "heightMm": 1.1006666666666667,
+        "origin": [
+          0,
+          0
+        ],
+        "seed": 137,
+        "durations": [
+          17.0,
+          41.0,
+          83.0
+        ]
+      },
+      "film": {}
+    },
+    {
+      "name": "solarize-5",
+      "plugin": "studio.solarize",
+      "request": "solarize-5.request.bin",
+      "response": "solarize-5.response.bin",
+      "requestSHA256": "f6c59d4d48d810d0dc29e8d73855cddc48094cccf665b894c3b93acfc192b23e",
+      "responseSHA256": "c77759758435d4b6e55f6bb9cde6cdbfca71bcf6c923319353fc1bf0f0162ea4",
+      "instance": {
+        "instanceId": "vector",
+        "plugin": "studio.solarize",
+        "schemaVersion": 1,
+        "implementationVersion": "1.0.0",
+        "params": {
+          "threshold": 0,
+          "strength": 0.1
+        }
+      },
+      "context": {
+        "dpi": 300,
+        "widthMm": 1.6086666666666665,
+        "heightMm": 1.1006666666666667,
+        "origin": [
+          0,
+          0
+        ],
+        "seed": 137,
+        "durations": [
+          17.0,
+          41.0,
+          83.0
+        ]
+      },
+      "film": {}
+    },
+    {
+      "name": "solarize-6",
+      "plugin": "studio.solarize",
+      "request": "solarize-6.request.bin",
+      "response": "solarize-6.response.bin",
+      "requestSHA256": "fe4162701fd9964fceeb8056101a4ae145935f9d9112b9e3a7c43246ff5844a3",
+      "responseSHA256": "979bd59f819cba43ef9784ab2673e7287e13f94229377fd21a03dcf1974d25a9",
+      "instance": {
+        "instanceId": "vector",
+        "plugin": "studio.solarize",
+        "schemaVersion": 1,
+        "implementationVersion": "1.0.0",
+        "params": {
+          "threshold": 0,
+          "strength": 0.3
+        }
+      },
+      "context": {
+        "dpi": 300,
+        "widthMm": 1.6086666666666665,
+        "heightMm": 1.1006666666666667,
+        "origin": [
+          0,
+          0
+        ],
+        "seed": 137,
+        "durations": [
+          17.0,
+          41.0,
+          83.0
+        ]
+      },
+      "film": {}
+    },
+    {
+      "name": "solarize-7",
+      "plugin": "studio.solarize",
+      "request": "solarize-7.request.bin",
+      "response": "solarize-7.response.bin",
+      "requestSHA256": "097174b05f6a4eff6da9cc3011fbacbf6923bf5d0e4d58ccd89e44397b264df4",
+      "responseSHA256": "1626a27310aa4c2cfcdb7212a3f4c57cbfd77119f0684452349490124740f78a",
+      "instance": {
+        "instanceId": "vector",
+        "plugin": "studio.solarize",
+        "schemaVersion": 1,
+        "implementationVersion": "1.0.0",
+        "params": {
+          "threshold": 0,
+          "strength": 0.5
+        }
+      },
+      "context": {
+        "dpi": 300,
+        "widthMm": 1.6086666666666665,
+        "heightMm": 1.1006666666666667,
+        "origin": [
+          0,
+          0
+        ],
+        "seed": 137,
+        "durations": [
+          17.0,
+          41.0,
+          83.0
+        ]
+      },
+      "film": {}
+    },
+    {
+      "name": "solarize-8",
+      "plugin": "studio.solarize",
+      "request": "solarize-8.request.bin",
+      "response": "solarize-8.response.bin",
+      "requestSHA256": "0b6c1560712b2bc2d7fa7d26120e49ca37a9a98865355c0788322050a5165755",
+      "responseSHA256": "b581f66b9ec38cdf35b653231d6cf1173d4431096185ae40a5b030eb6a6984e6",
+      "instance": {
+        "instanceId": "vector",
+        "plugin": "studio.solarize",
+        "schemaVersion": 1,
+        "implementationVersion": "1.0.0",
+        "params": {
+          "threshold": 0,
+          "strength": 0.7
+        }
+      },
+      "context": {
+        "dpi": 300,
+        "widthMm": 1.6086666666666665,
+        "heightMm": 1.1006666666666667,
+        "origin": [
+          0,
+          0
+        ],
+        "seed": 137,
+        "durations": [
+          17.0,
+          41.0,
+          83.0
+        ]
+      },
+      "film": {}
+    },
+    {
+      "name": "solarize-9",
+      "plugin": "studio.solarize",
+      "request": "solarize-9.request.bin",
+      "response": "solarize-9.response.bin",
+      "requestSHA256": "08d53d0612326881d95783cac99356c8857d23f5fd51719a8624f77da6dfcccb",
+      "responseSHA256": "6b24c1d563be8dcfbc623dc1c7daeff8d133b57f023d50a6aee83b29d699efd0",
+      "instance": {
+        "instanceId": "vector",
+        "plugin": "studio.solarize",
+        "schemaVersion": 1,
+        "implementationVersion": "1.0.0",
+        "params": {
+          "threshold": 0,
+          "strength": 0.9
+        }
+      },
+      "context": {
+        "dpi": 300,
+        "widthMm": 1.6086666666666665,
+        "heightMm": 1.1006666666666667,
+        "origin": [
+          0,
+          0
+        ],
+        "seed": 137,
+        "durations": [
+          17.0,
+          41.0,
+          83.0
+        ]
+      },
+      "film": {}
+    },
+    {
+      "name": "speckle-cleanup-0",
+      "plugin": "studio.speckle-cleanup",
+      "request": "speckle-cleanup-0.request.bin",
+      "response": "speckle-cleanup-0.response.bin",
+      "requestSHA256": "1c9612c11a8818f4e6752b21c3256925d6806a54d5fdb75cea13b6c84e23a973",
+      "responseSHA256": "47c7264c2728a6e92adc0f3eae67004f217928f85be367c7bd3d401c43891a41",
+      "instance": {
+        "instanceId": "vector",
+        "plugin": "studio.speckle-cleanup",
+        "schemaVersion": 1,
+        "implementationVersion": "1.0.0",
+        "params": {
+          "radiusMm": 0.15,
+          "contrast": 192,
+          "strength": 1
+        }
+      },
+      "context": {
+        "dpi": 300,
+        "widthMm": 10.752666666666666,
+        "heightMm": 7.874,
+        "origin": [
+          0,
+          0
+        ],
+        "seed": 137,
+        "durations": [
+          17.0,
+          41.0,
+          83.0
+        ]
+      },
+      "film": {}
+    },
+    {
+      "name": "speckle-cleanup-1",
+      "plugin": "studio.speckle-cleanup",
+      "request": "speckle-cleanup-1.request.bin",
+      "response": "speckle-cleanup-1.response.bin",
+      "requestSHA256": "25159562aa1096728af0001765ca0318a02a63677d517f8969003f09d8491c19",
+      "responseSHA256": "1b373c3751216fdde531f6d55a8cbe6bb1c2bef723e8bbc0668254ab30bc7d7b",
+      "instance": {
+        "instanceId": "vector",
+        "plugin": "studio.speckle-cleanup",
+        "schemaVersion": 1,
+        "implementationVersion": "1.0.0",
+        "params": {
+          "radiusMm": 0.05,
+          "contrast": 192,
+          "strength": 1
+        }
+      },
+      "context": {
+        "dpi": 300,
+        "widthMm": 1.6086666666666665,
+        "heightMm": 1.1006666666666667,
+        "origin": [
+          0,
+          0
+        ],
+        "seed": 137,
+        "durations": [
+          17.0,
+          41.0,
+          83.0
+        ]
+      },
+      "film": {}
+    },
+    {
+      "name": "speckle-cleanup-2",
+      "plugin": "studio.speckle-cleanup",
+      "request": "speckle-cleanup-2.request.bin",
+      "response": "speckle-cleanup-2.response.bin",
+      "requestSHA256": "6f66dc865e07ff2fdbd651d2e7b9584351e251f66fa3a0b672e8ed5a5ca59b29",
+      "responseSHA256": "2c9652b43798128dcb1393e185b4e5175e6877f36dee0d9d10edead4adcacf49",
+      "instance": {
+        "instanceId": "vector",
+        "plugin": "studio.speckle-cleanup",
+        "schemaVersion": 1,
+        "implementationVersion": "1.0.0",
+        "params": {
+          "radiusMm": 1,
+          "contrast": 192,
+          "strength": 1
+        }
+      },
+      "context": {
+        "dpi": 300,
+        "widthMm": 1.6086666666666665,
+        "heightMm": 1.1006666666666667,
+        "origin": [
+          0,
+          0
+        ],
+        "seed": 137,
+        "durations": [
+          17.0,
+          41.0,
+          83.0
+        ]
+      },
+      "film": {}
+    },
+    {
+      "name": "speckle-cleanup-3",
+      "plugin": "studio.speckle-cleanup",
+      "request": "speckle-cleanup-3.request.bin",
+      "response": "speckle-cleanup-3.response.bin",
+      "requestSHA256": "cca1fb932177821762a0735ce3ee201d4e9efabbd23d068deb3823c3c76c16d9",
+      "responseSHA256": "a571c97d82a73cbc97788a4910129ad27b59db5a2b808f0275ed7dfa82b2a84f",
+      "instance": {
+        "instanceId": "vector",
+        "plugin": "studio.speckle-cleanup",
+        "schemaVersion": 1,
+        "implementationVersion": "1.0.0",
+        "params": {
+          "radiusMm": 0.15,
+          "contrast": 128,
+          "strength": 1
+        }
+      },
+      "context": {
+        "dpi": 300,
+        "widthMm": 1.6086666666666665,
+        "heightMm": 1.1006666666666667,
+        "origin": [
+          0,
+          0
+        ],
+        "seed": 137,
+        "durations": [
+          17.0,
+          41.0,
+          83.0
+        ]
+      },
+      "film": {}
+    },
+    {
+      "name": "speckle-cleanup-4",
+      "plugin": "studio.speckle-cleanup",
+      "request": "speckle-cleanup-4.request.bin",
+      "response": "speckle-cleanup-4.response.bin",
+      "requestSHA256": "a38fb580c128a46132ba9794c9d7f3e1bcc89bea6c27916e6f423c8500a85310",
+      "responseSHA256": "2860e7e45ad5e3b8ea916b8f4a0373513a0471aea5f6dd10ce91311572634a77",
+      "instance": {
+        "instanceId": "vector",
+        "plugin": "studio.speckle-cleanup",
+        "schemaVersion": 1,
+        "implementationVersion": "1.0.0",
+        "params": {
+          "radiusMm": 0.15,
+          "contrast": 255,
+          "strength": 1
+        }
+      },
+      "context": {
+        "dpi": 300,
+        "widthMm": 1.6086666666666665,
+        "heightMm": 1.1006666666666667,
+        "origin": [
+          0,
+          0
+        ],
+        "seed": 137,
+        "durations": [
+          17.0,
+          41.0,
+          83.0
+        ]
+      },
+      "film": {}
+    },
+    {
+      "name": "speckle-cleanup-5",
+      "plugin": "studio.speckle-cleanup",
+      "request": "speckle-cleanup-5.request.bin",
+      "response": "speckle-cleanup-5.response.bin",
+      "requestSHA256": "454879689086c8a70af7440cd30ed3ca96cc6fc180045b791e3436ed7b65593a",
+      "responseSHA256": "a2c7882cff8ac17d32c617b2eabdc9ea1345bfd6556366e7b59a5511a950b9f0",
+      "instance": {
+        "instanceId": "vector",
+        "plugin": "studio.speckle-cleanup",
+        "schemaVersion": 1,
+        "implementationVersion": "1.0.0",
+        "params": {
+          "radiusMm": 0.15,
+          "contrast": 192,
+          "strength": 0
+        }
+      },
+      "context": {
+        "dpi": 300,
+        "widthMm": 1.6086666666666665,
+        "heightMm": 1.1006666666666667,
+        "origin": [
+          0,
+          0
+        ],
+        "seed": 137,
+        "durations": [
+          17.0,
+          41.0,
+          83.0
+        ]
+      },
+      "film": {}
+    },
+    {
+      "name": "speckle-cleanup-6",
+      "plugin": "studio.speckle-cleanup",
+      "request": "speckle-cleanup-6.request.bin",
+      "response": "speckle-cleanup-6.response.bin",
+      "requestSHA256": "8c49ef9ce95d9c9df820a8f660e0eb4311f76fd71a54565cab5497eec15be4f9",
+      "responseSHA256": "724312d6a391413fdafdab5b0247d0e7d2509894260b6d11f5d6e2e643d1bb6d",
+      "instance": {
+        "instanceId": "vector",
+        "plugin": "studio.speckle-cleanup",
+        "schemaVersion": 1,
+        "implementationVersion": "1.0.0",
+        "params": {
+          "radiusMm": 0.15,
+          "contrast": 192,
+          "strength": 1
+        }
+      },
+      "context": {
+        "dpi": 300,
+        "widthMm": 1.6086666666666665,
+        "heightMm": 1.1006666666666667,
+        "origin": [
+          0,
+          0
+        ],
+        "seed": 137,
+        "durations": [
+          17.0,
+          41.0,
+          83.0
+        ]
+      },
+      "film": {}
+    },
+    {
+      "name": "stipple-0",
+      "plugin": "studio.stipple",
+      "request": "stipple-0.request.bin",
+      "response": "stipple-0.response.bin",
+      "requestSHA256": "861ed14a38374ef33b8d9e8b2a574d1612e7f95f5a97db50a57f6a6cf1a9b72e",
+      "responseSHA256": "fb5d4844626529b8184249db9da0f9e279001929f37744cc50a1a050ab7cca90",
+      "instance": {
+        "instanceId": "vector",
+        "plugin": "studio.stipple",
+        "schemaVersion": 1,
+        "implementationVersion": "1.0.0",
+        "params": {
+          "diameterMm": 0.2,
+          "spacingMm": 0.6,
+          "density": 100,
+          "seed": 1,
+          "invert": false
+        }
+      },
+      "context": {
+        "dpi": 300,
+        "widthMm": 10.752666666666666,
+        "heightMm": 7.874,
+        "origin": [
+          -11,
+          17
+        ],
+        "seed": 137,
+        "durations": [
+          17.0,
+          41.0,
+          83.0
+        ]
+      },
+      "film": {
+        "index": 1,
+        "seconds": 141.0,
+        "phaseStart": 0.0,
+        "phaseEnd": 1.0
+      }
+    },
+    {
+      "name": "stipple-1",
+      "plugin": "studio.stipple",
+      "request": "stipple-1.request.bin",
+      "response": "stipple-1.response.bin",
+      "requestSHA256": "3be8894abfc364b65d8725ab57909b8b7abfd4c41ad45e4a5dc7ffd991d88b25",
+      "responseSHA256": "5230c418bfba495c51762c41b4a831e52fb8d36766f2e6ef61521170903d15b2",
+      "instance": {
+        "instanceId": "vector",
+        "plugin": "studio.stipple",
+        "schemaVersion": 1,
+        "implementationVersion": "1.0.0",
+        "params": {
+          "diameterMm": 0.05,
+          "spacingMm": 0.6,
+          "density": 100,
+          "seed": 1,
+          "invert": false
+        }
+      },
+      "context": {
+        "dpi": 300,
+        "widthMm": 1.6086666666666665,
+        "heightMm": 1.1006666666666667,
+        "origin": [
+          -11,
+          17
+        ],
+        "seed": 137,
+        "durations": [
+          17.0,
+          41.0,
+          83.0
+        ]
+      },
+      "film": {
+        "index": 1,
+        "seconds": 141.0,
+        "phaseStart": 0.0,
+        "phaseEnd": 1.0
+      }
+    },
+    {
+      "name": "stipple-4",
+      "plugin": "studio.stipple",
+      "request": "stipple-4.request.bin",
+      "response": "stipple-4.response.bin",
+      "requestSHA256": "f25dd19590cf125c23dca576b5ec821dbfb8584edc6942158a1484fa1dd367be",
+      "responseSHA256": "9f5145132155ca4bc4a3c85d8d772eb980029393aa033dfced3ff619bd64fb90",
+      "instance": {
+        "instanceId": "vector",
+        "plugin": "studio.stipple",
+        "schemaVersion": 1,
+        "implementationVersion": "1.0.0",
+        "params": {
+          "diameterMm": 0.2,
+          "spacingMm": 5,
+          "density": 100,
+          "seed": 1,
+          "invert": false
+        }
+      },
+      "context": {
+        "dpi": 300,
+        "widthMm": 1.6086666666666665,
+        "heightMm": 1.1006666666666667,
+        "origin": [
+          -11,
+          17
+        ],
+        "seed": 137,
+        "durations": [
+          17.0,
+          41.0,
+          83.0
+        ]
+      },
+      "film": {
+        "index": 1,
+        "seconds": 141.0,
+        "phaseStart": 0.0,
+        "phaseEnd": 1.0
+      }
+    },
+    {
+      "name": "stipple-5",
+      "plugin": "studio.stipple",
+      "request": "stipple-5.request.bin",
+      "response": "stipple-5.response.bin",
+      "requestSHA256": "c7c88db4a2b9137ee873195c853a5e9ab8d8bf13944e86fb488bee4759ca0271",
+      "responseSHA256": "ee7f223143bdae57f66222e87f2692653c7daf2697a277d24490919444f77326",
+      "instance": {
+        "instanceId": "vector",
+        "plugin": "studio.stipple",
+        "schemaVersion": 1,
+        "implementationVersion": "1.0.0",
+        "params": {
+          "diameterMm": 0.2,
+          "spacingMm": 0.6,
+          "density": 0,
+          "seed": 1,
+          "invert": false
+        }
+      },
+      "context": {
+        "dpi": 300,
+        "widthMm": 1.6086666666666665,
+        "heightMm": 1.1006666666666667,
+        "origin": [
+          -11,
+          17
+        ],
+        "seed": 137,
+        "durations": [
+          17.0,
+          41.0,
+          83.0
+        ]
+      },
+      "film": {
+        "index": 1,
+        "seconds": 141.0,
+        "phaseStart": 0.0,
+        "phaseEnd": 1.0
+      }
+    },
+    {
+      "name": "stipple-6",
+      "plugin": "studio.stipple",
+      "request": "stipple-6.request.bin",
+      "response": "stipple-6.response.bin",
+      "requestSHA256": "3b220ff5fa1e4ccf8faee5cd38b285b074a246d8f8d4239b835a751b7424fb48",
+      "responseSHA256": "918717c22ae27b7ca67d24c08aa1b1e89a4f1b9a21b9b5fe9dc81a2596db7e70",
+      "instance": {
+        "instanceId": "vector",
+        "plugin": "studio.stipple",
+        "schemaVersion": 1,
+        "implementationVersion": "1.0.0",
+        "params": {
+          "diameterMm": 0.2,
+          "spacingMm": 0.6,
+          "density": 100,
+          "seed": 1,
+          "invert": false
+        }
+      },
+      "context": {
+        "dpi": 300,
+        "widthMm": 1.6086666666666665,
+        "heightMm": 1.1006666666666667,
+        "origin": [
+          -11,
+          17
+        ],
+        "seed": 137,
+        "durations": [
+          17.0,
+          41.0,
+          83.0
+        ]
+      },
+      "film": {
+        "index": 1,
+        "seconds": 141.0,
+        "phaseStart": 0.0,
+        "phaseEnd": 1.0
+      }
+    },
+    {
+      "name": "stipple-7",
+      "plugin": "studio.stipple",
+      "request": "stipple-7.request.bin",
+      "response": "stipple-7.response.bin",
+      "requestSHA256": "ac4f82d195009df37976eee233172a1ad2938a6fd6623467497ff41f6c9d101f",
+      "responseSHA256": "e8b4c6bbc57a6120ae1b1106205e00626c55e677e25b94c58ed352ca996b5e6f",
+      "instance": {
+        "instanceId": "vector",
+        "plugin": "studio.stipple",
+        "schemaVersion": 1,
+        "implementationVersion": "1.0.0",
+        "params": {
+          "diameterMm": 0.2,
+          "spacingMm": 0.6,
+          "density": 100,
+          "seed": 0,
+          "invert": false
+        }
+      },
+      "context": {
+        "dpi": 300,
+        "widthMm": 1.6086666666666665,
+        "heightMm": 1.1006666666666667,
+        "origin": [
+          -11,
+          17
+        ],
+        "seed": 137,
+        "durations": [
+          17.0,
+          41.0,
+          83.0
+        ]
+      },
+      "film": {
+        "index": 1,
+        "seconds": 141.0,
+        "phaseStart": 0.0,
+        "phaseEnd": 1.0
+      }
+    },
+    {
+      "name": "stipple-8",
+      "plugin": "studio.stipple",
+      "request": "stipple-8.request.bin",
+      "response": "stipple-8.response.bin",
+      "requestSHA256": "0c85f6e2632bda06ccf9a5c22a0f8db0fbecebec35aa52a2944731bdaf01362c",
+      "responseSHA256": "ca0882c7ae700bd132c761f1e801615686ece0f913a367e65892a08c4f0ef91d",
+      "instance": {
+        "instanceId": "vector",
+        "plugin": "studio.stipple",
+        "schemaVersion": 1,
+        "implementationVersion": "1.0.0",
+        "params": {
+          "diameterMm": 0.2,
+          "spacingMm": 0.6,
+          "density": 100,
+          "seed": 4294967295,
+          "invert": false
+        }
+      },
+      "context": {
+        "dpi": 300,
+        "widthMm": 1.6086666666666665,
+        "heightMm": 1.1006666666666667,
+        "origin": [
+          -11,
+          17
+        ],
+        "seed": 137,
+        "durations": [
+          17.0,
+          41.0,
+          83.0
+        ]
+      },
+      "film": {
+        "index": 1,
+        "seconds": 141.0,
+        "phaseStart": 0.0,
+        "phaseEnd": 1.0
+      }
+    },
+    {
+      "name": "stipple-9",
+      "plugin": "studio.stipple",
+      "request": "stipple-9.request.bin",
+      "response": "stipple-9.response.bin",
+      "requestSHA256": "11438b8bfbd694ae5ccab0090c302d4e6df39c618362dc6d8443250214cc8bcd",
+      "responseSHA256": "32f90bec2b0941cb8062745dd4d993d40a75dc0f8f82b9e877e8c2035d7ef27a",
+      "instance": {
+        "instanceId": "vector",
+        "plugin": "studio.stipple",
+        "schemaVersion": 1,
+        "implementationVersion": "1.0.0",
+        "params": {
+          "diameterMm": 0.2,
+          "spacingMm": 0.6,
+          "density": 100,
+          "seed": 1,
+          "invert": false
+        }
+      },
+      "context": {
+        "dpi": 300,
+        "widthMm": 1.6086666666666665,
+        "heightMm": 1.1006666666666667,
+        "origin": [
+          -11,
+          17
+        ],
+        "seed": 137,
+        "durations": [
+          17.0,
+          41.0,
+          83.0
+        ]
+      },
+      "film": {
+        "index": 1,
+        "seconds": 141.0,
+        "phaseStart": 0.0,
+        "phaseEnd": 1.0
+      }
+    },
+    {
+      "name": "stipple-10",
+      "plugin": "studio.stipple",
+      "request": "stipple-10.request.bin",
+      "response": "stipple-10.response.bin",
+      "requestSHA256": "ce14a940565ad3fe5d7f3b80749bbda9d51259d0535b20555e1284f5e87ffee4",
+      "responseSHA256": "f6b7303b5c81b9cc711cf6f38cf7bd41aad82be5eeae0092c92063d3684a2804",
+      "instance": {
+        "instanceId": "vector",
+        "plugin": "studio.stipple",
+        "schemaVersion": 1,
+        "implementationVersion": "1.0.0",
+        "params": {
+          "diameterMm": 0.2,
+          "spacingMm": 0.6,
+          "density": 100,
+          "seed": 1,
+          "invert": true
+        }
+      },
+      "context": {
+        "dpi": 300,
+        "widthMm": 1.6086666666666665,
+        "heightMm": 1.1006666666666667,
+        "origin": [
+          -11,
+          17
+        ],
+        "seed": 137,
+        "durations": [
+          17.0,
+          41.0,
+          83.0
+        ]
+      },
+      "film": {
+        "index": 1,
+        "seconds": 141.0,
+        "phaseStart": 0.0,
+        "phaseEnd": 1.0
+      }
+    },
+    {
+      "name": "stipple-extended-origin",
+      "plugin": "studio.stipple",
+      "request": "stipple-extended-origin.request.bin",
+      "response": "stipple-extended-origin.response.bin",
+      "requestSHA256": "890509bacbe0cb690258ce4b306cd03ca349ab0e9fdec23f3cb0cbbb303738b1",
+      "responseSHA256": "acfe8df1c6b9f58cd014eacc286e5c43ccf213fad024cefe09717626e668fba9",
+      "instance": {
+        "instanceId": "vector",
+        "plugin": "studio.stipple",
+        "schemaVersion": 1,
+        "implementationVersion": "1.0.0",
+        "params": {
+          "diameterMm": 0.2,
+          "spacingMm": 0.6,
+          "density": 100,
+          "seed": 1,
+          "invert": false
+        }
+      },
+      "context": {
+        "dpi": 300,
+        "widthMm": 1.6086666666666665,
+        "heightMm": 1.1006666666666667,
+        "origin": [
+          9007199254740991,
+          -9007199254740991
+        ],
+        "seed": 137,
+        "durations": [
+          17.0,
+          41.0,
+          83.0
+        ]
+      },
+      "film": {
+        "index": 1,
+        "seconds": 141.0,
+        "phaseStart": 0.0,
+        "phaseEnd": 1.0
+      }
+    },
+    {
+      "name": "threshold-0",
+      "plugin": "studio.threshold",
+      "request": "threshold-0.request.bin",
+      "response": "threshold-0.response.bin",
+      "requestSHA256": "7d3682c9beb8da7de5d0adf5f81248c1fbe0f51b473b59fd1483e3dbe6118d2a",
+      "responseSHA256": "c8780ffd56205af3f8d536d4767bd5183ec4537f7aa6660d6a53f8b6cf2e3be5",
+      "instance": {
+        "instanceId": "vector",
+        "plugin": "studio.threshold",
+        "schemaVersion": 1,
+        "implementationVersion": "1.0.0",
+        "params": {
+          "cutoff": 128,
+          "invert": false
+        }
+      },
+      "context": {
+        "dpi": 300,
+        "widthMm": 10.752666666666666,
+        "heightMm": 7.874,
+        "origin": [
+          0,
+          0
+        ],
+        "seed": 137,
+        "durations": [
+          17.0,
+          41.0,
+          83.0
+        ]
+      },
+      "film": {
+        "index": 1,
+        "seconds": 141.0,
+        "phaseStart": 0.0,
+        "phaseEnd": 1.0
+      }
+    },
+    {
+      "name": "threshold-1",
+      "plugin": "studio.threshold",
+      "request": "threshold-1.request.bin",
+      "response": "threshold-1.response.bin",
+      "requestSHA256": "e8abef4dfa261dd7e8a08d74304d8881ed109c45a33fd067a3fece61d4b4397f",
+      "responseSHA256": "fddfbae1a40a55752dbd6ca1ad17f44c8d7ee48a75edb44fa56ef2020d5a7e05",
+      "instance": {
+        "instanceId": "vector",
+        "plugin": "studio.threshold",
+        "schemaVersion": 1,
+        "implementationVersion": "1.0.0",
+        "params": {
+          "cutoff": 0,
+          "invert": false
+        }
+      },
+      "context": {
+        "dpi": 300,
+        "widthMm": 1.6086666666666665,
+        "heightMm": 1.1006666666666667,
+        "origin": [
+          0,
+          0
+        ],
+        "seed": 137,
+        "durations": [
+          17.0,
+          41.0,
+          83.0
+        ]
+      },
+      "film": {
+        "index": 1,
+        "seconds": 141.0,
+        "phaseStart": 0.0,
+        "phaseEnd": 1.0
+      }
+    },
+    {
+      "name": "threshold-2",
+      "plugin": "studio.threshold",
+      "request": "threshold-2.request.bin",
+      "response": "threshold-2.response.bin",
+      "requestSHA256": "eb8472669fd4796f3c88a688290910d35f86199e3ac0d40caf02865af1033417",
+      "responseSHA256": "7f82cdf9d9687e04f7cf4780e57870c3bf909dc303a91d6d03cc1c14dc370571",
+      "instance": {
+        "instanceId": "vector",
+        "plugin": "studio.threshold",
+        "schemaVersion": 1,
+        "implementationVersion": "1.0.0",
+        "params": {
+          "cutoff": 255,
+          "invert": false
+        }
+      },
+      "context": {
+        "dpi": 300,
+        "widthMm": 1.6086666666666665,
+        "heightMm": 1.1006666666666667,
+        "origin": [
+          0,
+          0
+        ],
+        "seed": 137,
+        "durations": [
+          17.0,
+          41.0,
+          83.0
+        ]
+      },
+      "film": {
+        "index": 1,
+        "seconds": 141.0,
+        "phaseStart": 0.0,
+        "phaseEnd": 1.0
+      }
+    },
+    {
+      "name": "threshold-3",
+      "plugin": "studio.threshold",
+      "request": "threshold-3.request.bin",
+      "response": "threshold-3.response.bin",
+      "requestSHA256": "8ba63b682683c849f96c9abcf6d6aebd400f043354e6d66e00300bccfa7d376a",
+      "responseSHA256": "14996ac26e22df6c6bccc709ae40ca4fbedc8f2df9a12ae58d4e313ece3f9360",
+      "instance": {
+        "instanceId": "vector",
+        "plugin": "studio.threshold",
+        "schemaVersion": 1,
+        "implementationVersion": "1.0.0",
+        "params": {
+          "cutoff": 128,
+          "invert": false
+        }
+      },
+      "context": {
+        "dpi": 300,
+        "widthMm": 1.6086666666666665,
+        "heightMm": 1.1006666666666667,
+        "origin": [
+          0,
+          0
+        ],
+        "seed": 137,
+        "durations": [
+          17.0,
+          41.0,
+          83.0
+        ]
+      },
+      "film": {
+        "index": 1,
+        "seconds": 141.0,
+        "phaseStart": 0.0,
+        "phaseEnd": 1.0
+      }
+    },
+    {
+      "name": "threshold-4",
+      "plugin": "studio.threshold",
+      "request": "threshold-4.request.bin",
+      "response": "threshold-4.response.bin",
+      "requestSHA256": "a9b2400031ac875510455f8c6ad3c04107bf9e2bdb3142f47a88803e67df268f",
+      "responseSHA256": "de55551c87ec39872db39cbf4f73f2e9c5d8ee576d15905ab5575c8f2300adbe",
+      "instance": {
+        "instanceId": "vector",
+        "plugin": "studio.threshold",
+        "schemaVersion": 1,
+        "implementationVersion": "1.0.0",
+        "params": {
+          "cutoff": 128,
+          "invert": true
+        }
+      },
+      "context": {
+        "dpi": 300,
+        "widthMm": 1.6086666666666665,
+        "heightMm": 1.1006666666666667,
+        "origin": [
+          0,
+          0
+        ],
+        "seed": 137,
+        "durations": [
+          17.0,
+          41.0,
+          83.0
+        ]
+      },
+      "film": {
+        "index": 1,
+        "seconds": 141.0,
+        "phaseStart": 0.0,
+        "phaseEnd": 1.0
+      }
+    },
+    {
+      "name": "woodcut-0",
+      "plugin": "studio.woodcut",
+      "request": "woodcut-0.request.bin",
+      "response": "woodcut-0.response.bin",
+      "requestSHA256": "6886fc75f25aa0f10fdb5e90f6dc5f8fddf31eef147e580de908529d393e098d",
+      "responseSHA256": "c8cc0ed3d221b09d38d9c6b69456387a6684a57f1f49e5cc84436dc349c45f00",
+      "instance": {
+        "instanceId": "vector",
+        "plugin": "studio.woodcut",
+        "schemaVersion": 1,
+        "implementationVersion": "1.0.0",
+        "params": {
+          "levels": 3,
+          "threshold": 32,
+          "widthMm": 0.2,
+          "contourStrength": 1,
+          "invert": false
+        }
+      },
+      "context": {
+        "dpi": 300,
+        "widthMm": 10.752666666666666,
+        "heightMm": 7.874,
+        "origin": [
+          0,
+          0
+        ],
+        "seed": 137,
+        "durations": [
+          17.0,
+          41.0,
+          83.0
+        ]
+      },
+      "film": {}
+    },
+    {
+      "name": "woodcut-1",
+      "plugin": "studio.woodcut",
+      "request": "woodcut-1.request.bin",
+      "response": "woodcut-1.response.bin",
+      "requestSHA256": "22e367e713590ca18a7ad06026fedbd12e53249b42438ceb9a573eb0c9700bcc",
+      "responseSHA256": "5568dcda27409d47f4247ebca03237aa25d3f435102906d0f695e690cf1c199b",
+      "instance": {
+        "instanceId": "vector",
+        "plugin": "studio.woodcut",
+        "schemaVersion": 1,
+        "implementationVersion": "1.0.0",
+        "params": {
+          "levels": 2,
+          "threshold": 32,
+          "widthMm": 0.2,
+          "contourStrength": 1,
+          "invert": false
+        }
+      },
+      "context": {
+        "dpi": 300,
+        "widthMm": 1.6086666666666665,
+        "heightMm": 1.1006666666666667,
+        "origin": [
+          0,
+          0
+        ],
+        "seed": 137,
+        "durations": [
+          17.0,
+          41.0,
+          83.0
+        ]
+      },
+      "film": {}
+    },
+    {
+      "name": "woodcut-2",
+      "plugin": "studio.woodcut",
+      "request": "woodcut-2.request.bin",
+      "response": "woodcut-2.response.bin",
+      "requestSHA256": "002a2202ad756d23ef60aef9bea962ada53bb9084ffe445a9dd1fab56550675a",
+      "responseSHA256": "178b4d236e935ce291957bc62875327536ea724e83f28a998136450731628ffa",
+      "instance": {
+        "instanceId": "vector",
+        "plugin": "studio.woodcut",
+        "schemaVersion": 1,
+        "implementationVersion": "1.0.0",
+        "params": {
+          "levels": 16,
+          "threshold": 32,
+          "widthMm": 0.2,
+          "contourStrength": 1,
+          "invert": false
+        }
+      },
+      "context": {
+        "dpi": 300,
+        "widthMm": 1.6086666666666665,
+        "heightMm": 1.1006666666666667,
+        "origin": [
+          0,
+          0
+        ],
+        "seed": 137,
+        "durations": [
+          17.0,
+          41.0,
+          83.0
+        ]
+      },
+      "film": {}
+    },
+    {
+      "name": "woodcut-3",
+      "plugin": "studio.woodcut",
+      "request": "woodcut-3.request.bin",
+      "response": "woodcut-3.response.bin",
+      "requestSHA256": "db85e997d68483acdfcef5d3f6e713df24fa6c1b4275ad6112a30726c5c1ed5f",
+      "responseSHA256": "96704a4ac87c289477f9c650fcaf7446e2f24d4a6f39425556e02936dd6fb991",
+      "instance": {
+        "instanceId": "vector",
+        "plugin": "studio.woodcut",
+        "schemaVersion": 1,
+        "implementationVersion": "1.0.0",
+        "params": {
+          "levels": 3,
+          "threshold": 1,
+          "widthMm": 0.2,
+          "contourStrength": 1,
+          "invert": false
+        }
+      },
+      "context": {
+        "dpi": 300,
+        "widthMm": 1.6086666666666665,
+        "heightMm": 1.1006666666666667,
+        "origin": [
+          0,
+          0
+        ],
+        "seed": 137,
+        "durations": [
+          17.0,
+          41.0,
+          83.0
+        ]
+      },
+      "film": {}
+    },
+    {
+      "name": "woodcut-4",
+      "plugin": "studio.woodcut",
+      "request": "woodcut-4.request.bin",
+      "response": "woodcut-4.response.bin",
+      "requestSHA256": "fe9673ae3006dd345a6a0022fe3a85324e7ed33ddbc7e9a5c2f672374594ab34",
+      "responseSHA256": "68262461c9c6c4a398ea51d61e1f693e566e3280f00e0181c2dc3148ff4e00f8",
+      "instance": {
+        "instanceId": "vector",
+        "plugin": "studio.woodcut",
+        "schemaVersion": 1,
+        "implementationVersion": "1.0.0",
+        "params": {
+          "levels": 3,
+          "threshold": 255,
+          "widthMm": 0.2,
+          "contourStrength": 1,
+          "invert": false
+        }
+      },
+      "context": {
+        "dpi": 300,
+        "widthMm": 1.6086666666666665,
+        "heightMm": 1.1006666666666667,
+        "origin": [
+          0,
+          0
+        ],
+        "seed": 137,
+        "durations": [
+          17.0,
+          41.0,
+          83.0
+        ]
+      },
+      "film": {}
+    },
+    {
+      "name": "woodcut-5",
+      "plugin": "studio.woodcut",
+      "request": "woodcut-5.request.bin",
+      "response": "woodcut-5.response.bin",
+      "requestSHA256": "b450e94c267435f323b4f11e37e102721f77ed7d37079d5d1eb1616012de5873",
+      "responseSHA256": "f45bfebfa39b038d1051b0f96e1b9b277ce5d2134f2d8c61f8878ce2efff1c99",
+      "instance": {
+        "instanceId": "vector",
+        "plugin": "studio.woodcut",
+        "schemaVersion": 1,
+        "implementationVersion": "1.0.0",
+        "params": {
+          "levels": 3,
+          "threshold": 32,
+          "widthMm": 0.05,
+          "contourStrength": 1,
+          "invert": false
+        }
+      },
+      "context": {
+        "dpi": 300,
+        "widthMm": 1.6086666666666665,
+        "heightMm": 1.1006666666666667,
+        "origin": [
+          0,
+          0
+        ],
+        "seed": 137,
+        "durations": [
+          17.0,
+          41.0,
+          83.0
+        ]
+      },
+      "film": {}
+    },
+    {
+      "name": "woodcut-6",
+      "plugin": "studio.woodcut",
+      "request": "woodcut-6.request.bin",
+      "response": "woodcut-6.response.bin",
+      "requestSHA256": "26344fff15156b0b2c499228e725a5b4cbc2514d091e8090c97f9e9110ba3040",
+      "responseSHA256": "05cea7dfc88c8abc15c86002cb798be2f6d5f64b73d2f9e437daa1b2238847c4",
+      "instance": {
+        "instanceId": "vector",
+        "plugin": "studio.woodcut",
+        "schemaVersion": 1,
+        "implementationVersion": "1.0.0",
+        "params": {
+          "levels": 3,
+          "threshold": 32,
+          "widthMm": 2,
+          "contourStrength": 1,
+          "invert": false
+        }
+      },
+      "context": {
+        "dpi": 300,
+        "widthMm": 1.6086666666666665,
+        "heightMm": 1.1006666666666667,
+        "origin": [
+          0,
+          0
+        ],
+        "seed": 137,
+        "durations": [
+          17.0,
+          41.0,
+          83.0
+        ]
+      },
+      "film": {}
+    },
+    {
+      "name": "woodcut-7",
+      "plugin": "studio.woodcut",
+      "request": "woodcut-7.request.bin",
+      "response": "woodcut-7.response.bin",
+      "requestSHA256": "d89570e128327183edd43f5aedb3ef79a94884ee40641490a90efa53a233491e",
+      "responseSHA256": "96fff0c47f9d969a244b57af4ff97937d838de6009da19ab010ab6e3a39a6a69",
+      "instance": {
+        "instanceId": "vector",
+        "plugin": "studio.woodcut",
+        "schemaVersion": 1,
+        "implementationVersion": "1.0.0",
+        "params": {
+          "levels": 3,
+          "threshold": 32,
+          "widthMm": 0.2,
+          "contourStrength": 0,
+          "invert": false
+        }
+      },
+      "context": {
+        "dpi": 300,
+        "widthMm": 1.6086666666666665,
+        "heightMm": 1.1006666666666667,
+        "origin": [
+          0,
+          0
+        ],
+        "seed": 137,
+        "durations": [
+          17.0,
+          41.0,
+          83.0
+        ]
+      },
+      "film": {}
+    },
+    {
+      "name": "woodcut-8",
+      "plugin": "studio.woodcut",
+      "request": "woodcut-8.request.bin",
+      "response": "woodcut-8.response.bin",
+      "requestSHA256": "77cff206a91392d14e14aab77ceb713342f248eae63ea7f4b7fea1cf0489771b",
+      "responseSHA256": "d6512a81ea27dfa7343ff798de15ee2e76be63947f39e0f508f2d3a4f29cbf14",
+      "instance": {
+        "instanceId": "vector",
+        "plugin": "studio.woodcut",
+        "schemaVersion": 1,
+        "implementationVersion": "1.0.0",
+        "params": {
+          "levels": 3,
+          "threshold": 32,
+          "widthMm": 0.2,
+          "contourStrength": 1,
+          "invert": false
+        }
+      },
+      "context": {
+        "dpi": 300,
+        "widthMm": 1.6086666666666665,
+        "heightMm": 1.1006666666666667,
+        "origin": [
+          0,
+          0
+        ],
+        "seed": 137,
+        "durations": [
+          17.0,
+          41.0,
+          83.0
+        ]
+      },
+      "film": {}
+    },
+    {
+      "name": "woodcut-9",
+      "plugin": "studio.woodcut",
+      "request": "woodcut-9.request.bin",
+      "response": "woodcut-9.response.bin",
+      "requestSHA256": "48f7d75371bf5b90737672b539d187c3f77d25cfbc6e47d5935cf00237066a29",
+      "responseSHA256": "0207a27391d866a0d399882222096d5044030b2125f1656eb4360a2abd8cd958",
+      "instance": {
+        "instanceId": "vector",
+        "plugin": "studio.woodcut",
+        "schemaVersion": 1,
+        "implementationVersion": "1.0.0",
+        "params": {
+          "levels": 3,
+          "threshold": 32,
+          "widthMm": 0.2,
+          "contourStrength": 1,
+          "invert": false
+        }
+      },
+      "context": {
+        "dpi": 300,
+        "widthMm": 1.6086666666666665,
+        "heightMm": 1.1006666666666667,
+        "origin": [
+          0,
+          0
+        ],
+        "seed": 137,
+        "durations": [
+          17.0,
+          41.0,
+          83.0
+        ]
+      },
+      "film": {}
+    },
+    {
+      "name": "woodcut-10",
+      "plugin": "studio.woodcut",
+      "request": "woodcut-10.request.bin",
+      "response": "woodcut-10.response.bin",
+      "requestSHA256": "9e91b35aa4da56b96fa1b772f15f7fac6d20b461316cc6d3b8e2543a7c99ccd2",
+      "responseSHA256": "c5906a94473eb02d70ba043ba63ff6bb30fcf1cd54c22bf78cb00deae4f2b13c",
+      "instance": {
+        "instanceId": "vector",
+        "plugin": "studio.woodcut",
+        "schemaVersion": 1,
+        "implementationVersion": "1.0.0",
+        "params": {
+          "levels": 3,
+          "threshold": 32,
+          "widthMm": 0.2,
+          "contourStrength": 1,
+          "invert": true
+        }
+      },
+      "context": {
+        "dpi": 300,
+        "widthMm": 1.6086666666666665,
+        "heightMm": 1.1006666666666667,
+        "origin": [
+          0,
+          0
+        ],
+        "seed": 137,
+        "durations": [
+          17.0,
+          41.0,
+          83.0
+        ]
+      },
+      "film": {}
+    }
+  ]
+}

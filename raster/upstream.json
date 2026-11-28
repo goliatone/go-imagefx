@@ -1,0 +1,29 @@
+{
+  "source": "https://github.com/python-pillow/Pillow",
+  "tag": "13.0.0",
+  "files": {
+    "Imaging.h": "afb08dabaf9a40b6ed1a3476130988534c02b79cdf18c9188080438a299f1645",
+    "Mode.h": "175e3ee2ca704ad881e6e4719681ba4c86ad8d6fdd7651a4bb7636ca73023ce2",
+    "Arrow.h": "315bfb6a03c1fbb77e6fdb510b9f005f53666a33267c42f2b6c9eb43daa5c262",
+    "ImagingUtils.h": "55a2a5ad26065921169c60d4f7abb940bcc0d9bd5511f6fb053b9c96a49aa3c6",
+    "Convert.h": "f1e4b515926d04ac6f0212fb0ce3ef47d7b83378b7653b6236e9995815eca2bc",
+    "Mode.c": "ac12146249fd2461dc6c1515d2ad28aed974cc4cf26d6acf0439e4d83cb35f51",
+    "Copy.c": "c45c4aab4780c8064a3cb7fce8a2b2b80dddd2b67d32e6b81e47bd57cb56728b",
+    "Crop.c": "7aac38141c41fa5d15dd6315458854b0f865ba739482c28fa6c9655a73fe7783",
+    "Geometry.c": "8ad2ce890ac7fe82f0b81d6554ce266fe2f9a1b7472fe510b1373c8ed1f73e45",
+    "Resample.c": "880ea65963006a99e758f994673c7d51b51c26e3164be770f8299856563e9f20",
+    "Convert.c": "9bfdb3fbcd69935282cf4214f97f8d37c4f6e8d708920cb5b87b82b67d27969b",
+    "ConvertYCbCr.c": "bdb41620d63c0ec108d130aee572a8496064900a17887018bb50ae4a78a5382a",
+    "Palette.c": "a2697f778b9ad551e8b03c2f3f24ff1de060554639895a7193db7d530a49ef84",
+    "Paste.c": "c5ddbef33a100250b5c368d0f3966d4a7f7486d5c230cb5a5ed59ab2374c5e59",
+    "Fill.c": "3faa8a69865c3eb920499dff51834fa339e07a2d9cc67018005a7efd72c06d6d",
+    "Storage.c": "727674d5d5ed2b990e032b162cfb6c89e5c7b5f5460d8203b7e2442821f1e2ee",
+    "Access.c": "b34c7eeb1e20352ce24bb87695a503f0db057823dc62536b8a48aad5c54fcdeb",
+    "Reduce.c": "004b924809006795da0e0d5b872c80cb3592006129e4e8d984ae3de2ad228a96",
+    "Draw.c": "5aefa0c335e8e6c3a30c9e61a4e5aa790d72544aa9be0f41704b184e503b2e0d",
+    "BoxBlur.c": "d3ccc90ff88bc2fabcb441e46c0a0b7b0f2d819a34670fa9dffbdb050eac7d1c"
+  },
+  "adaptedFiles": {
+    "AlphaComposite.c": "24ffabaec1813fb073e4b1234abb5f1f5ae4aa91ce8e7dcc93b94cb5323a8960"
+  }
+}
