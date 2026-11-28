@@ -225,4 +225,4 @@ working directory; all 214 vectors and worker cancellation/recovery checks pass.
 
 Install `git-cliff`, commit the repository, configure `origin`, and run `./taskfile release patch` (or `minor` / `major`). The task runs Go tests, updates `.version` and `CHANGELOG.md`, commits, tags and pushes the release. The initial version is `0.0.0`; the first patch release is `v0.0.1`.
 
-Before the first release, release `go-extension`, set its published version with `go get github.com/goliatone/go-extension@v0.0.1`, remove the local replacement with `go mod edit -dropreplace github.com/goliatone/go-extension`, and run `go mod tidy`. Choose the actual published tag if it differs. The local replacement is for development only and the release task rejects replacements.
+The module depends on the published `github.com/goliatone/go-extension` release. Install the native dependencies and configure `PKG_CONFIG_PATH` as described in [codec/README.md](codec/README.md) before running the release task.
