@@ -1,4 +1,4 @@
-#include "vendor/freetype/include/freetype/config/ftoption.h"
+#include "third_party/freetype/include/freetype/config/ftoption.h"
 #undef FT_CONFIG_OPTION_USE_LZW
 #undef FT_CONFIG_OPTION_USE_ZLIB
 #undef FT_CONFIG_OPTION_USE_BZIP2

@@ -1,5 +1,5 @@
 Portions of this software are copyright © 2026 The FreeType Project
 (www.freetype.org). All rights reserved. Distributed under the FreeType License
 in LICENSE.freetype. Unmodified FreeType 2.15.0 sources and additional upstream
-notices are retained under vendor/freetype; archive and file hashes: upstream.json.
+notices are retained under third_party/freetype; archive and file hashes: upstream.json.
 The basic-layout adapter follows Pillow 13 arithmetic; see LICENSE.pillow.

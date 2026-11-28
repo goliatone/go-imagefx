@@ -1,4 +1,4 @@
 //go:build tinygo
 
 #include "config.h"
-#include "vendor/freetype/src/base/ftmm.c"
+#include "third_party/freetype/src/base/ftmm.c"

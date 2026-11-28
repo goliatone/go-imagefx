@@ -3,7 +3,7 @@
 package glyph
 
 /*
-#cgo CFLAGS: -Ivendor/freetype/include -I. -Ilibc -DFT2_BUILD_LIBRARY
+#cgo CFLAGS: -Ithird_party/freetype/include -I. -Ilibc -DFT2_BUILD_LIBRARY
 #include "config.h"
 #include "engine.h"
 */
