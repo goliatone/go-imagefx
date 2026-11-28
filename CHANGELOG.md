@@ -1,5 +1,11 @@
 # Changelog
 
+# [0.1.0](https://github.com/goliatone/go-imagefx/compare/v0.0.1...v0.1.0) - (2026-11-28)
+
+## <!-- 1 -->🐛 Bug Fixes
+
+- Vendor content ([121a893](https://github.com/goliatone/go-imagefx/commit/121a893a9b1757ec936e40bd4f167dda4ac936cc))  - (goliatone)
+
 # [0.0.1](https://github.com/goliatone/go-imagefx/tree/v0.0.1) - (2026-11-28)
 
 ## <!-- 16 -->➕ Add
@@ -8,6 +14,7 @@
 
 ## <!-- 7 -->⚙️ Miscellaneous Tasks
 
+- Release v0.0.1 ([067af23](https://github.com/goliatone/go-imagefx/commit/067af23b6675886dce2eab20fed98c5a9e61f26b))  - (goliatone)
 - Update deps ([a599c9a](https://github.com/goliatone/go-imagefx/commit/a599c9aa9b9b0cb7d6b6277a0d2c157387983c70))  - (goliatone)
 - Initial commit ([459af6b](https://github.com/goliatone/go-imagefx/commit/459af6be585fb653532763931d9c39343b157463))  - (goliatone)
 
