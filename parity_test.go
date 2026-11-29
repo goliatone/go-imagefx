@@ -261,9 +261,28 @@ func TestCatalogResourceAndVersionBoundaries(t *testing.T) {
 		if _, e = fx.PlanRequest(r, small); !errors.Is(e, fx.ErrBudget) {
 			t.Fatal("scratch not admitted", v.Name, e)
 		}
-		r.Operation.Version++
-		if _, e = fx.PlanRequest(r, l); !errors.Is(e, fx.ErrUnsupported) {
-			t.Fatal("unknown version", e)
+		// Versions are not necessarily consecutive with the frozen vector: an
+		// operation may retain v1 while also supporting a newer implementation.
+		// Qualify every registered version, then reject both zero and a version
+		// beyond the highest registered version for this operation.
+		var unsupported uint32 = 1
+		for _, d := range fx.Descriptors() {
+			if d.ID != r.Operation.ID {
+				continue
+			}
+			r.Operation.Version = d.Version
+			if _, e = fx.PlanRequest(r, l); e != nil {
+				t.Fatalf("%s: registered version %d rejected: %v", v.Name, d.Version, e)
+			}
+			if d.Version >= unsupported {
+				unsupported = d.Version + 1
+			}
+		}
+		for _, version := range []uint32{0, unsupported} {
+			r.Operation.Version = version
+			if _, e = fx.PlanRequest(r, l); !errors.Is(e, fx.ErrUnsupported) {
+				t.Fatalf("%s: unknown version %d: %v", v.Name, version, e)
+			}
 		}
 	}
 }
