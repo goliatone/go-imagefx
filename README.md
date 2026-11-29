@@ -17,6 +17,12 @@ listed in [descriptor.go](descriptor.go) and [catalog.go](catalog.go). The brows
 - Transmission kernels: photographic identity, threshold, Floyd–Steinberg, Bayer-4,
   adaptive threshold, photocopy, halftone, color screens, hatch and stipple.
 
+Posterize and woodcut also offer operation version 2. Two-level posterize v2
+lifts shadows before quantization; other level counts retain v1 pixels. Woodcut
+v2 lifts shadows before tonal banding while preserving its contour controls. Both
+v1 operations remain available for pinned recipes. Exact rounding is documented in
+the [ABI](wasm/ABI.md); consumers must explicitly select an operation version.
+
 The application maps both static and cumulative halftone to the same operation
 with explicit phase start/weight; exposure schedules remain outside this library.
 Enums are ordinal numbers, booleans 0/1, colors packed 24-bit RGB, and every

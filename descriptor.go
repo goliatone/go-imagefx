@@ -34,10 +34,19 @@ const (
 
 // Descriptors returns independent metadata. No application alias/default is stored.
 func Descriptors() []Descriptor {
-	return append([]Descriptor{
+	descriptors := append([]Descriptor{
 		{Posterize, 1, "posterize", Gray8, Gray8, Point, []Parameter{{"levels", 2, 16, true}}},
 		{FloydSteinberg, 1, "floyd-steinberg", Transmission8, Transmission1, Scanline, []Parameter{{"grainMm", .05, 2, false}}},
 	}, catalogDescriptors()...)
+	// Version two retains the explicit parameters and legacy v1, while lifting
+	// shadow tones for woodcut and two-level posterization.
+	for _, d := range descriptors {
+		if (d.ID == Woodcut || d.ID == Posterize) && d.Version == 1 {
+			d.Version = 2
+			descriptors = append(descriptors, d)
+		}
+	}
+	return descriptors
 }
 func Describe(id, version uint32) (Descriptor, error) {
 	for _, d := range Descriptors() {
