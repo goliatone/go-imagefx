@@ -1,5 +1,11 @@
 # Changelog
 
+# [0.1.2](https://github.com/goliatone/go-imagefx/compare/v0.1.1...v0.1.2) - (2026-11-29)
+
+## <!-- 1 -->🐛 Bug Fixes
+
+- Glyph checks ([0e25ec0](https://github.com/goliatone/go-imagefx/commit/0e25ec0a6510b2a6e4c9ec7787ebb600d2545613))  - (goliatone)
+
 # [0.1.1](https://github.com/goliatone/go-imagefx/compare/v0.1.0...v0.1.1) - (2026-11-29)
 
 ## <!-- 1 -->🐛 Bug Fixes
@@ -9,6 +15,10 @@
 ## <!-- 16 -->➕ Add
 
 - Woodcut and posterize improvements ([99be9f3](https://github.com/goliatone/go-imagefx/commit/99be9f3032adb9e052b51e45920d982cb2707dd7))  - (goliatone)
+
+## <!-- 7 -->⚙️ Miscellaneous Tasks
+
+- Release v0.1.1 ([60962fc](https://github.com/goliatone/go-imagefx/commit/60962fcbd8fddb7d95c34768686e1392e84a7507))  - (goliatone)
 
 # [0.1.0](https://github.com/goliatone/go-imagefx/compare/v0.0.1...v0.1.0) - (2026-11-28)
 
