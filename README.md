@@ -229,6 +229,6 @@ working directory; all 214 vectors and worker cancellation/recovery checks pass.
 
 ## Releases
 
-Install `git-cliff`, commit the repository, configure `origin`, and run `./taskfile release patch` (or `minor` / `major`). The task runs Go tests, updates `.version` and `CHANGELOG.md`, commits, tags and pushes the release. The initial version is `0.0.0`; the first patch release is `v0.0.1`.
+Install `git-cliff`, commit the repository, configure `origin`, and run `./taskfile release patch` (or `minor` / `major`). The task runs Go tests with workspace overrides disabled and verifies the glyph guest is reproducible and matches the checked-in artifact before updating `.version` and `CHANGELOG.md`, committing, tagging and pushing the release. The glyph check requires TinyGo 0.44.0, LLVM 22.1.4 and Go 1.27.3; see [glyph/README.md](glyph/README.md). The initial version is `0.0.0`; the first patch release is `v0.0.1`.
 
 The module depends on the published `github.com/goliatone/go-extension` release. Install the native dependencies and configure `PKG_CONFIG_PATH` as described in [codec/README.md](codec/README.md) before running the release task.

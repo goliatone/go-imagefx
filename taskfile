@@ -19,7 +19,8 @@ release() {
   git remote get-url origin >/dev/null
   tag="v$(version:bump "$level")"
   git rev-parse -q --verify "refs/tags/$tag" >/dev/null && { echo "Tag $tag already exists" >&2; return 1; }
-  go test ./...
+  GOWORK=off go test ./...
+  sh glyph/check-reproducible.sh
   git cliff --tag "$tag" --output CHANGELOG.md
   printf '%s\n' "${tag#v}" > .version
   git add .version CHANGELOG.md
