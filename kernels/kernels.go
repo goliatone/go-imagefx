@@ -5,6 +5,7 @@ package kernels
 import (
 	"context"
 	fx "github.com/goliatone/go-imagefx"
+	"math"
 )
 
 type Executor struct{ Limits fx.Limits }
@@ -36,7 +37,11 @@ func Apply(r fx.Request, p fx.Plan, checkpoint func() error) error {
 		levels := int(r.Operation.Parameters[0])
 		var lut [256]byte
 		for v := 0; v < 256; v++ {
-			q := (2*v*(levels-1) + 255) / (2 * 255)
+			tone := v
+			if r.Operation.Version == 2 && levels == 2 {
+				tone = int(math.Floor(255*math.Pow(float64(v)/255, 0.75) + 0.5))
+			}
+			q := (2*tone*(levels-1) + 255) / (2 * 255)
 			lut[v] = byte((2*255*q + levels - 1) / (2 * (levels - 1)))
 		}
 		for y := uint32(0); y < f.Height; y++ {

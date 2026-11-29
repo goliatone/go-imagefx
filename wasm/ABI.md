@@ -61,6 +61,11 @@ v and n=levels−1, q=floor(v*n/255+0.5), result=floor(255*q/n+0.5). Integer ari
 implements these half-up steps exactly. Every logical pixel is transformed; support
 is retained separately. Arbitrary int32 origins are valid. Effective cell pixels=1.
 
+ID 1/version 2 has the same parameter and format contract. With two levels, first
+replace byte `v` with `floor(255*(v/255)^0.75+0.5)`, then apply the version-1
+quantizer. For 3–16 levels it is pixel-identical to version 1. This operation
+version is independent of the wire header's coordinate encoding version.
+
 ID 2/version 1 takes Transmission8 and `[grainMm]` in [0.05,2]; returns
 Transmission1. Requires full-frame origin (0,0); arbitrary tiles are rejected. DPI
 is finite and in (0,9600]; physical dimensions are finite and positive. Cell pixels
@@ -84,8 +89,11 @@ capability to the guest.
 
 The complete version-1 operation/parameter list is defined in ../catalog.go and
 emitted to ../sdk/browser/operations.mjs by the guest build. IDs 1 and 2 retain their
-original contracts. New IDs 3–21 are additive; v2 changes coordinate encoding only,
-not pixel algorithms. Numeric enum mappings follow their declared order:
+original contracts. New IDs 3–21 are additive; wire-header v2 changes coordinate
+encoding only. Operation ID 19 (woodcut) version 2 keeps the v1 parameter order,
+contour and alpha behavior but replaces luminance `v` with
+`floor(255*sqrt(v/255)+0.5)` before the existing tonal quantizer. Operation version
+1 remains unchanged. Numeric enum mappings follow their declared order:
 color-screen pattern continuous/dots/lines = 0/1/2, palette nearest/luminance = 0/1,
 and distress light/dark = 0/1. Colors are integer RGB values 0x000000–0xffffff.
 All boolean parameters are integer 0 or 1. Parameters never imply defaults.

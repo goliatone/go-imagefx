@@ -305,7 +305,13 @@ func contours(r fx.Request, check func() error) error {
 				value = 0
 			}
 			if wood {
-				value = poster(luma(src[i:]), int(v[2]))
+				tone := luma(src[i:])
+				if r.Operation.Version == 2 {
+					// Preserve endpoints while making shadow detail available to
+					// the same small number of carved tonal bands.
+					tone = half(255 * math.Sqrt(float64(tone)/255))
+				}
+				value = poster(tone, int(v[2]))
 				if ink {
 					value = byte(half(float64(value) * (1 - v[0])))
 				}

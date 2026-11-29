@@ -91,7 +91,7 @@ func main() {
 	if e = os.WriteFile(os.Args[2], out, 0644); e != nil {
 		panic(e)
 	}
-	metadata := map[string]any{"id": "goliatone.imagefx", "version": "0.2.2", "sha256": fmt.Sprintf("%x", sha256.Sum256(out)), "bytes": len(out), "abi": "imagefx-binary-v2", "engineABI": "extension-bytes-v1", "entryPoint": "process", "memoryBytes": 536870912}
+	metadata := map[string]any{"id": "goliatone.imagefx", "version": "0.3.0", "sha256": fmt.Sprintf("%x", sha256.Sum256(out)), "bytes": len(out), "abi": "imagefx-binary-v2", "engineABI": "extension-bytes-v1", "entryPoint": "process", "memoryBytes": 536870912}
 	raw, err := json.MarshalIndent(metadata, "", "  ")
 	if err != nil {
 		panic(err)
