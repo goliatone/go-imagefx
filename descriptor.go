@@ -61,6 +61,8 @@ func Descriptors() []Descriptor {
 			descriptors = append(descriptors, d)
 			d.Version = 4
 			descriptors = append(descriptors, d)
+			d.Version = 5
+			descriptors = append(descriptors, d)
 		}
 	}
 	return descriptors

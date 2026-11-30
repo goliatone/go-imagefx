@@ -28,7 +28,10 @@ seeded dot centers and tone-dependent diameters. Stipple v3 adds seeded
 highlight marks bounded by the requested dot diameter; marks can merge as
 transmission approaches white. At low DPI edges quantize to pixels and connected
 highlights can exceed one dot. Stipple v4 calibrates small-dot highlight coverage
-and keeps odd-sized midtone dots visible inside even-sized maximum dots. Earlier
+and keeps odd-sized midtone dots visible inside even-sized maximum dots. Stipple
+v5 calibrates highlight activation against the actual local mark geometry and
+scales nonwhite mark activation by density. At 0% density, only pure white is
+clear; at lower densities the white endpoint can be abrupt. Earlier
 versions remain available for saved recipes.
 
 The application maps both static and cumulative halftone to the same operation
@@ -189,7 +192,7 @@ Pillow-derived geometry/reduction semantics and their license are documented in
 
 `Striped` is an opt-in executor adapter for version-one posterize, levels, curves,
 solarize, threshold, photographic and palette operations, plus source-aligned grain
-and distress, posterize v2 and stipple v2/v3/v4. The first seven are coordinate-independent; grain/distress preserve
+and distress, posterize v2 and stipple v2/v3/v4/v5. The first seven are coordinate-independent; grain/distress preserve
 the full source's quantized physical cell size and advance its origin; stipple
 advances its origin to preserve seeded cells. Extreme
 origins whose stripe starts exceed the ABI range retain full-frame execution.

@@ -81,6 +81,52 @@ func highlightRank(x, y, diameter int64, seed uint32, calibrated bool) (uint64, 
 	}
 	return best, count
 }
+
+// highlightCovered calibrates the minimum rank against the actual radial
+// distribution of its contributing marks. Q16 integer arithmetic is identical
+// in native and guest builds; continuous 32-bit ranks avoid radial dead bands.
+// Density scales nonwhite mark activation; pure white remains clear.
+func highlightCovered(x, y, diameter int64, seed uint32, level, density uint64) bool {
+	if level >= 63 {
+		return true
+	}
+	// Zero density activates no marks below pure white.
+	if density == 0 {
+		return false
+	}
+	step := max(int64(1), diameter/2)
+	gx, gy := div(x, step), div(y, step)
+	offset := (diameter + 1) % 2
+	best := uint64(63) << 32
+	var radii [9]uint64
+	count := 0
+	for cy := gy - 1; cy <= gy+1; cy++ {
+		for cx := gx - 1; cx <= gx+1; cx++ {
+			dx, dy := 2*(x-cx*step)-offset, 2*(y-cy*step)-offset
+			distance := dx*dx + dy*dy
+			if distance > diameter*diameter {
+				continue
+			}
+			radial := uint64(15 * distance / (diameter * diameter))
+			radii[count] = radial
+			count++
+			rank := (radial << 32) + noise(cx, cy, seed, 5)*(63-radial)
+			best = min(best, rank)
+		}
+	}
+	if count == 0 {
+		return false
+	}
+	const one = uint64(1) << 16
+	full := uint64(63) << 32
+	survival := one
+	for _, radial := range radii[:count] {
+		floor := radial << 32
+		q := ((full - max(best, floor)) * one) / ((63 - radial) << 32)
+		survival = (survival * q) >> 16
+	}
+	return (one-survival)*6300 < level*density*one
+}
 func luma(p []byte) int { return (int(p[0])*299 + int(p[1])*587 + int(p[2])*114 + 500) / 1000 }
 func poster(v, levels int) byte {
 	n := levels - 1
@@ -292,6 +338,10 @@ func applyCatalog(r fx.Request, p fx.Plan, check func() error) error {
 					if b[0] > 192 {
 						if r.Operation.Version == 2 {
 							clear = clear || noise(cx, cy, seed, 5)*63 < uint64(b[0]-192)*(1<<32)
+						} else if r.Operation.Version >= 5 {
+							// Rank against the actual geometry; marks remain
+							// bounded and can merge as highlights brighten.
+							clear = clear || highlightCovered(xx, yy, diameter, seed, uint64(b[0]-192), uint64(v[0]))
 						} else {
 							// Individual bounded marks can merge in highlights.
 							rank, count := highlightRank(xx, yy, diameter, seed, r.Operation.Version >= 4)
