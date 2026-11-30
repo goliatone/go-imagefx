@@ -35,6 +35,40 @@ func Apply(r fx.Request, p fx.Plan, checkpoint func() error) error {
 	f := r.Frame
 	if r.Operation.ID == fx.Posterize {
 		levels := int(r.Operation.Parameters[0])
+		threshold := 128
+		if r.Operation.Version == 3 && levels == 2 {
+			var hist [256]uint64
+			var count, sum uint64
+			for y := uint32(0); y < f.Height; y++ {
+				if e := checkpoint(); e != nil {
+					return e
+				}
+				for x := uint32(0); x < f.Width; x++ {
+					if len(f.Support) != 0 && f.Support[y*f.SupportStride+x] == 0 {
+						continue
+					}
+					v := f.Pixels[y*f.Stride+x]
+					hist[v]++
+					count++
+					sum += uint64(v)
+				}
+			}
+			var n, total uint64
+			best := 0.0
+			for t := 0; t < 255; t++ {
+				n += hist[t]
+				total += uint64(t) * hist[t]
+				if n == 0 || n == count {
+					continue
+				}
+				delta := float64(total)/float64(n) - float64(sum-total)/float64(count-n)
+				score := float64(n) * float64(count-n) * delta * delta
+				if score > best {
+					best = score
+					threshold = t + 1
+				}
+			}
+		}
 		var lut [256]byte
 		for v := 0; v < 256; v++ {
 			tone := v
@@ -42,6 +76,12 @@ func Apply(r fx.Request, p fx.Plan, checkpoint func() error) error {
 				tone = int(math.Floor(255*math.Pow(float64(v)/255, 0.75) + 0.5))
 			}
 			q := (2*tone*(levels-1) + 255) / (2 * 255)
+			if r.Operation.Version == 3 && levels == 2 {
+				q = 0
+				if v >= threshold {
+					q = 1
+				}
+			}
 			lut[v] = byte((2*255*q + levels - 1) / (2 * (levels - 1)))
 		}
 		for y := uint32(0); y < f.Height; y++ {

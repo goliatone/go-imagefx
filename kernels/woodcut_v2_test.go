@@ -28,7 +28,7 @@ func TestWoodcutV2LiftsShadowsAndPreservesLegacy(t *testing.T) {
 			t.Fatalf("endpoint/hidden pixel %d changed: %d/%d", idx, old.Pixels[idx], next.Pixels[idx])
 		}
 	}
-	if _, err := fx.Describe(fx.Woodcut, 3); err == nil {
+	if _, err := fx.Describe(fx.Woodcut, 4); err == nil {
 		t.Fatal("unsupported version accepted")
 	}
 }

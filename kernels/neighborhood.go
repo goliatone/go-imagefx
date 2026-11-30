@@ -196,6 +196,44 @@ func contours(r fx.Request, check func() error) error {
 		threshold, width, invert = int(v[3]), v[4], v[1] != 0
 	}
 	src := append([]byte{}, f.Pixels...)
+	thresholdTone := 128
+	if wood && r.Operation.Version == 3 && int(v[2]) == 2 {
+		var hist [256]uint64
+		var count, sum uint64
+		for y := 0; y < h; y++ {
+			if e := check(); e != nil {
+				return e
+			}
+			for x := 0; x < w; x++ {
+				i := y*int(f.Stride) + 4*x
+				if src[i+3] == 0 || (len(f.Support) != 0 && f.Support[y*int(f.SupportStride)+x] == 0) {
+					continue
+				}
+				tone := luma(src[i:])
+				hist[tone]++
+				count++
+				sum += uint64(tone)
+			}
+		}
+		var n, total uint64
+		best := 0.0
+		for t := 0; t < 255; t++ {
+			n += hist[t]
+			total += uint64(t) * hist[t]
+			if n == 0 || n == count {
+				continue
+			}
+			delta := float64(total)/float64(n) - float64(sum-total)/float64(count-n)
+			score := float64(n) * float64(count-n) * delta * delta
+			if score > best {
+				best = score
+				thresholdTone = t + 1
+			}
+		}
+		// Retain v2's lifted threshold for dark subjects; increase it only
+		// when a bright distribution provides strong evidence for doing so.
+		thresholdTone = 64 + max(0, thresholdTone-100)/4
+	}
 	seeds := make([]byte, w*h)
 	rows := [3]gradientRow{}
 	keys := [3]int{-1, -1, -1}
@@ -311,7 +349,16 @@ func contours(r fx.Request, check func() error) error {
 					// the same small number of carved tonal bands.
 					tone = half(255 * math.Sqrt(float64(tone)/255))
 				}
+				if r.Operation.Version == 3 {
+					tone = half(255 * math.Pow(float64(tone)/255, 0.8))
+				}
 				value = poster(tone, int(v[2]))
+				if r.Operation.Version == 3 && int(v[2]) == 2 {
+					value = 0
+					if luma(src[i:]) >= thresholdTone {
+						value = 255
+					}
+				}
 				if ink {
 					value = byte(half(float64(value) * (1 - v[0])))
 				}

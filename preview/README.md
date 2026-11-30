@@ -2,9 +2,12 @@
 
 A separate, digest-pinned `imagefx-preview-v1` artifact extends browser previews
 with normalized composition and treatment finishing/simulation. The existing
-`imagefx-binary-v2` effect artifact is unchanged. `sh preview/build.sh`
-rebuilds `artifact/preview.wasm` from Git-visible sources using the same pinned
-TinyGo target as the effects guest. Its `_initialize` export runs once per fresh
+`sh preview/build.sh` rebuilds the effects guest and then `artifact/preview.wasm`
+from the same source tree, and records their digests. The metadata identifies the
+bytes in a pair; it does not independently prove their source provenance. Before
+release, `sh preview/check-reproducible.sh` rebuilds both guests in an isolated
+copy and checks them against the committed artifacts and generated SDK. It ignores
+only the preview guest's unstable optional name section. Its `_initialize` export runs once per fresh
 instance; unlike the effects guest it has no injected start section.
 
 The wire contains JSON `Version:1` and exactly one `Composition`, `Finishing`, or `Glyph`

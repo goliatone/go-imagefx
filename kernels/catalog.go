@@ -93,6 +93,7 @@ func applyCatalog(r fx.Request, p fx.Plan, check func() error) error {
 	type family struct{ nx, ny, phase int64 }
 	families := []family{}
 	var pitch, diameter int64
+	var dotSizes [256]int64
 	if r.Operation.ID == fx.Hatch {
 		pitch = int64(max(2, half(v[3]*c.DPI/25.4)))
 		diameter = int64(min(int(pitch/2), max(1, half(v[4]*c.DPI/25.4))))
@@ -106,12 +107,35 @@ func applyCatalog(r fx.Request, p fx.Plan, check func() error) error {
 	if r.Operation.ID == fx.Stipple {
 		pitch = int64(max(2, half(v[4]*c.DPI/25.4)))
 		diameter = int64(min(int(pitch/2), max(1, half(v[1]*c.DPI/25.4))))
+
+		if r.Operation.Version == 2 {
+			// A per-request lookup bounds per-pixel work and computes the same
+			// rounded, tone-dependent diameter using integer arithmetic.
+			for tone := range dotSizes {
+				weight := uint64(tone) * uint64(v[0])
+				lo, hi := int64(0), diameter
+				for lo < hi {
+					mid := (lo + hi) / 2
+					if 4*uint64(diameter*diameter)*weight >= uint64((2*mid+1)*(2*mid+1))*25500 {
+						lo = mid + 1
+					} else {
+						hi = mid
+					}
+				}
+				dotSizes[tone] = lo
+			}
+		}
 	}
 	for y := uint32(0); y < f.Height; y++ {
 		if e := check(); e != nil {
 			return e
 		}
 		for x := uint32(0); x < f.Width; x++ {
+			if r.Operation.ID == fx.Stipple && r.Operation.Version == 2 && x > 0 && x%4096 == 0 {
+				if e := check(); e != nil {
+					return e
+				}
+			}
 			i := int(y*f.Stride + x*f.Format.Channels())
 			b := f.Pixels[i:]
 			active := len(f.Support) == 0 || f.Support[y*f.SupportStride+x] != 0
@@ -189,6 +213,21 @@ func applyCatalog(r fx.Request, p fx.Plan, check func() error) error {
 				dx, dy := 2*(lx-dx0)-(diameter-1), 2*(ly-dy0)-(diameter-1)
 				dot := lx >= dx0 && lx < dx0+diameter && ly >= dy0 && ly < dy0+diameter && dx*dx+dy*dy <= diameter*diameter
 				clear := b[0] == 255 || (dot && noise(cx, cy, seed, 0)*255*100 < uint64(b[0])*uint64(v[0])*(1<<32))
+				if r.Operation.Version == 2 {
+					actual := dotSizes[b[0]]
+					// The center is fixed for the maximum diameter, independent of
+					// input tone; smaller openings are nested in larger ones.
+					ox := int64(noise(cx, cy, seed, 1) % uint64(pitch-diameter+1))
+					oy := int64(noise(cx, cy, seed, 2) % uint64(pitch-diameter+1))
+					ux, uy := 2*(lx-ox)-(diameter-1), 2*(ly-oy)-(diameter-1)
+					clear = actual > 0 && ux*ux+uy*uy <= actual*actual
+					// Once the largest dot has formed, progressively clear the
+					// remaining cells in highlights. A stable cell ranking keeps
+					// each tone nested and avoids a discontinuity at pure white.
+					if b[0] > 192 {
+						clear = clear || noise(cx, cy, seed, 5)*63 < uint64(b[0]-192)*(1<<32)
+					}
+				}
 				clear = (clear != (v[2] != 0)) && active
 				b[0] = 0
 				if clear {
