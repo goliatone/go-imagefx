@@ -21,6 +21,7 @@ release() {
   git rev-parse -q --verify "refs/tags/$tag" >/dev/null && { echo "Tag $tag already exists" >&2; return 1; }
   GOWORK=off go test ./...
   sh glyph/check-reproducible.sh
+  sh preview/check-reproducible.sh
   git cliff --tag "$tag" --output CHANGELOG.md
   printf '%s\n' "${tag#v}" > .version
   git add .version CHANGELOG.md

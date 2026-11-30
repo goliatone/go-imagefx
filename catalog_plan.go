@@ -12,6 +12,12 @@ func planCatalog(r Request, p *Plan) error {
 		return nil
 	}
 	switch r.Operation.ID {
+	case Posterize:
+		if r.Operation.Version >= 3 {
+			if e := full(); e != nil {
+				return e
+			}
+		}
 	case Levels:
 		if v[0] >= v[2] {
 			return ErrInvalid

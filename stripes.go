@@ -29,14 +29,17 @@ func (s Striped) Execute(ctx context.Context, r Request) (Frame, error) {
 	if s.Executor == nil || s.MaxBytes == 0 {
 		return Frame{}, ErrInvalid
 	}
-	qualified := r.Operation.Version == 1 || r.Operation.ID == Posterize && r.Operation.Version == 2
+	qualified := r.Operation.Version == 1 || r.Operation.ID == Posterize && r.Operation.Version == 2 || r.Operation.ID == Stipple && r.Operation.Version == 2
 	switch r.Operation.ID {
 	case Posterize, Levels, Curves, Solarize, Threshold, Photographic, Palette, Grain, Distress:
+	case Stipple:
+		qualified = r.Operation.Version == 2
 	default:
 		qualified = false
 	}
 	texture := r.Operation.ID == Grain || r.Operation.ID == Distress
-	if texture && r.Context.OriginY+int64(r.Frame.Height)-1 > 9007199254740991 {
+	coordinateAware := texture || r.Operation.ID == Stipple
+	if coordinateAware && r.Context.OriginY+int64(r.Frame.Height)-1 > 9007199254740991 {
 		qualified = false
 	}
 	if !qualified || uint64(len(r.Frame.Pixels)+len(r.Frame.Support)) <= s.MaxBytes {
@@ -73,6 +76,8 @@ func (s Striped) Execute(ctx context.Context, r Request) (Frame, error) {
 				height = math.Nextafter(height, math.Inf(1))
 			}
 			part.Context.HeightMM = height
+		}
+		if coordinateAware {
 			part.Context.OriginY += int64(y)
 		}
 		lo, hi := uint64(y)*uint64(r.Frame.Stride), uint64(y+n)*uint64(r.Frame.Stride)

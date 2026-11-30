@@ -25,7 +25,7 @@ export function plan(request,maxWorkingBytes=2*1024**3){
  const {dpi,widthMM,heightMM,originX=0,originY=0,seed=0n,channel=0,pass=0}=c;
  if(![dpi,widthMM,heightMM].every(finitePositive)||dpi>9600||!integer(originX,-Number.MAX_SAFE_INTEGER,Number.MAX_SAFE_INTEGER)||!integer(originY,-Number.MAX_SAFE_INTEGER,Number.MAX_SAFE_INTEGER)||!integer(channel,0,0xffffffff)||!integer(pass,0,0xffffffff)||typeof seed!=='bigint'||seed<0n||seed>0xffffffffffffffffn)fail('invalid','physical context');
  const id=operation.id;let cellPx=1,scratch=0;
- if([2,8,11,12,17,18,19].includes(id)&&(originX!==0||originY!==0))fail('invalid','full-frame origin required');
+ if(([2,8,11,12,17,18,19].includes(id)||(id===1&&operation.version>=3))&&(originX!==0||originY!==0))fail('invalid','full-frame origin required');
  if(id===3&&v[0]>=v[2]||id===4&&(v[2]>v[1]||v[1]>v[0])||id===13&&v[4]>v[3]/2||id===14&&v[1]>v[4]/2)fail('invalid','parameter relationship');
  if([2,8].includes(id)){cellPx=Math.max(1,Math.floor(v[0]*dpi/25.4+.5));scratch+=Math.ceil(f.width/cellPx)*36;}
  if([9,10].includes(id)){

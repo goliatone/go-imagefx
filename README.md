@@ -22,6 +22,12 @@ lifts shadows before quantization; other level counts retain v1 pixels. Woodcut
 v2 lifts shadows before tonal banding while preserving its contour controls. Both
 v1 operations remain available for pinned recipes. Exact rounding is documented in
 the [ABI](wasm/ABI.md); consumers must explicitly select an operation version.
+Posterize v3 uses a supported-pixel whole-frame histogram for two levels;
+woodcut v3 adds conservative adaptive two-level banding. Stipple v2 uses fixed
+seeded dot centers and tone-dependent diameters. In highlights above 192/255,
+whole seeded cells progressively clear to preserve near-white transmission;
+this adds a stochastic cell-scale texture rather than subpixel pinholes. Earlier
+versions remain available for saved recipes.
 
 The application maps both static and cumulative halftone to the same operation
 with explicit phase start/weight; exposure schedules remain outside this library.
@@ -181,8 +187,9 @@ Pillow-derived geometry/reduction semantics and their license are documented in
 
 `Striped` is an opt-in executor adapter for version-one posterize, levels, curves,
 solarize, threshold, photographic and palette operations, plus source-aligned grain
-and distress. The first seven are coordinate-independent; grain/distress preserve
-the full source's quantized physical cell size and advance its origin. Extreme
+and distress, posterize v2 and stipple v2. The first seven are coordinate-independent; grain/distress preserve
+the full source's quantized physical cell size and advance its origin; stipple
+advances its origin to preserve seeded cells. Extreme
 origins whose stripe starts exceed the ABI range retain full-frame execution.
 Exact cross-host tests include fractional half-cell boundaries and negative/53-bit
 origins. Configure
@@ -229,6 +236,6 @@ working directory; all 214 vectors and worker cancellation/recovery checks pass.
 
 ## Releases
 
-Install `git-cliff`, commit the repository, configure `origin`, and run `./taskfile release patch` (or `minor` / `major`). The task runs Go tests with workspace overrides disabled and verifies the glyph guest is reproducible and matches the checked-in artifact before updating `.version` and `CHANGELOG.md`, committing, tagging and pushing the release. The glyph check requires TinyGo 0.44.0, LLVM 22.1.4 and Go 1.27.3; see [glyph/README.md](glyph/README.md). The initial version is `0.0.0`; the first patch release is `v0.0.1`.
+Install `git-cliff`, commit the repository, configure `origin`, and run `./taskfile release patch` (or `minor` / `major`). The task runs Go tests with workspace overrides disabled and verifies the glyph, effect and preview guests and generated SDK against a source rebuild before updating `.version` and `CHANGELOG.md`, committing, tagging and pushing the release. The glyph check requires TinyGo 0.44.0, LLVM 22.1.4 and Go 1.27.3; see [glyph/README.md](glyph/README.md). The initial version is `0.0.0`; the first patch release is `v0.0.1`.
 
 The module depends on the published `github.com/goliatone/go-extension` release. Install the native dependencies and configure `PKG_CONFIG_PATH` as described in [codec/README.md](codec/README.md) before running the release task.

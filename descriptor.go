@@ -46,6 +46,19 @@ func Descriptors() []Descriptor {
 			descriptors = append(descriptors, d)
 		}
 	}
+	for _, d := range descriptors {
+		if (d.ID == Woodcut || d.ID == Posterize) && d.Version == 2 {
+			d.Version = 3
+			if d.ID == Posterize {
+				d.Locality = WholeFrame
+			}
+			descriptors = append(descriptors, d)
+		}
+		if d.ID == Stipple && d.Version == 1 {
+			d.Version = 2
+			descriptors = append(descriptors, d)
+		}
+	}
 	return descriptors
 }
 func Describe(id, version uint32) (Descriptor, error) {
