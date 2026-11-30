@@ -26,7 +26,7 @@ func TestStippleV2DotSizeAndNestedTones(t *testing.T) {
 			n := uint32(pitch)
 			diameter := half(.2 * dpi / 25.4)
 			var previous []byte
-			for tone := 0; tone < 255; tone++ {
+			for tone := range 255 {
 				p := bytes.Repeat([]byte{byte(tone)}, int(n*n))
 				r := fx.Request{Operation: fx.Operation{ID: fx.Stipple, Version: 2, Parameters: []float64{100, .2, 0, 1, .6}}, Frame: fx.Frame{Format: fx.Transmission8, Width: n, Height: n, Stride: n, Pixels: p}, Context: fx.Context{DPI: dpi, WidthMM: .6, HeightMM: .6}}
 				out, err := (Executor{Limits: fx.DefaultLimits()}).Execute(context.Background(), r)

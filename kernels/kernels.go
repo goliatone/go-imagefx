@@ -55,7 +55,7 @@ func Apply(r fx.Request, p fx.Plan, checkpoint func() error) error {
 			}
 			var n, total uint64
 			best := 0.0
-			for t := 0; t < 255; t++ {
+			for t := range 255 {
 				n += hist[t]
 				total += uint64(t) * hist[t]
 				if n == 0 || n == count {
@@ -70,7 +70,7 @@ func Apply(r fx.Request, p fx.Plan, checkpoint func() error) error {
 			}
 		}
 		var lut [256]byte
-		for v := 0; v < 256; v++ {
+		for v := range 256 {
 			tone := v
 			if r.Operation.Version == 2 && levels == 2 {
 				tone = int(math.Floor(255*math.Pow(float64(v)/255, 0.75) + 0.5))
@@ -101,7 +101,7 @@ func Apply(r fx.Request, p fx.Plan, checkpoint func() error) error {
 		active, nextActive := make([]bool, columns), make([]bool, columns)
 		errors, below := make([]float64, columns), make([]float64, columns)
 		row := func(index uint32, v []float64, a []bool) {
-			for x := uint32(0); x < columns; x++ {
+			for x := range columns {
 				v[x] = 0
 				a[x] = false
 			}
@@ -109,7 +109,7 @@ func Apply(r fx.Request, p fx.Plan, checkpoint func() error) error {
 				return
 			}
 			top, bottom := index*cell, min(f.Height, (index+1)*cell)
-			for x := uint32(0); x < columns; x++ {
+			for x := range columns {
 				left, right := x*cell, min(f.Width, (x+1)*cell)
 				sum := uint64(0)
 				a[x] = len(f.Support) == 0
@@ -125,13 +125,13 @@ func Apply(r fx.Request, p fx.Plan, checkpoint func() error) error {
 			}
 		}
 		row(0, values, active)
-		for y := uint32(0); y < rows; y++ {
+		for y := range rows {
 			if e := checkpoint(); e != nil {
 				return e
 			}
 			row(y+1, nextValues, nextActive)
 			clear(below)
-			for x := uint32(0); x < columns; x++ {
+			for x := range columns {
 				value := byte(0)
 				if active[x] {
 					v := values[x] + errors[x]

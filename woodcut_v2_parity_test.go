@@ -33,7 +33,7 @@ func TestWoodcutV2AllTonesNativeGuest(t *testing.T) {
 	_, guest := runner(t)
 	native := kernels.Executor{Limits: fx.DefaultLimits()}
 	pixels := make([]byte, 256*4)
-	for i := 0; i < 256; i++ {
+	for i := range 256 {
 		pixels[i*4], pixels[i*4+1], pixels[i*4+2], pixels[i*4+3] = byte(i), byte(i), byte(i), 255
 	}
 	for _, levels := range []float64{2, 4, 16} {

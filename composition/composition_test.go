@@ -160,10 +160,8 @@ func TestConcurrentOwnedOutputs(t *testing.T) {
 		t.Fatal(e)
 	}
 	var wg sync.WaitGroup
-	for n := 0; n < 12; n++ {
-		wg.Add(1)
-		go func() {
-			defer wg.Done()
+	for range 12 {
+		wg.Go(func() {
 			got, e := c.Render(context.Background(), r, fx.DefaultLimits())
 			if e != nil || !reflect.DeepEqual(want, got) {
 				t.Error("concurrent output", e)
@@ -171,7 +169,7 @@ func TestConcurrentOwnedOutputs(t *testing.T) {
 			}
 			got.Page.Values.Pixels[0] ^= 255
 			got.Page.Original.Pixels[0] ^= 255
-		}()
+		})
 	}
 	wg.Wait()
 	if !bytes.Equal(before, r.Layers[0].Image.Pixels) {

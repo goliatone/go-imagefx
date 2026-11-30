@@ -116,8 +116,8 @@ func (w *work) inkGuide(r Request) (fx.Frame, fx.Frame, []uint64) {
 	if w.err != nil {
 		return fx.Frame{}, fx.Frame{}, nil
 	}
-	for y := 0; y < height; y++ {
-		for x := 0; x < width; x++ {
+	for y := range height {
+		for x := range width {
 			if !w.check(x) {
 				return fx.Frame{}, fx.Frame{}, nil
 			}

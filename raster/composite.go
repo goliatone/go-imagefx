@@ -30,7 +30,7 @@ func AlphaComposite(ctx context.Context, dst, src Buffer) (Buffer, error) {
 			outa := uint32(b[3])*255 + blend
 			c1 := uint32(b[3]) * 255 * 255 * 128 / outa
 			c2 := 255*128 - c1
-			for c := 0; c < 3; c++ {
+			for c := range 3 {
 				v := uint32(b[c])*c1 + uint32(a[c])*c2
 				out.Pixels[i+c] = byte(div255(v+(128<<7)) >> 7)
 			}

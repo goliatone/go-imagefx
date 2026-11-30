@@ -242,7 +242,7 @@ func Render(ctx context.Context, b imagefx.Frame, r Request, l imagefx.Limits) (
 				dst := out.Pixels[y*out.Stride+x*4:]
 				a := uint32(src[3])
 				dst[3] = src[3]
-				for c := 0; c < 3; c++ {
+				for c := range 3 {
 					v := uint32(src[c])*a + 128
 					dst[c] = byte(((v >> 8) + v) >> 8)
 				}
@@ -274,7 +274,7 @@ func Render(ctx context.Context, b imagefx.Frame, r Request, l imagefx.Limits) (
 			}
 			a := int(out.Pixels[i+3])
 			if a != 0 && a != 255 {
-				for c := 0; c < 3; c++ {
+				for c := range 3 {
 					out.Pixels[i+c] = byte(min(255, 255*int(out.Pixels[i+c])/a))
 				}
 			}

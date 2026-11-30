@@ -115,7 +115,7 @@ func applyCatalog(r fx.Request, p fx.Plan, check func() error) error {
 		}
 	case fx.Curves:
 		xs, ys := []int{0, 64, 128, 192, 255}, []int{0, int(v[2]), int(v[1]), int(v[0]), 255}
-		for j := 0; j < 4; j++ {
+		for j := range 4 {
 			for x := xs[j]; x < xs[j+1]; x++ {
 				d := xs[j+1] - xs[j]
 				lut[x] = byte(ys[j] + (2*(x-xs[j])*(ys[j+1]-ys[j])+d)/(2*d))
@@ -217,10 +217,10 @@ func applyCatalog(r fx.Request, p fx.Plan, check func() error) error {
 					choice = luma(b) * n / 256
 				} else {
 					best := 3*255*255 + 1
-					for j := 0; j < n; j++ {
+					for j := range n {
 						color := int(v[j])
 						distance := 0
-						for k := 0; k < 3; k++ {
+						for k := range 3 {
 							delta := int(b[k]) - ((color >> uint(16-8*k)) & 255)
 							distance += delta * delta
 						}
@@ -238,7 +238,7 @@ func applyCatalog(r fx.Request, p fx.Plan, check func() error) error {
 				cx, cy := div(int64(x)+int64(c.OriginX), sx), div(int64(y)+int64(c.OriginY), sy)
 				if r.Operation.ID == fx.Grain {
 					delta := div((int64(noise(cx, cy, uint32(v[0]), 3)%255)-127)*int64(v[2])+50, 100)
-					for k := 0; k < 3; k++ {
+					for k := range 3 {
 						b[k] = byte(clamp(int(b[k])+int(delta), 0, 255))
 					}
 				} else if noise(cx, cy, uint32(v[1]), 4)*100 < uint64(v[0])*(1<<32) {
@@ -246,7 +246,7 @@ func applyCatalog(r fx.Request, p fx.Plan, check func() error) error {
 					if v[4] == 0 {
 						target = 255
 					}
-					for k := 0; k < 3; k++ {
+					for k := range 3 {
 						b[k] = byte((int(b[k])*(100-int(v[3])) + target*int(v[3]) + 50) / 100)
 					}
 				}

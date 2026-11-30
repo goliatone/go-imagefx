@@ -372,7 +372,7 @@ func Render(ctx context.Context, r Request, l fx.Limits) (Result, error) {
 					return Result{}, e
 				}
 				q := min(255, max(0, int(math.RoundToEven(v))))
-				for c := 0; c < 3; c++ {
+				for c := range 3 {
 					delta := (to[c] - from[c]) * q
 					d := delta / 255
 					if delta < 0 {

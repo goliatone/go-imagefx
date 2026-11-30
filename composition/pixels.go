@@ -22,8 +22,8 @@ func (w *work) rotate(b fx.Frame, degrees float64, expand bool, f g.Filter) fx.F
 			return fx.Frame{}
 		}
 		ch := b.Format.Channels()
-		for y := uint32(0); y < ysize; y++ {
-			for x := uint32(0); x < xsize; x++ {
+		for y := range ysize {
+			for x := range xsize {
 				if !w.check(int(x)) {
 					return fx.Frame{}
 				}
@@ -277,7 +277,7 @@ func (w *work) alpha(dst, src fx.Frame) fx.Frame {
 			alpha := uint32(b[3])*255 + blend
 			c1 := uint32(b[3]) * 255 * 255 * 128 / alpha
 			c2 := 255*128 - c1
-			for c := 0; c < 3; c++ {
+			for c := range 3 {
 				v := uint32(b[c])*c1 + uint32(a[c])*c2
 				p[c] = byte(div255(v+(128<<7)) >> 7)
 			}

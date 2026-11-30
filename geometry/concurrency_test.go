@@ -70,17 +70,15 @@ func TestConcurrentOwnership(t *testing.T) {
 		t.Fatal(e)
 	}
 	var wg sync.WaitGroup
-	for n := 0; n < 16; n++ {
-		wg.Add(1)
-		go func() {
-			defer wg.Done()
+	for range 16 {
+		wg.Go(func() {
 			got, e := g.Resize(ctx, b, 63, 19, g.Lanczos, l)
 			if e != nil || !bytes.Equal(got.Pixels, want.Pixels) {
 				t.Error("concurrent output mismatch", e)
 				return
 			}
 			got.Pixels[0] ^= 255
-		}()
+		})
 	}
 	wg.Wait()
 	if !bytes.Equal(before, b.Pixels) {

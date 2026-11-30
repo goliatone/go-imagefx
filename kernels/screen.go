@@ -183,12 +183,12 @@ func rotate(g gray, angle float64, bicubic bool, check func() error) (gray, erro
 	fm[2] = int64(math.Floor((m[2]+m[0]*.5+m[1]*.5)*65536 + .5))
 	fm[5] = int64(math.Floor((m[5]+m[3]*.5+m[4]*.5)*65536 + .5))
 	xo, yo := m[2]+m[1]*.5+m[0]*.5, m[5]+m[4]*.5+m[3]*.5
-	for y := 0; y < h; y++ {
+	for y := range h {
 		if e := check(); e != nil {
 			return gray{}, e
 		}
 		xx, yy := xo, yo
-		for x := 0; x < w; x++ {
+		for x := range w {
 			if fixed {
 				ix, iy := (fm[2]+int64(y)*fm[1]+int64(x)*fm[0])>>16, (fm[5]+int64(y)*fm[4]+int64(x)*fm[3])>>16
 				if ix >= 0 && ix < int64(g.w) && iy >= 0 && iy < int64(g.h) {
@@ -216,7 +216,7 @@ func rotate(g gray, angle float64, bicubic bool, check func() error) (gray, erro
 			ix--
 			iy--
 			var rows [4]float64
-			for j := 0; j < 4; j++ {
+			for j := range 4 {
 				sy := iy + j
 				if j > 0 && (sy < 0 || sy >= g.h) {
 					rows[j] = rows[j-1]
@@ -224,7 +224,7 @@ func rotate(g gray, angle float64, bicubic bool, check func() error) (gray, erro
 				}
 				sy = clamp(sy, 0, g.h-1)
 				var vv [4]float64
-				for k := 0; k < 4; k++ {
+				for k := range 4 {
 					vv[k] = float64(g.b[sy*g.w+clamp(ix+k, 0, g.w-1)])
 				}
 				rows[j] = cubic(vv[0], vv[1], vv[2], vv[3], dx)

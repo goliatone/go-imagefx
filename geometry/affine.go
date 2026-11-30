@@ -90,7 +90,7 @@ func sample(b imagefx.Frame, dst []byte, sx, sy float64, f Filter) {
 		x--
 		y--
 	}
-	for ch := 0; ch < channels; ch++ {
+	for ch := range channels {
 		var rows [4]float64
 		n := 2
 		if f == Bicubic {

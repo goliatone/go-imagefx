@@ -221,15 +221,13 @@ func TestGuestRejectsMalformedWireAndKeepsIsolation(t *testing.T) {
 	want := fixture(t, v.Response, v.ResponseSHA256)
 	expected, _, _ := abi.Decode(want, true, fx.DefaultLimits())
 	var wg sync.WaitGroup
-	for i := 0; i < 8; i++ {
-		wg.Add(1)
-		go func() {
-			defer wg.Done()
+	for range 8 {
+		wg.Go(func() {
 			out, e := wasm.Execute(context.Background(), request)
 			if e != nil || !bytes.Equal(out.Pixels, expected.Frame.Pixels) {
 				t.Error("instance contamination", e)
 			}
-		}()
+		})
 	}
 	wg.Wait()
 }
@@ -318,7 +316,7 @@ func TestTextureStripesPreserveCellRounding(t *testing.T) {
 	_, wasm := runner(t)
 	for _, id := range []uint32{fx.Grain, fx.Distress} {
 		for _, origin := range []int64{-9007199254740991, -53, 0, 2147483648} {
-			for k := 0; k < 5; k++ {
+			for k := range 5 {
 				for _, epsilon := range []float64{-1e-12, 0, 1e-12} {
 					frame := fx.Frame{Format: fx.RGBA8, Width: 23, Height: 31, Stride: 23 * 4, Pixels: make([]byte, 23*31*4)}
 					for i := range frame.Pixels {

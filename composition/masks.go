@@ -97,7 +97,7 @@ func (w *work) morph(b fx.Frame, r int, expand bool) fx.Frame {
 		return fx.Frame{}
 	}
 	current := b
-	for axis := 0; axis < 2; axis++ {
+	for axis := range 2 {
 		out := w.newFrame(b.Width, b.Height, fx.Gray8)
 		length, lines := int(b.Width), int(b.Height)
 		if axis == 1 {
@@ -163,8 +163,8 @@ func (w *work) blur(b fx.Frame, radius float64) fx.Frame {
 	ww := uint32(float32(1<<24) / float32(br*2+1))
 	fw := (uint32(1<<24) - uint32(integer*2+1)*ww) / 2
 	current := b
-	for axis := 0; axis < 2; axis++ {
-		for pass := 0; pass < 3; pass++ {
+	for axis := range 2 {
+		for range 3 {
 			out := w.newFrame(b.Width, b.Height, fx.Gray8)
 			if w.err != nil {
 				return fx.Frame{}

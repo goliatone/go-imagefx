@@ -20,23 +20,23 @@ func reduce(ctx context.Context, b fx.Frame, xs, ys uint32) (fx.Frame, error) {
 			area := nx * ny
 			multiplier := uint32(float32(4294967296) / float32(area*256))
 			var sum [4]uint32
-			for c := uint32(0); c < channels; c++ {
+			for c := range channels {
 				sum[c] = area / 2
 			}
-			for yy := uint32(0); yy < ny; yy++ {
-				for xx := uint32(0); xx < nx; xx++ {
+			for yy := range ny {
+				for xx := range nx {
 					if xx%256 == 0 {
 						if e := ctx.Err(); e != nil {
 							return fx.Frame{}, e
 						}
 					}
 					i := (y*ys+yy)*b.Stride + (x*xs+xx)*channels
-					for c := uint32(0); c < channels; c++ {
+					for c := range channels {
 						sum[c] += uint32(b.Pixels[i+c])
 					}
 				}
 			}
-			for c := uint32(0); c < channels; c++ {
+			for c := range channels {
 				out.Pixels[y*out.Stride+x*channels+c] = byte((sum[c] * multiplier) >> 24)
 			}
 		}

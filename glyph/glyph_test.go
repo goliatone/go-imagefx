@@ -58,15 +58,13 @@ func TestBudgetAndOwnership(t *testing.T) {
 		t.Fatal("output ownership", e)
 	}
 	var wg sync.WaitGroup
-	for i := 0; i < 8; i++ {
-		wg.Add(1)
-		go func() {
-			defer wg.Done()
+	for range 8 {
+		wg.Go(func() {
 			v, e := Render(ctx, r, fx.DefaultLimits())
 			if e != nil || !reflect.DeepEqual(v, again) {
 				t.Error("concurrent instance", e)
 			}
-		}()
+		})
 	}
 	wg.Wait()
 }

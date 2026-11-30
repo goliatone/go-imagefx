@@ -54,7 +54,7 @@ func main() {
 		if id == 7 {
 			p := at
 			count := read(b, &p)
-			for i := uint64(0); i < count; i++ {
+			for range count {
 				n := int(read(b, &p))
 				name := string(b[p : p+n])
 				p += n

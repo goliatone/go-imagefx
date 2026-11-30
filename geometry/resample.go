@@ -72,7 +72,7 @@ func coeffs(ctx context.Context, in int, lo, hi float64, n, k int, f Filter, scr
 	fs := math.Max(1, scale)
 	sup := support(f) * fs
 	inv := 1 / fs
-	for xx := 0; xx < n; xx++ {
+	for xx := range n {
 		if e := ctx.Err(); e != nil {
 			return coefficients{}, e
 		}
@@ -82,7 +82,7 @@ func coeffs(ctx context.Context, in int, lo, hi float64, n, k int, f Filter, scr
 		count := end - start
 		c.bounds[xx] = [2]int32{int32(start), int32(count)}
 		sum := 0.0
-		for x := 0; x < count; x++ {
+		for x := range count {
 			if x%256 == 0 {
 				if e := ctx.Err(); e != nil {
 					return coefficients{}, e
@@ -92,7 +92,7 @@ func coeffs(ctx context.Context, in int, lo, hi float64, n, k int, f Filter, scr
 			scratch[x] = v
 			sum += v
 		}
-		for x := 0; x < count; x++ {
+		for x := range count {
 			if x%256 == 0 {
 				if e := ctx.Err(); e != nil {
 					return coefficients{}, e
@@ -177,9 +177,9 @@ func pass(ctx context.Context, b imagefx.Frame, w, h uint32, c coefficients, hor
 			}
 			start, count := int(c.bounds[at][0]), int(c.bounds[at][1])
 			weights := c.weights[at*c.size:]
-			for ch := 0; ch < channels; ch++ {
+			for ch := range channels {
 				sum := int32(1 << (precision - 1))
-				for i := 0; i < count; i++ {
+				for i := range count {
 					if i%256 == 0 {
 						if e := ctx.Err(); e != nil {
 							return imagefx.Frame{}, e

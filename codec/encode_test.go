@@ -50,8 +50,8 @@ func TestBilevelMetadataAndInputOwnership(t *testing.T) {
 	if e != nil {
 		t.Fatal(e)
 	}
-	for y := 0; y < 2; y++ {
-		for x := 0; x < 9; x++ {
+	for y := range 2 {
+		for x := range 9 {
 			r, _, _, _ := im.At(x, y).RGBA()
 			if byte(r>>8) != pixels[y*9+x] {
 				t.Fatalf("pixel %d,%d", x, y)

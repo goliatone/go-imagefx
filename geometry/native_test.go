@@ -28,7 +28,7 @@ func TestNativeParity(t *testing.T) {
 	}
 	var vectors []exported
 	target := os.Getenv("GEOMETRY_PARITY_VECTORS")
-	for n := 0; n < 160; n++ {
+	for n := range 160 {
 		w, h, ow, oh := 1+rng.Intn(60), 1+rng.Intn(70), 1+rng.Intn(90), 1+rng.Intn(80)
 		channels := 1
 		if n%2 == 0 {

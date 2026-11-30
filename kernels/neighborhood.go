@@ -20,7 +20,7 @@ func localThreshold(r fx.Request, check func() error) error {
 	sums, counts := make([]int64, w), make([]int64, w)
 	totals, numbers := make([]int64, w+1), make([]int64, w+1)
 	add := func(y, sign int) {
-		for x := 0; x < w; x++ {
+		for x := range w {
 			if len(f.Support) == 0 || f.Support[y*int(f.SupportStride)+x] != 0 {
 				sums[x] += int64(sign) * int64(src[y*int(f.Stride)+x])
 				counts[x] += int64(sign)
@@ -33,7 +33,7 @@ func localThreshold(r fx.Request, check func() error) error {
 		}
 		add(y, 1)
 	}
-	for y := 0; y < h; y++ {
+	for y := range h {
 		if e := check(); e != nil {
 			return e
 		}
@@ -45,11 +45,11 @@ func localThreshold(r fx.Request, check func() error) error {
 				add(y+radius, 1)
 			}
 		}
-		for x := 0; x < w; x++ {
+		for x := range w {
 			totals[x+1] = totals[x] + sums[x]
 			numbers[x+1] = numbers[x] + counts[x]
 		}
-		for x := 0; x < w; x++ {
+		for x := range w {
 			left, right := max(0, x-radius), min(w, x+radius+1)
 			total, count := totals[right]-totals[left], numbers[right]-numbers[left]
 			i := y*int(f.Stride) + x
@@ -82,17 +82,17 @@ func smooth(r fx.Request, check func() error) error {
 	}
 	src := append([]byte{}, f.Pixels...)
 	blend := func(i int, mean [3]float64) {
-		for k := 0; k < 3; k++ {
+		for k := range 3 {
 			f.Pixels[i+k] = byte(clamp(half(float64(float64(src[i+k])*(1-strength))+float64(mean[k]*strength)), 0, 255))
 		}
 	}
 	if r.Operation.ID == fx.Smoothing {
 		radius := int(v[1])
-		for y := 0; y < h; y++ {
+		for y := range h {
 			if e := check(); e != nil {
 				return e
 			}
-			for x := 0; x < w; x++ {
+			for x := range w {
 				i := y*int(f.Stride) + 4*x
 				if src[i+3] == 0 {
 					continue
@@ -103,7 +103,7 @@ func smooth(r fx.Request, check func() error) error {
 					for xx := max(0, x-radius); xx < min(w, x+radius+1); xx++ {
 						j := yy*int(f.Stride) + 4*xx
 						close := true
-						for k := 0; k < 3; k++ {
+						for k := range 3 {
 							if math.Abs(float64(src[j+k])-float64(src[i+k])) > v[0] {
 								close = false
 							}
@@ -111,7 +111,7 @@ func smooth(r fx.Request, check func() error) error {
 						if close {
 							a := float64(src[j+3])
 							weight += a
-							for k := 0; k < 3; k++ {
+							for k := range 3 {
 								total[k] += float64(src[j+k]) * a
 							}
 						}
@@ -131,11 +131,11 @@ func smooth(r fx.Request, check func() error) error {
 	totals := make([][3]float64, w+1)
 	counts := make([]float64, w+1)
 	add := func(y, sign int) {
-		for x := 0; x < w; x++ {
+		for x := range w {
 			i := y*int(f.Stride) + 4*x
 			a := float64(src[i+3]) * float64(sign)
 			weights[x] += a
-			for k := 0; k < 3; k++ {
+			for k := range 3 {
 				sums[x][k] += a * float64(src[i+k])
 			}
 		}
@@ -146,7 +146,7 @@ func smooth(r fx.Request, check func() error) error {
 		}
 		add(y, 1)
 	}
-	for y := 0; y < h; y++ {
+	for y := range h {
 		if e := check(); e != nil {
 			return e
 		}
@@ -158,13 +158,13 @@ func smooth(r fx.Request, check func() error) error {
 				add(y+ry, 1)
 			}
 		}
-		for x := 0; x < w; x++ {
+		for x := range w {
 			counts[x+1] = counts[x] + weights[x]
-			for k := 0; k < 3; k++ {
+			for k := range 3 {
 				totals[x+1][k] = totals[x][k] + sums[x][k]
 			}
 		}
-		for x := 0; x < w; x++ {
+		for x := range w {
 			i := y*int(f.Stride) + 4*x
 			if src[i+3] == 0 {
 				continue
@@ -200,11 +200,11 @@ func contours(r fx.Request, check func() error) error {
 	if wood && r.Operation.Version == 3 && int(v[2]) == 2 {
 		var hist [256]uint64
 		var count, sum uint64
-		for y := 0; y < h; y++ {
+		for y := range h {
 			if e := check(); e != nil {
 				return e
 			}
-			for x := 0; x < w; x++ {
+			for x := range w {
 				i := y*int(f.Stride) + 4*x
 				if src[i+3] == 0 || (len(f.Support) != 0 && f.Support[y*int(f.SupportStride)+x] == 0) {
 					continue
@@ -217,7 +217,7 @@ func contours(r fx.Request, check func() error) error {
 		}
 		var n, total uint64
 		best := 0.0
-		for t := 0; t < 255; t++ {
+		for t := range 255 {
 			n += hist[t]
 			total += uint64(t) * hist[t]
 			if n == 0 || n == count {
@@ -248,7 +248,7 @@ func contours(r fx.Request, check func() error) error {
 		clear(g.mag)
 		clear(g.gx)
 		clear(g.gy)
-		for x := 0; x < w; x++ {
+		for x := range w {
 			i := y*int(f.Stride) + 4*x
 			if src[i+3] == 0 {
 				continue
@@ -278,12 +278,12 @@ func contours(r fx.Request, check func() error) error {
 		return g
 	}
 	if !wood || v[0] != 0 {
-		for y := 0; y < h; y++ {
+		for y := range h {
 			if e := check(); e != nil {
 				return e
 			}
 			above, here, below := gradient(max(0, y-1)), gradient(y), gradient(min(h-1, y+1))
-			for x := 0; x < w; x++ {
+			for x := range w {
 				prev, next := max(0, x-1), min(w-1, x+1)
 				before, after := 0, 0
 				if abs(here.gx[x]) >= 2*abs(here.gy[x]) {
@@ -307,7 +307,7 @@ func contours(r fx.Request, check func() error) error {
 	sums := make([]int, w)
 	totals := make([]int, w+1)
 	add := func(y, sign int) {
-		for x := 0; x < w; x++ {
+		for x := range w {
 			sums[x] += int(seeds[y*w+x]) * sign
 		}
 	}
@@ -317,7 +317,7 @@ func contours(r fx.Request, check func() error) error {
 		}
 		add(y, 1)
 	}
-	for y := 0; y < h; y++ {
+	for y := range h {
 		if e := check(); e != nil {
 			return e
 		}
@@ -329,10 +329,10 @@ func contours(r fx.Request, check func() error) error {
 				add(y+bottom, 1)
 			}
 		}
-		for x := 0; x < w; x++ {
+		for x := range w {
 			totals[x+1] = totals[x] + sums[x]
 		}
-		for x := 0; x < w; x++ {
+		for x := range w {
 			i := y*int(f.Stride) + 4*x
 			if src[i+3] == 0 {
 				continue
@@ -366,7 +366,7 @@ func contours(r fx.Request, check func() error) error {
 					value = 255 - value
 				}
 			}
-			for k := 0; k < 3; k++ {
+			for k := range 3 {
 				f.Pixels[i+k] = value
 			}
 		}
