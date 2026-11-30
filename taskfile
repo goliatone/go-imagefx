@@ -9,6 +9,24 @@ version:bump() {
   case "$level" in patch) ((patch+=1));; minor) ((minor+=1)); patch=0;; major) ((major+=1)); minor=0; patch=0;; *) echo 'Use patch, minor, or major' >&2; return 1;; esac
   printf '%s.%s.%s\n' "$major" "$minor" "$patch"
 }
+# Use the caller's native configuration when available. Otherwise install the
+# pinned encoder into the ignored package-local prefix and reuse it on later runs.
+release:check() {
+  local native_prefix="$PWD/tmp/go-native" version
+  command -v pkg-config >/dev/null || { echo 'Install pkg-config first' >&2; return 1; }
+  if ! pkg-config --exists zlib-ng; then
+    if [[ ! -f "$native_prefix/lib/pkgconfig/zlib-ng.pc" ]]; then
+      echo 'Building pinned zlib-ng 2.3.3 in tmp/go-native' >&2
+      codec/native/build.sh "$native_prefix"
+    fi
+    export PKG_CONFIG_PATH="$native_prefix/lib/pkgconfig${PKG_CONFIG_PATH:+:$PKG_CONFIG_PATH}"
+  fi
+  version=$(pkg-config --modversion zlib-ng) || { echo 'zlib-ng was not found; see codec/README.md' >&2; return 1; }
+  [[ $version == 2.3.3 ]] || { echo "zlib-ng 2.3.3 is required; pkg-config selected $version" >&2; return 1; }
+  GOWORK=off go test ./...
+  sh glyph/check-reproducible.sh
+  sh preview/check-reproducible.sh
+}
 release() {
   local level=${1:-patch} tag branch
   command -v git-cliff >/dev/null || { echo 'Install git-cliff first' >&2; return 1; }
@@ -19,9 +37,7 @@ release() {
   git remote get-url origin >/dev/null
   tag="v$(version:bump "$level")"
   git rev-parse -q --verify "refs/tags/$tag" >/dev/null && { echo "Tag $tag already exists" >&2; return 1; }
-  GOWORK=off go test ./...
-  sh glyph/check-reproducible.sh
-  sh preview/check-reproducible.sh
+  release:check
   git cliff --tag "$tag" --output CHANGELOG.md
   printf '%s\n' "${tag#v}" > .version
   git add .version CHANGELOG.md
@@ -31,7 +47,7 @@ release() {
   git push origin "$tag"
 }
 case "${1:-help}" in
-  version:get|version:bump|release) task=$1; shift; "$task" "$@";;
-  help|-h|--help) echo 'Usage: ./taskfile {version:get|version:bump [patch|minor|major]|release [patch|minor|major]}' ;;
+  version:get|version:bump|release:check|release) task=$1; shift; "$task" "$@";;
+  help|-h|--help) echo 'Usage: ./taskfile {version:get|version:bump [patch|minor|major]|release:check|release [patch|minor|major]}' ;;
   *) echo "Unknown task: $1" >&2; exit 2;;
 esac
