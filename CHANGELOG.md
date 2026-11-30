@@ -1,5 +1,11 @@
 # Changelog
 
+# [0.1.5](https://github.com/goliatone/go-imagefx/compare/v0.1.4...v0.1.5) - (2026-11-30)
+
+## <!-- 16 -->➕ Add
+
+- Stipples v4 ([75a893c](https://github.com/goliatone/go-imagefx/commit/75a893cf0b59b2338597c2d29478eaa600179734))  - (goliatone)
+
 # [0.1.4](https://github.com/goliatone/go-imagefx/compare/v0.1.3...v0.1.4) - (2026-11-30)
 
 ## <!-- 16 -->➕ Add
@@ -8,6 +14,7 @@
 
 ## <!-- 7 -->⚙️ Miscellaneous Tasks
 
+- Release v0.1.4 ([5129ca7](https://github.com/goliatone/go-imagefx/commit/5129ca78acdce8b25750994d7d35189d18852f3c))  - (goliatone)
 - Update tests] ([05488f6](https://github.com/goliatone/go-imagefx/commit/05488f67b3acd79a4e12689edd8d78c9b249d9a3))  - (goliatone)
 
 # [0.1.3](https://github.com/goliatone/go-imagefx/compare/v0.1.2...v0.1.3) - (2026-11-30)
