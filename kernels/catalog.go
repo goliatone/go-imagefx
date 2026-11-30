@@ -127,6 +127,27 @@ func highlightCovered(x, y, diameter int64, seed uint32, level, density uint64) 
 	}
 	return (one-survival)*6300 < level*density*one
 }
+
+// Two-pixel marks have four candidates with the same radial value. Adjacent
+// pixels share candidate cells, so two rolling noise rows avoid rehashing them.
+func highlightCoveredTwo(n0, n1, n2, n3 uint32, level, density uint64) bool {
+	if level >= 63 {
+		return true
+	}
+	if density == 0 {
+		return false
+	}
+	best := uint64(min(min(n0, n1), min(n2, n3)))
+	const one = uint64(1) << 16
+	// distance is 2, diameter squared is 4: radial floor is 7.
+	rank := (uint64(7) << 32) + best*56
+	q := (((uint64(63) << 32) - rank) * one) / (uint64(56) << 32)
+	survival := one
+	for range 4 {
+		survival = (survival * q) >> 16
+	}
+	return (one-survival)*6300 < level*density*one
+}
 func luma(p []byte) int { return (int(p[0])*299 + int(p[1])*587 + int(p[2])*114 + 500) / 1000 }
 func poster(v, levels int) byte {
 	n := levels - 1
@@ -198,6 +219,9 @@ func applyCatalog(r fx.Request, p fx.Plan, check func() error) error {
 	families := []family{}
 	var pitch, diameter int64
 	var dotSizes [256]int64
+	var stippleNoiseA, stippleNoiseB []uint32
+	stippleNoiseY := int64(-1 << 63)
+	stippleNoiseChunk := int64(-1)
 	if r.Operation.ID == fx.Hatch {
 		pitch = int64(max(2, half(v[3]*c.DPI/25.4)))
 		diameter = int64(min(int(pitch/2), max(1, half(v[4]*c.DPI/25.4))))
@@ -211,6 +235,11 @@ func applyCatalog(r fx.Request, p fx.Plan, check func() error) error {
 	if r.Operation.ID == fx.Stipple {
 		pitch = int64(max(2, half(v[4]*c.DPI/25.4)))
 		diameter = int64(min(int(pitch/2), max(1, half(v[1]*c.DPI/25.4))))
+
+		if r.Operation.Version >= 5 && diameter == 2 && f.Width >= 512 {
+			stippleNoiseA = make([]uint32, 513)
+			stippleNoiseB = make([]uint32, 513)
+		}
 
 		if r.Operation.Version >= 2 {
 			// A per-request lookup bounds per-pixel work and computes the same
@@ -341,7 +370,27 @@ func applyCatalog(r fx.Request, p fx.Plan, check func() error) error {
 						} else if r.Operation.Version >= 5 {
 							// Rank against the actual geometry; marks remain
 							// bounded and can merge as highlights brighten.
-							clear = clear || highlightCovered(xx, yy, diameter, seed, uint64(b[0]-192), uint64(v[0]))
+							if !clear && len(stippleNoiseA) != 0 && x/512 < f.Width/512 && b[0] < 255 && v[0] != 0 {
+								chunk := int64(x) / 512
+								if stippleNoiseY != yy || stippleNoiseChunk != chunk {
+									base := chunk*512 + c.OriginX - 1
+									if stippleNoiseY == yy-1 && stippleNoiseChunk == chunk {
+										stippleNoiseA, stippleNoiseB = stippleNoiseB, stippleNoiseA
+									} else {
+										for i := range stippleNoiseA {
+											stippleNoiseA[i] = uint32(noise(int64(i)+base, yy-1, seed, 5))
+										}
+									}
+									for i := range stippleNoiseB {
+										stippleNoiseB[i] = uint32(noise(int64(i)+base, yy, seed, 5))
+									}
+									stippleNoiseY, stippleNoiseChunk = yy, chunk
+								}
+								i := int(x % 512)
+								clear = highlightCoveredTwo(stippleNoiseA[i], stippleNoiseA[i+1], stippleNoiseB[i], stippleNoiseB[i+1], uint64(b[0]-192), uint64(v[0]))
+							} else {
+								clear = clear || highlightCovered(xx, yy, diameter, seed, uint64(b[0]-192), uint64(v[0]))
+							}
 						} else {
 							// Individual bounded marks can merge in highlights.
 							rank, count := highlightRank(xx, yy, diameter, seed, r.Operation.Version >= 4)

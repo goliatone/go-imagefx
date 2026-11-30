@@ -18,7 +18,7 @@ go test ./codec ./raster
 go build -o /tmp/studio ./cmd/studio
 ```
 
-The release task automatically builds and discovers this local prefix when zlib-ng is unavailable; `./taskfile release:check` runs its checks without publishing. An already configured zlib-ng must be version 2.3.3.
+The release task uses Go’s `PKG_CONFIG` executable, automatically builds this local prefix when needed, and repairs stale or incomplete local installations. `./taskfile release:check` runs its checks without publishing. An externally configured zlib-ng must be version 2.3.3.
 
 The build script is package-owned, takes an absolute prefix, verifies the source
 archive SHA-256, and works outside the application directory. The prefix and native

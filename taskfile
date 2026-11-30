@@ -12,16 +12,29 @@ version:bump() {
 # Use the caller's native configuration when available. Otherwise install the
 # pinned encoder into the ignored package-local prefix and reuse it on later runs.
 release:check() {
-  local native_prefix="$PWD/tmp/go-native" version
-  command -v pkg-config >/dev/null || { echo 'Install pkg-config first' >&2; return 1; }
-  if ! pkg-config --exists zlib-ng; then
-    if [[ ! -f "$native_prefix/lib/pkgconfig/zlib-ng.pc" ]]; then
-      echo 'Building pinned zlib-ng 2.3.3 in tmp/go-native' >&2
+  local native_prefix="$PWD/tmp/go-native" pc_cmd pc_dir prefix version using_local=0
+  # go env resolves the same executable Go uses, including quoted paths and go env -w.
+  pc_cmd=$(GOWORK=off go env PKG_CONFIG)
+  [[ -n $pc_cmd ]] && command -v "$pc_cmd" >/dev/null || { echo "Cannot find Go's pkg-config executable: $pc_cmd" >&2; return 1; }
+  if ! "$pc_cmd" --exists zlib-ng; then
+    export PKG_CONFIG_PATH="$native_prefix/lib/pkgconfig${PKG_CONFIG_PATH:+:$PKG_CONFIG_PATH}"
+    using_local=1
+  else
+    pc_dir=$("$pc_cmd" --variable=pcfiledir zlib-ng 2>/dev/null || true)
+    if [[ -n $pc_dir && $pc_dir -ef "$native_prefix/lib/pkgconfig" ]]; then
+      using_local=1
+    fi
+  fi
+  if (( using_local )); then
+    prefix=$("$pc_cmd" --variable=prefix zlib-ng 2>/dev/null || true)
+    version=$("$pc_cmd" --modversion zlib-ng 2>/dev/null || true)
+    if [[ $prefix != "$native_prefix" || $version != 2.3.3 ]] ||
+       [[ ! -f "$native_prefix/include/zlib-ng.h" || ! -f "$native_prefix/include/zconf-ng.h" || ! -f "$native_prefix/include/zlib_name_mangling-ng.h" || ! -f "$native_prefix/lib/libz-ng.a" ]]; then
+      echo 'Building or repairing pinned zlib-ng 2.3.3 in tmp/go-native' >&2
       codec/native/build.sh "$native_prefix"
     fi
-    export PKG_CONFIG_PATH="$native_prefix/lib/pkgconfig${PKG_CONFIG_PATH:+:$PKG_CONFIG_PATH}"
   fi
-  version=$(pkg-config --modversion zlib-ng) || { echo 'zlib-ng was not found; see codec/README.md' >&2; return 1; }
+  version=$("$pc_cmd" --modversion zlib-ng) || { echo 'zlib-ng was not found; see codec/README.md' >&2; return 1; }
   [[ $version == 2.3.3 ]] || { echo "zlib-ng 2.3.3 is required; pkg-config selected $version" >&2; return 1; }
   GOWORK=off go test ./...
   sh glyph/check-reproducible.sh
