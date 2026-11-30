@@ -27,7 +27,9 @@ woodcut v3 adds conservative adaptive two-level banding. Stipple v2 uses fixed
 seeded dot centers and tone-dependent diameters. Stipple v3 adds seeded
 highlight marks bounded by the requested dot diameter; marks can merge as
 transmission approaches white. At low DPI edges quantize to pixels and connected
-highlights can exceed one dot. Earlier versions remain available for saved recipes.
+highlights can exceed one dot. Stipple v4 calibrates small-dot highlight coverage
+and keeps odd-sized midtone dots visible inside even-sized maximum dots. Earlier
+versions remain available for saved recipes.
 
 The application maps both static and cumulative halftone to the same operation
 with explicit phase start/weight; exposure schedules remain outside this library.
@@ -187,7 +189,7 @@ Pillow-derived geometry/reduction semantics and their license are documented in
 
 `Striped` is an opt-in executor adapter for version-one posterize, levels, curves,
 solarize, threshold, photographic and palette operations, plus source-aligned grain
-and distress, posterize v2 and stipple v2/v3. The first seven are coordinate-independent; grain/distress preserve
+and distress, posterize v2 and stipple v2/v3/v4. The first seven are coordinate-independent; grain/distress preserve
 the full source's quantized physical cell size and advance its origin; stipple
 advances its origin to preserve seeded cells. Extreme
 origins whose stripe starts exceed the ABI range retain full-frame execution.

@@ -141,3 +141,23 @@ func TestStippleV3HighlightGuestAndStripeParity(t *testing.T) {
 		}
 	}
 }
+
+func TestStippleV4HighlightGuestAndStripeParity(t *testing.T) {
+	_, guest := runner(t)
+	for _, tone := range []byte{128, 192, 193, 224, 240, 248, 254, 255} {
+		for _, invert := range []float64{0, 1} {
+			const n = uint32(96)
+			req := fx.Request{Operation: fx.Operation{ID: fx.Stipple, Version: 4, Parameters: []float64{100, .2, invert, 61, .6}}, Frame: fx.Frame{Format: fx.Transmission8, Width: n, Height: n, Stride: n, Pixels: bytes.Repeat([]byte{tone}, int(n*n))}, Context: fx.Context{DPI: 300, WidthMM: 8, HeightMM: 8, OriginX: -7, OriginY: 13}}
+			native, err := (kernels.Executor{Limits: fx.DefaultLimits()}).Execute(context.Background(), req)
+			if err != nil {
+				t.Fatal(err)
+			}
+			for _, executor := range []fx.Executor{guest, fx.Striped{Executor: guest, MaxBytes: 1024, Limits: fx.DefaultLimits()}} {
+				got, err := executor.Execute(context.Background(), req)
+				if err != nil || !bytes.Equal(native.Pixels, got.Pixels) {
+					t.Fatalf("tone %d invert %.0f: %T: %v", tone, invert, executor, err)
+				}
+			}
+		}
+	}
+}

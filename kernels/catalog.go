@@ -54,7 +54,7 @@ var highlightCutoff = func() [10][64]uint64 {
 // highlightRank orders overlapping circular marks, each no wider than diameter.
 // A half-diameter grid covers the image at full transmission. A mark's stable
 // seed and radial order make highlights nested without square-cell jumps.
-func highlightRank(x, y, diameter int64, seed uint32) (uint64, int) {
+func highlightRank(x, y, diameter int64, seed uint32, calibrated bool) (uint64, int) {
 	step := max(int64(1), diameter/2)
 	gx, gy := div(x, step), div(y, step)
 	offset := (diameter + 1) % 2 // half-pixel center for even diameters
@@ -69,7 +69,13 @@ func highlightRank(x, y, diameter int64, seed uint32) (uint64, int) {
 			}
 			count++
 			radial := uint64(15 * distance / (diameter * diameter))
-			rank := noise(cx, cy, seed, 5)*48/(1<<32) + radial
+			random := noise(cx, cy, seed, 5)
+			rank := random*48/(1<<32) + radial
+			if calibrated {
+				// Sample the full rank range while retaining radial ordering:
+				// as distance grows, a given mark can only turn on later.
+				rank = radial + random*(63-radial)/(1<<32)
+			}
 			best = min(best, rank)
 		}
 	}
@@ -160,7 +166,7 @@ func applyCatalog(r fx.Request, p fx.Plan, check func() error) error {
 		pitch = int64(max(2, half(v[4]*c.DPI/25.4)))
 		diameter = int64(min(int(pitch/2), max(1, half(v[1]*c.DPI/25.4))))
 
-		if r.Operation.Version == 2 || r.Operation.Version == 3 {
+		if r.Operation.Version >= 2 {
 			// A per-request lookup bounds per-pixel work and computes the same
 			// rounded, tone-dependent diameter using integer arithmetic.
 			for tone := range dotSizes {
@@ -265,20 +271,30 @@ func applyCatalog(r fx.Request, p fx.Plan, check func() error) error {
 				dx, dy := 2*(lx-dx0)-(diameter-1), 2*(ly-dy0)-(diameter-1)
 				dot := lx >= dx0 && lx < dx0+diameter && ly >= dy0 && ly < dy0+diameter && dx*dx+dy*dy <= diameter*diameter
 				clear := b[0] == 255 || (dot && noise(cx, cy, seed, 0)*255*100 < uint64(b[0])*uint64(v[0])*(1<<32))
-				if r.Operation.Version == 2 || r.Operation.Version == 3 {
+				if r.Operation.Version >= 2 {
 					actual := dotSizes[b[0]]
 					// The center is fixed for the maximum diameter, independent of
 					// input tone; smaller openings are nested in larger ones.
 					ox := int64(noise(cx, cy, seed, 1) % uint64(pitch-diameter+1))
 					oy := int64(noise(cx, cy, seed, 2) % uint64(pitch-diameter+1))
 					ux, uy := 2*(lx-ox)-(diameter-1), 2*(ly-oy)-(diameter-1)
+					if r.Operation.Version >= 4 && diameter%2 == 0 {
+						// Use one fixed pixel center at every tone, and clip
+						// to the maximum-diameter box. Odd-sized dots remain
+						// visible, nested and physically bounded.
+						ux--
+						uy--
+					}
 					clear = actual > 0 && ux*ux+uy*uy <= actual*actual
+					if r.Operation.Version >= 4 {
+						clear = clear && lx >= ox && lx < ox+diameter && ly >= oy && ly < oy+diameter
+					}
 					if b[0] > 192 {
 						if r.Operation.Version == 2 {
 							clear = clear || noise(cx, cy, seed, 5)*63 < uint64(b[0]-192)*(1<<32)
 						} else {
 							// Individual bounded marks can merge in highlights.
-							rank, count := highlightRank(xx, yy, diameter, seed)
+							rank, count := highlightRank(xx, yy, diameter, seed, r.Operation.Version >= 4)
 							clear = clear || (count > 0 && rank < highlightCutoff[count][int(b[0])-192])
 						}
 					}
