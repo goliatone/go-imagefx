@@ -29,11 +29,11 @@ func (s Striped) Execute(ctx context.Context, r Request) (Frame, error) {
 	if s.Executor == nil || s.MaxBytes == 0 {
 		return Frame{}, ErrInvalid
 	}
-	qualified := r.Operation.Version == 1 || r.Operation.ID == Posterize && r.Operation.Version == 2 || r.Operation.ID == Stipple && r.Operation.Version == 2
+	qualified := r.Operation.Version == 1 || r.Operation.ID == Posterize && r.Operation.Version == 2 || r.Operation.ID == Stipple && (r.Operation.Version == 2 || r.Operation.Version == 3)
 	switch r.Operation.ID {
 	case Posterize, Levels, Curves, Solarize, Threshold, Photographic, Palette, Grain, Distress:
 	case Stipple:
-		qualified = r.Operation.Version == 2
+		qualified = r.Operation.Version == 2 || r.Operation.Version == 3
 	default:
 		qualified = false
 	}

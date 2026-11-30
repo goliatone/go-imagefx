@@ -57,6 +57,8 @@ func Descriptors() []Descriptor {
 		if d.ID == Stipple && d.Version == 1 {
 			d.Version = 2
 			descriptors = append(descriptors, d)
+			d.Version = 3
+			descriptors = append(descriptors, d)
 		}
 	}
 	return descriptors

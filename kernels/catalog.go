@@ -23,6 +23,58 @@ func noise(x, y int64, seed, stream uint32) uint64 {
 	n = (n ^ (n >> 16)) * 0x45D9F3B
 	return uint64(n ^ (n >> 16))
 }
+
+// highlightCutoff compensates for overlapping candidates so that increasing
+// candidate count does not wash out highlights. Integer arithmetic keeps native
+// and guest results identical. Values are a 63-step approximation of a uniform
+// distribution's union probability.
+var highlightCutoff = func() [10][64]uint64 {
+	var out [10][64]uint64
+	for k := 1; k <= 9; k++ {
+		power := func(x uint64) uint64 {
+			v := uint64(1)
+			for i := 0; i < k; i++ {
+				v *= x
+			}
+			return v
+		}
+		total := power(63)
+		for level := 1; level <= 63; level++ {
+			for cutoff := uint64(1); cutoff <= 63; cutoff++ {
+				if (total-power(63-cutoff))*63 >= uint64(level)*total {
+					out[k][level] = cutoff
+					break
+				}
+			}
+		}
+	}
+	return out
+}()
+
+// highlightRank orders overlapping circular marks, each no wider than diameter.
+// A half-diameter grid covers the image at full transmission. A mark's stable
+// seed and radial order make highlights nested without square-cell jumps.
+func highlightRank(x, y, diameter int64, seed uint32) (uint64, int) {
+	step := max(int64(1), diameter/2)
+	gx, gy := div(x, step), div(y, step)
+	offset := (diameter + 1) % 2 // half-pixel center for even diameters
+	best := uint64(63)
+	count := 0
+	for cy := gy - 1; cy <= gy+1; cy++ {
+		for cx := gx - 1; cx <= gx+1; cx++ {
+			dx, dy := 2*(x-cx*step)-offset, 2*(y-cy*step)-offset
+			distance := dx*dx + dy*dy
+			if distance > diameter*diameter {
+				continue
+			}
+			count++
+			radial := uint64(15 * distance / (diameter * diameter))
+			rank := noise(cx, cy, seed, 5)*48/(1<<32) + radial
+			best = min(best, rank)
+		}
+	}
+	return best, count
+}
 func luma(p []byte) int { return (int(p[0])*299 + int(p[1])*587 + int(p[2])*114 + 500) / 1000 }
 func poster(v, levels int) byte {
 	n := levels - 1
@@ -108,7 +160,7 @@ func applyCatalog(r fx.Request, p fx.Plan, check func() error) error {
 		pitch = int64(max(2, half(v[4]*c.DPI/25.4)))
 		diameter = int64(min(int(pitch/2), max(1, half(v[1]*c.DPI/25.4))))
 
-		if r.Operation.Version == 2 {
+		if r.Operation.Version == 2 || r.Operation.Version == 3 {
 			// A per-request lookup bounds per-pixel work and computes the same
 			// rounded, tone-dependent diameter using integer arithmetic.
 			for tone := range dotSizes {
@@ -131,7 +183,7 @@ func applyCatalog(r fx.Request, p fx.Plan, check func() error) error {
 			return e
 		}
 		for x := uint32(0); x < f.Width; x++ {
-			if r.Operation.ID == fx.Stipple && r.Operation.Version == 2 && x > 0 && x%4096 == 0 {
+			if r.Operation.ID == fx.Stipple && r.Operation.Version >= 2 && x > 0 && x%4096 == 0 {
 				if e := check(); e != nil {
 					return e
 				}
@@ -213,7 +265,7 @@ func applyCatalog(r fx.Request, p fx.Plan, check func() error) error {
 				dx, dy := 2*(lx-dx0)-(diameter-1), 2*(ly-dy0)-(diameter-1)
 				dot := lx >= dx0 && lx < dx0+diameter && ly >= dy0 && ly < dy0+diameter && dx*dx+dy*dy <= diameter*diameter
 				clear := b[0] == 255 || (dot && noise(cx, cy, seed, 0)*255*100 < uint64(b[0])*uint64(v[0])*(1<<32))
-				if r.Operation.Version == 2 {
+				if r.Operation.Version == 2 || r.Operation.Version == 3 {
 					actual := dotSizes[b[0]]
 					// The center is fixed for the maximum diameter, independent of
 					// input tone; smaller openings are nested in larger ones.
@@ -221,11 +273,14 @@ func applyCatalog(r fx.Request, p fx.Plan, check func() error) error {
 					oy := int64(noise(cx, cy, seed, 2) % uint64(pitch-diameter+1))
 					ux, uy := 2*(lx-ox)-(diameter-1), 2*(ly-oy)-(diameter-1)
 					clear = actual > 0 && ux*ux+uy*uy <= actual*actual
-					// Once the largest dot has formed, progressively clear the
-					// remaining cells in highlights. A stable cell ranking keeps
-					// each tone nested and avoids a discontinuity at pure white.
 					if b[0] > 192 {
-						clear = clear || noise(cx, cy, seed, 5)*63 < uint64(b[0]-192)*(1<<32)
+						if r.Operation.Version == 2 {
+							clear = clear || noise(cx, cy, seed, 5)*63 < uint64(b[0]-192)*(1<<32)
+						} else {
+							// Individual bounded marks can merge in highlights.
+							rank, count := highlightRank(xx, yy, diameter, seed)
+							clear = clear || (count > 0 && rank < highlightCutoff[count][int(b[0])-192])
+						}
 					}
 				}
 				clear = (clear != (v[2] != 0)) && active
