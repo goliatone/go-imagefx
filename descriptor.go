@@ -66,6 +66,14 @@ func Descriptors() []Descriptor {
 			d.Version = 5
 			d.Parameters = append(append([]Parameter(nil), d.Parameters...), Parameter{"sizeVariation", 0, 1.5, false})
 			descriptors = append(descriptors, d)
+			// V6 keeps the v5 prefix, including the pass interval and both Hybrid controls.
+			d.Version = 6
+			d.Parameters = append(append([]Parameter(nil), d.Parameters...),
+				Parameter{"rendering", 0, 1, true},
+				Parameter{"sizeResponse", 0, 2, false},
+				Parameter{"sizeOffsetMm", -.5, .5, false},
+				Parameter{"densityContrast", -1, 1, false})
+			descriptors = append(descriptors, d)
 		}
 		if d.ID == Stipple && d.Version == 1 {
 			d.Version = 2

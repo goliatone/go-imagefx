@@ -62,6 +62,10 @@ func planScreen(r Request, p *Plan) error {
 	if v[13] <= 0 || v[12]+v[13] > 1+1e-12 {
 		return &ParameterError{"phaseWeight", "Invalid exposure interval."}
 	}
+	// Contrast is a whole percentage on the normalized wire, even when dormant.
+	if r.Operation.Version == 6 && v[19] != math.Round(v[19]*100)/100 {
+		return &ParameterError{"densityContrast", "Use whole percentage points."}
+	}
 	mode, shape := int(v[0]), int(v[1])
 	g := &p.Screen
 	g.MinMarkPx = int(math.Ceil(v[5] * dpi / 25.4))

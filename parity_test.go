@@ -277,6 +277,9 @@ func TestCatalogResourceAndVersionBoundaries(t *testing.T) {
 			if d.ID == fx.Halftone && (d.Version == 4 || d.Version == 5) {
 				r.Operation.Parameters = append(r.Operation.Parameters, 1)
 			}
+			if d.ID == fx.Halftone && d.Version == 6 {
+				r.Operation.Parameters = append(r.Operation.Parameters, 0, 1, 0, 0)
+			}
 			if _, e = fx.PlanRequest(r, l); e != nil {
 				t.Fatalf("%s: registered version %d rejected: %v", v.Name, d.Version, e)
 			}

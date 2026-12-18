@@ -1,10 +1,10 @@
 {
   "abi": "imagefx-binary-v2",
-  "bytes": 222313,
+  "bytes": 224500,
   "engineABI": "extension-bytes-v1",
   "entryPoint": "process",
   "id": "goliatone.imagefx",
   "memoryBytes": 536870912,
-  "sha256": "71540bebe6cd1d1ad6a83f2ed05f0f1d6c28b324bdbef6768e57ca735e97085e",
+  "sha256": "9374f9438279e7cc1dc4bcc5938d55c8503fe91e40b425f5219287b8ce0b8deb",
   "version": "0.3.0"
 }

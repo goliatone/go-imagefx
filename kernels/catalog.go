@@ -172,7 +172,7 @@ func applyCatalog(r fx.Request, p fx.Plan, check func() error) error {
 	case fx.Stipple:
 		return stipple(r, check)
 	case fx.Halftone, fx.ColorScreen:
-		if r.Operation.ID == fx.Halftone && r.Operation.Version >= 2 && r.Operation.Version <= 5 {
+		if r.Operation.ID == fx.Halftone && r.Operation.Version >= 2 && r.Operation.Version <= 6 {
 			return customScreen(r, p, check)
 		}
 		return screen(r, p, check)

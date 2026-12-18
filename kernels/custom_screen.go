@@ -137,20 +137,80 @@ func (s *screenSpace) cellRanks(g fx.ScreenGeometry, hybrid bool) []int {
 	return ranks
 }
 
+// Only opt-in Hybrid changes the gate or reshapes the surviving masks.
+// The zero value keeps v5 arithmetic, including ties.
+type expressiveScreen struct {
+	contrast, responseDelta, offsetPx float64
+}
+
+func (e expressiveScreen) changesSize() bool {
+	return e.responseDelta != 0 || e.offsetPx != 0
+}
+
+func (e expressiveScreen) gate(active float64) float64 {
+	if e.contrast == 0 {
+		return active
+	}
+	return active - float64(e.contrast*active*(1-active))
+}
+
+// Full-density tails use half-up rank counts, unlike progressive sites.
+func (e expressiveScreen) tailCount(demand, minimum float64) int {
+	if e.contrast == 0 {
+		return half(4096 * demand / minimum)
+	}
+	return half(4096 * e.gate(demand/minimum))
+}
+
+// Work on filled area after complementing openings, so both halves meet
+// at the same mask. Offset is a radius allowance or motion of each line edge.
+func (e expressiveScreen) count(x, lo, hi, pitch float64, line bool) int {
+	if x <= 0 {
+		return 0
+	}
+	if x >= 1 {
+		return int(pitch * pitch)
+	}
+	t := x + float64(e.responseDelta*x*(1-x))
+	if e.offsetPx != 0 {
+		if line {
+			t += 2 * e.offsetPx / pitch
+		} else {
+			r := float64(pitch * math.Sqrt(t/math.Pi))
+			ratio := max(0., r+e.offsetPx) / pitch
+			t = math.Pi * (ratio * ratio)
+		}
+	}
+	// Round on a fixed grid of fractions of a row/pixel, then take
+	// half ties down. Tiny changes at a limiting mask cannot drop a row.
+	units := pitch * pitch
+	if line {
+		units = pitch
+	}
+	const scale = 1 << 24
+	ticks := int64(min(hi, max(lo, t))*units*scale + .5)
+	n := int((ticks + scale/2 - 1) / scale)
+	if line {
+		n *= int(pitch)
+	}
+	return n
+}
+
 // hybridArea distributes demand across a fraction a of the ranked sites.
 // Solve demand = a*(floor + (pivot-floor)*a) for a, then spread area
 // around the active mean. Earlier sites grow larger. The spread averages
 // to zero, shrinks to zero at the pivot and never shrinks an active mark.
-func hybridArea(demand, floor, pivot, strength, sizeVariation float64, rank int) float64 {
+// The second result identifies extra sites admitted by negative contrast.
+func (e expressiveScreen) hybridArea(demand, floor, pivot, strength, sizeVariation float64, rank int) (float64, bool) {
 	span := pivot - floor
 	a := 2 * demand / (floor + math.Sqrt(floor*floor+4*span*demand))
 	u := (float64(rank) + .5) / 4096
 	// Retain v3 arithmetic at the default, including mask rounding ties.
 	if strength == 1 && sizeVariation == 1 {
-		if u >= a {
-			return 0
+		if u >= e.gate(a) {
+			return 0, false
 		}
-		return floor + span*(a+(1-a)*(a-2*u))
+		return floor + span*(a+(1-a)*(a-2*min(u, a))), u >= a
 	}
 
 	// Interpolate occupancy toward the v2 minimum masks or, above
@@ -162,8 +222,14 @@ func hybridArea(demand, floor, pivot, strength, sizeVariation float64, rank int)
 	} else {
 		active += (strength - 1) * (demand/pivot - a)
 	}
-	if u >= active {
-		return 0
+	if u >= e.gate(active) {
+		return 0, false
+	}
+	// Keep the original mean and rank of retained sites. Extra sites
+	// get the lower edge of the existing spread.
+	extra := u >= active
+	if extra {
+		u = active
 	}
 	mean := demand / active
 	// Limit the symmetric spread by the nearer physical bound.
@@ -171,13 +237,25 @@ func hybridArea(demand, floor, pivot, strength, sizeVariation float64, rank int)
 	// Occupancy is fixed above. Vary only the area around its mean.
 	// At 150% the smallest mark reaches the floor or the largest
 	// reaches the pivot. Both limiting masks remain nested as tone rises.
+	if sizeVariation == 1.5 && (extra || e.changesSize()) {
+		// Use exact limiting endpoints instead of subtracting the spread
+		// from the mean at the floor (which can reverse a half-row tie).
+		low, high := floor, 2*mean-floor
+		if mean-floor > pivot-mean {
+			low, high = 2*mean-pivot, pivot
+		}
+		if extra {
+			return low, true
+		}
+		return high - float64((high-low)*(u/active)), false
+	}
 	if sizeVariation <= 1 {
 		spread *= sizeVariation
 	} else {
 		limit := min(mean-floor, pivot-mean)
 		spread += 2 * (sizeVariation - 1) * (limit - spread)
 	}
-	return mean + spread*(1-2*u/active)
+	return mean + spread*(1-2*u/active), extra
 }
 
 // Adjacent quadrants share one opening. Lines use one segment per period.
@@ -208,10 +286,15 @@ func (s *screenSpace) periodic(r fx.Request, g fx.ScreenGeometry, check func() e
 		if strength > 0 {
 			sizeVariation = 1
 		}
-	case 5:
+	case 5, 6:
 		strength, sizeVariation = v[14], v[15]
 	}
-	progressive := hybrid && (strength > 0 || sizeVariation > 0)
+	var style expressiveScreen
+	if hybrid && r.Operation.Version == 6 && v[16] == 1 {
+		style = expressiveScreen{contrast: v[19], responseDelta: v[17] - 1, offsetPx: v[18] * r.Context.DPI / 25.4}
+	}
+	resize := style.changesSize()
+	progressive := hybrid && (strength > 0 || (sizeVariation > 0 && !resize))
 	pivot := g.HybridPivot()
 	jitter := 0
 	if hybrid && !line {
@@ -243,17 +326,19 @@ func (s *screenSpace) periodic(r fx.Request, g fx.ScreenGeometry, check func() e
 				center = u
 			}
 			q := s.dose(s.sample(center, b+c/2))
+			extra := false
 			// At full density use the original whole-core rule outside
 			// the printable range, including exact rank ties.
 			if progressive && (strength > 0 || (q >= lo && q <= hi)) {
 				if q < pivot {
-					q = hybridArea(q, lo, pivot, strength, sizeVariation, s.sites.at(i, j))
+					q, extra = style.hybridArea(q, lo, pivot, strength, sizeVariation, s.sites.at(i, j))
 				} else if q > pivot {
-					q = 1 - hybridArea(1-q, 1-hi, 1-pivot, strength, sizeVariation, s.gapRank(i, j, dx, dy))
+					q, extra = style.hybridArea(1-q, 1-hi, 1-pivot, strength, sizeVariation, s.gapRank(i, j, dx, dy))
+					q = 1 - q
 				}
 			} else if q < lo {
 				if hybrid {
-					if s.sites.at(i, j) >= half(4096*q/lo) {
+					if s.sites.at(i, j) >= style.tailCount(q, lo) {
 						continue
 					}
 				} else if q <= lo/2 {
@@ -263,7 +348,7 @@ func (s *screenSpace) periodic(r fx.Request, g fx.ScreenGeometry, check func() e
 			} else if q > hi {
 				fill := q > (1+hi)/2
 				if hybrid {
-					fill = s.gapRank(i, j, dx, dy) >= half(4096*(1-q)/(1-hi))
+					fill = s.gapRank(i, j, dx, dy) >= style.tailCount(1-q, 1-hi)
 				}
 				if fill {
 					f.Pixels[dst] = 255
@@ -277,9 +362,14 @@ func (s *screenSpace) periodic(r fx.Request, g fx.ScreenGeometry, check func() e
 				dy = (dy + s.cell + int(n>>16)%(2*jitter+1) - jitter) % s.cell
 			}
 			// Rank ties are resolved by row and column. Keep line rows whole.
-			count := int(math.Ceil(q*c*c - .5))
-			if line {
+			var count int
+			switch {
+			case resize || extra:
+				count = style.count(q, lo, hi, c, line)
+			case line:
 				count = int(math.Ceil(q*c-.5)) * s.cell
+			default:
+				count = int(math.Ceil(q*c*c - .5))
 			}
 			if ranks[dy*s.cell+dx] < count {
 				f.Pixels[dst] = 255
