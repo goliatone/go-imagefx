@@ -1,0 +1,47 @@
+name: Go Quality
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  merge_group:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  quality:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-go@v7
+        with:
+          go-version-file: go.mod
+      - name: Install native build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y build-essential cmake pkg-config libjpeg-turbo8-dev libde265-dev libaom-dev libdav1d-dev liblcms2-dev libwebp-dev libtiff-dev libfreetype6-dev
+      - name: Build qualified libheif
+        run: |
+          sh tools/quality/build-libheif.sh "$RUNNER_TEMP/imagefx-libheif"
+          echo "PKG_CONFIG_PATH=$RUNNER_TEMP/imagefx-libheif/lib/pkgconfig" >> "$GITHUB_ENV"
+          echo "LD_LIBRARY_PATH=$RUNNER_TEMP/imagefx-libheif/lib" >> "$GITHUB_ENV"
+      - name: Run quality checks
+        run: ./taskfile go:quality:check
+
+  browser-parity:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+      - name: Install Playwright and Chromium
+        run: |
+          npm install --prefix "$RUNNER_TEMP/imagefx-browser" playwright@1.56.1
+          "$RUNNER_TEMP/imagefx-browser/node_modules/.bin/playwright" install --with-deps chromium
+      - name: Run browser parity
+        env:
+          PLAYWRIGHT_MODULE: ${{ runner.temp }}/imagefx-browser/node_modules/playwright/index.mjs
+        run: node --test sdk/browser/parity.test.mjs
