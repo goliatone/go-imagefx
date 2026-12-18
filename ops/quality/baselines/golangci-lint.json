@@ -1,0 +1,1412 @@
+[
+  {
+    "rule": "nestif",
+    "path": "kernels/neighborhood.go",
+    "message": "`if !wood || v[0] != 0` has complex nested blocks (complexity: <value>)",
+    "metric": 6,
+    "scope": "contours",
+    "context": "",
+    "guard": "",
+    "source": "!wood || v[0] != 0"
+  },
+  {
+    "rule": "nestif",
+    "path": "codec/codec.go",
+    "message": "`if bytes.HasPrefix(encoded, []byte(\"\\x89PNG\\r\\n\\x1a\\n\"))` has complex nested blocks (complexity: <value>)",
+    "metric": 8,
+    "scope": "Decoder.Decode",
+    "context": "",
+    "guard": "",
+    "source": "bytes.HasPrefix(encoded, []byte(\"\\x89PNG\\r\\n\\x1a\\n\"))"
+  },
+  {
+    "rule": "nestif",
+    "path": "composition/assembly.go",
+    "message": "`if len(r.Labels.Pixels) > 0` has complex nested blocks (complexity: <value>)",
+    "metric": 5,
+    "scope": "*work.assemble",
+    "context": "",
+    "guard": "",
+    "source": "len(r.Labels.Pixels) > 0"
+  },
+  {
+    "rule": "nestif",
+    "path": "composition/masks.go",
+    "message": "`if m.Shape == \"all\"` has complex nested blocks (complexity: <value>)",
+    "metric": 12,
+    "scope": "*work.mask",
+    "context": "",
+    "guard": "",
+    "source": "m.Shape == \"all\""
+  },
+  {
+    "rule": "nestif",
+    "path": "geometry/resample.go",
+    "message": "`if p.horizontalFirst` has complex nested blocks (complexity: <value>)",
+    "metric": 9,
+    "scope": "resample",
+    "context": "",
+    "guard": "",
+    "source": "p.horizontalFirst"
+  },
+  {
+    "rule": "nestif",
+    "path": "preview/wire.go",
+    "message": "`if r.Composition != nil` has complex nested blocks (complexity: <value>)",
+    "metric": 10,
+    "scope": "Validate",
+    "context": "",
+    "guard": "",
+    "source": "r.Composition != nil"
+  },
+  {
+    "rule": "nestif",
+    "path": "preview/wire.go",
+    "message": "`if r.Composition != nil` has complex nested blocks (complexity: <value>)",
+    "metric": 5,
+    "scope": "Encode",
+    "context": "",
+    "guard": "",
+    "source": "r.Composition != nil"
+  },
+  {
+    "rule": "nestif",
+    "path": "geometry/geometry.go",
+    "message": "`if r.Operation != AffineOp && r.Filter != Nearest && !p.identity` has complex nested blocks (complexity: <value>)",
+    "metric": 10,
+    "scope": "plan",
+    "context": "",
+    "guard": "",
+    "source": "r.Operation != AffineOp && r.Filter != Nearest && !p.identity"
+  },
+  {
+    "rule": "nestif",
+    "path": "finishing/finishing.go",
+    "message": "`if r.Operation == \"fill\" || r.Operation == \"prepare\" || r.Operation == \"regions\" || r.Operation == \"select\" || r.Operation == \"mix\" || r.Operation == \"occupy\" || r.Operation == \"max\" || r.Operation == \"safe\" || r.Operation == \"clear\"` has complex nested blocks (complexity: <value>)",
+    "metric": 40,
+    "scope": "Render",
+    "context": "",
+    "guard": "",
+    "source": "r.Operation == \"fill\" || r.Operation == \"prepare\" || r.Operation == \"regions\" || r.Operation == \"select\" || r.Operation == \"mix\" || r.Operation == \"occupy\" || r.Operation == \"max\" || r.Operation == \"safe\" || r.Operation == \"clear\""
+  },
+  {
+    "rule": "nestif",
+    "path": "finishing/presentation.go",
+    "message": "`if r.Operation == \"inspect\"` has complex nested blocks (complexity: <value>)",
+    "metric": 8,
+    "scope": "presentationPlan",
+    "context": "",
+    "guard": "",
+    "source": "r.Operation == \"inspect\""
+  },
+  {
+    "rule": "nestif",
+    "path": "kernels/kernels.go",
+    "message": "`if r.Operation.ID == fx.Posterize` has complex nested blocks (complexity: <value>)",
+    "metric": 29,
+    "scope": "Apply",
+    "context": "",
+    "guard": "",
+    "source": "r.Operation.ID == fx.Posterize"
+  },
+  {
+    "rule": "nestif",
+    "path": "kernels/catalog.go",
+    "message": "`if r.Operation.ID == fx.Stipple` has complex nested blocks (complexity: <value>)",
+    "metric": 5,
+    "scope": "applyCatalog",
+    "context": "",
+    "guard": "",
+    "source": "r.Operation.ID == fx.Stipple"
+  },
+  {
+    "rule": "nestif",
+    "path": "composition/draw.go",
+    "message": "`if width <= 1` has complex nested blocks (complexity: <value>)",
+    "metric": 12,
+    "scope": "*work.line",
+    "context": "",
+    "guard": "",
+    "source": "width <= 1"
+  },
+  {
+    "rule": "nestif",
+    "path": "composition/draw.go",
+    "message": "`if x == q.ex && y == q.ey` has complex nested blocks (complexity: <value>)",
+    "metric": 6,
+    "scope": "*quarter.next",
+    "context": "",
+    "guard": "",
+    "source": "x == q.ex && y == q.ey"
+  },
+  {
+    "rule": "gocyclo",
+    "path": "text/text.go",
+    "message": "cyclomatic complexity <value> of func `(*Font).run` is high (> 15)",
+    "metric": 21,
+    "scope": "*Font.run",
+    "context": "",
+    "guard": "",
+    "source": ""
+  },
+  {
+    "rule": "gocyclo",
+    "path": "composition/assembly.go",
+    "message": "cyclomatic complexity <value> of func `(*work).assemble` is high (> 15)",
+    "metric": 25,
+    "scope": "*work.assemble",
+    "context": "",
+    "guard": "",
+    "source": ""
+  },
+  {
+    "rule": "gocyclo",
+    "path": "composition/ink.go",
+    "message": "cyclomatic complexity <value> of func `(*work).inkGuide` is high (> 15)",
+    "metric": 36,
+    "scope": "*work.inkGuide",
+    "context": "",
+    "guard": "",
+    "source": ""
+  },
+  {
+    "rule": "gocyclo",
+    "path": "composition/page.go",
+    "message": "cyclomatic complexity <value> of func `(*work).layer` is high (> 15)",
+    "metric": 23,
+    "scope": "*work.layer",
+    "context": "",
+    "guard": "",
+    "source": ""
+  },
+  {
+    "rule": "gocyclo",
+    "path": "composition/masks.go",
+    "message": "cyclomatic complexity <value> of func `(*work).mask` is high (> 15)",
+    "metric": 22,
+    "scope": "*work.mask",
+    "context": "",
+    "guard": "",
+    "source": ""
+  },
+  {
+    "rule": "gocyclo",
+    "path": "composition/masks.go",
+    "message": "cyclomatic complexity <value> of func `(*work).morph` is high (> 15)",
+    "metric": 18,
+    "scope": "*work.morph",
+    "context": "",
+    "guard": "",
+    "source": ""
+  },
+  {
+    "rule": "gocyclo",
+    "path": "composition/paint.go",
+    "message": "cyclomatic complexity <value> of func `(*work).paint` is high (> 15)",
+    "metric": 20,
+    "scope": "*work.paint",
+    "context": "",
+    "guard": "",
+    "source": ""
+  },
+  {
+    "rule": "gocyclo",
+    "path": "composition/composition.go",
+    "message": "cyclomatic complexity <value> of func `(*work).planImage` is high (> 15)",
+    "metric": 41,
+    "scope": "*work.planImage",
+    "context": "",
+    "guard": "",
+    "source": ""
+  },
+  {
+    "rule": "gocyclo",
+    "path": "composition/draw.go",
+    "message": "cyclomatic complexity <value> of func `(*work).polygon` is high (> 15)",
+    "metric": 29,
+    "scope": "*work.polygon",
+    "context": "",
+    "guard": "",
+    "source": ""
+  },
+  {
+    "rule": "gocyclo",
+    "path": "composition/assembly.go",
+    "message": "cyclomatic complexity <value> of func `(*work).validateAssembly` is high (> 15)",
+    "metric": 20,
+    "scope": "*work.validateAssembly",
+    "context": "",
+    "guard": "",
+    "source": ""
+  },
+  {
+    "rule": "gocyclo",
+    "path": "composition/composition.go",
+    "message": "cyclomatic complexity <value> of func `(*work).validateLayer` is high (> 15)",
+    "metric": 30,
+    "scope": "*work.validateLayer",
+    "context": "",
+    "guard": "",
+    "source": ""
+  },
+  {
+    "rule": "gocyclo",
+    "path": "composition/composition.go",
+    "message": "cyclomatic complexity <value> of func `(*work).validateMask` is high (> 15)",
+    "metric": 31,
+    "scope": "*work.validateMask",
+    "context": "",
+    "guard": "",
+    "source": ""
+  },
+  {
+    "rule": "gocyclo",
+    "path": "composition/paint.go",
+    "message": "cyclomatic complexity <value> of func `(*work).validatePaint` is high (> 15)",
+    "metric": 30,
+    "scope": "*work.validatePaint",
+    "context": "",
+    "guard": "",
+    "source": ""
+  },
+  {
+    "rule": "gocyclo",
+    "path": "codec/codec.go",
+    "message": "cyclomatic complexity <value> of func `(Decoder).Decode` is high (> 15)",
+    "metric": 35,
+    "scope": "Decoder.Decode",
+    "context": "",
+    "guard": "",
+    "source": ""
+  },
+  {
+    "rule": "gocyclo",
+    "path": "buffer.go",
+    "message": "cyclomatic complexity <value> of func `(Frame).Validate` is high (> 15)",
+    "metric": 19,
+    "scope": "Frame.Validate",
+    "context": "",
+    "guard": "",
+    "source": ""
+  },
+  {
+    "rule": "gocyclo",
+    "path": "stripes.go",
+    "message": "cyclomatic complexity <value> of func `(Striped).Execute` is high (> 15)",
+    "metric": 30,
+    "scope": "Striped.Execute",
+    "context": "",
+    "guard": "",
+    "source": ""
+  },
+  {
+    "rule": "gocyclo",
+    "path": "kernels/kernels.go",
+    "message": "cyclomatic complexity <value> of func `Apply` is high (> 15)",
+    "metric": 45,
+    "scope": "Apply",
+    "context": "",
+    "guard": "",
+    "source": ""
+  },
+  {
+    "rule": "gocyclo",
+    "path": "wasm/abi/codec.go",
+    "message": "cyclomatic complexity <value> of func `Decode` is high (> 15)",
+    "metric": 26,
+    "scope": "Decode",
+    "context": "",
+    "guard": "",
+    "source": ""
+  },
+  {
+    "rule": "gocyclo",
+    "path": "raster/raster.go",
+    "message": "cyclomatic complexity <value> of func `DrawStrokes` is high (> 15)",
+    "metric": 20,
+    "scope": "DrawStrokes",
+    "context": "",
+    "guard": "",
+    "source": ""
+  },
+  {
+    "rule": "gocyclo",
+    "path": "preview/wire.go",
+    "message": "cyclomatic complexity <value> of func `Encode` is high (> 15)",
+    "metric": 31,
+    "scope": "Encode",
+    "context": "",
+    "guard": "",
+    "source": ""
+  },
+  {
+    "rule": "gocyclo",
+    "path": "codec/encode.go",
+    "message": "cyclomatic complexity <value> of func `PNGWithOptions` is high (> 15)",
+    "metric": 36,
+    "scope": "PNGWithOptions",
+    "context": "",
+    "guard": "",
+    "source": ""
+  },
+  {
+    "rule": "gocyclo",
+    "path": "finishing/finishing.go",
+    "message": "cyclomatic complexity <value> of func `PlanRequest` is high (> 15)",
+    "metric": 79,
+    "scope": "PlanRequest",
+    "context": "",
+    "guard": "",
+    "source": ""
+  },
+  {
+    "rule": "gocyclo",
+    "path": "composition/composition.go",
+    "message": "cyclomatic complexity <value> of func `Render` is high (> 15)",
+    "metric": 19,
+    "scope": "Render",
+    "context": "",
+    "guard": "",
+    "source": ""
+  },
+  {
+    "rule": "gocyclo",
+    "path": "glyph/engine_go.go",
+    "message": "cyclomatic complexity <value> of func `Render` is high (> 15)",
+    "metric": 24,
+    "scope": "Render",
+    "context": "",
+    "guard": "",
+    "source": ""
+  },
+  {
+    "rule": "gocyclo",
+    "path": "geometry/geometry.go",
+    "message": "cyclomatic complexity <value> of func `Render` is high (> 15)",
+    "metric": 35,
+    "scope": "Render",
+    "context": "",
+    "guard": "",
+    "source": ""
+  },
+  {
+    "rule": "gocyclo",
+    "path": "finishing/finishing.go",
+    "message": "cyclomatic complexity <value> of func `Render` is high (> 15)",
+    "metric": 91,
+    "scope": "Render",
+    "context": "",
+    "guard": "",
+    "source": ""
+  },
+  {
+    "rule": "gocyclo",
+    "path": "raster/rotate.go",
+    "message": "cyclomatic complexity <value> of func `Rotate` is high (> 15)",
+    "metric": 19,
+    "scope": "Rotate",
+    "context": "",
+    "guard": "",
+    "source": ""
+  },
+  {
+    "rule": "gocyclo",
+    "path": "buffer.go",
+    "message": "cyclomatic complexity <value> of func `ValidateOutput` is high (> 15)",
+    "metric": 17,
+    "scope": "ValidateOutput",
+    "context": "",
+    "guard": "",
+    "source": ""
+  },
+  {
+    "rule": "gocyclo",
+    "path": "glyph/glyph.go",
+    "message": "cyclomatic complexity <value> of func `ValidateResult` is high (> 15)",
+    "metric": 21,
+    "scope": "ValidateResult",
+    "context": "",
+    "guard": "",
+    "source": ""
+  },
+  {
+    "rule": "gocyclo",
+    "path": "preview/wire.go",
+    "message": "cyclomatic complexity <value> of func `Validate` is high (> 15)",
+    "metric": 70,
+    "scope": "Validate",
+    "context": "",
+    "guard": "",
+    "source": ""
+  },
+  {
+    "rule": "gocyclo",
+    "path": "geometry/affine.go",
+    "message": "cyclomatic complexity <value> of func `affine` is high (> 15)",
+    "metric": 21,
+    "scope": "affine",
+    "context": "",
+    "guard": "",
+    "source": ""
+  },
+  {
+    "rule": "gocyclo",
+    "path": "kernels/catalog.go",
+    "message": "cyclomatic complexity <value> of func `applyCatalog` is high (> 15)",
+    "metric": 98,
+    "scope": "applyCatalog",
+    "context": "",
+    "guard": "",
+    "source": ""
+  },
+  {
+    "rule": "gocyclo",
+    "path": "kernels/neighborhood.go",
+    "message": "cyclomatic complexity <value> of func `contours` is high (> 15)",
+    "metric": 57,
+    "scope": "contours",
+    "context": "",
+    "guard": "",
+    "source": ""
+  },
+  {
+    "rule": "gocyclo",
+    "path": "raster/raster.go",
+    "message": "cyclomatic complexity <value> of func `drawMarks` is high (> 15)",
+    "metric": 19,
+    "scope": "drawMarks",
+    "context": "",
+    "guard": "",
+    "source": ""
+  },
+  {
+    "rule": "gocyclo",
+    "path": "codec/codec.go",
+    "message": "cyclomatic complexity <value> of func `jpegMetadata` is high (> 15)",
+    "metric": 18,
+    "scope": "jpegMetadata",
+    "context": "",
+    "guard": "",
+    "source": ""
+  },
+  {
+    "rule": "gocyclo",
+    "path": "kernels/neighborhood.go",
+    "message": "cyclomatic complexity <value> of func `localThreshold` is high (> 15)",
+    "metric": 20,
+    "scope": "localThreshold",
+    "context": "",
+    "guard": "",
+    "source": ""
+  },
+  {
+    "rule": "gocyclo",
+    "path": "wasm/cmd/prepare/main.go",
+    "message": "cyclomatic complexity <value> of func `main` is high (> 15)",
+    "metric": 23,
+    "scope": "main",
+    "context": "",
+    "guard": "",
+    "source": ""
+  },
+  {
+    "rule": "gocyclo",
+    "path": "catalog_plan.go",
+    "message": "cyclomatic complexity <value> of func `planCatalog` is high (> 15)",
+    "metric": 39,
+    "scope": "planCatalog",
+    "context": "",
+    "guard": "",
+    "source": ""
+  },
+  {
+    "rule": "gocyclo",
+    "path": "planner.go",
+    "message": "cyclomatic complexity <value> of func `planRequest` is high (> 15)",
+    "metric": 27,
+    "scope": "planRequest",
+    "context": "",
+    "guard": "",
+    "source": ""
+  },
+  {
+    "rule": "gocyclo",
+    "path": "geometry/geometry.go",
+    "message": "cyclomatic complexity <value> of func `plan` is high (> 15)",
+    "metric": 61,
+    "scope": "plan",
+    "context": "",
+    "guard": "",
+    "source": ""
+  },
+  {
+    "rule": "gocyclo",
+    "path": "finishing/presentation.go",
+    "message": "cyclomatic complexity <value> of func `present` is high (> 15)",
+    "metric": 24,
+    "scope": "present",
+    "context": "",
+    "guard": "",
+    "source": ""
+  },
+  {
+    "rule": "gocyclo",
+    "path": "finishing/presentation.go",
+    "message": "cyclomatic complexity <value> of func `presentationPlan` is high (> 15)",
+    "metric": 46,
+    "scope": "presentationPlan",
+    "context": "",
+    "guard": "",
+    "source": ""
+  },
+  {
+    "rule": "gocyclo",
+    "path": "geometry/resample.go",
+    "message": "cyclomatic complexity <value> of func `resample` is high (> 15)",
+    "metric": 16,
+    "scope": "resample",
+    "context": "",
+    "guard": "",
+    "source": ""
+  },
+  {
+    "rule": "gocyclo",
+    "path": "kernels/screen.go",
+    "message": "cyclomatic complexity <value> of func `rotate` is high (> 15)",
+    "metric": 36,
+    "scope": "rotate",
+    "context": "",
+    "guard": "",
+    "source": ""
+  },
+  {
+    "rule": "gocyclo",
+    "path": "kernels/screen.go",
+    "message": "cyclomatic complexity <value> of func `screen` is high (> 15)",
+    "metric": 25,
+    "scope": "screen",
+    "context": "",
+    "guard": "",
+    "source": ""
+  },
+  {
+    "rule": "gocyclo",
+    "path": "kernels/neighborhood.go",
+    "message": "cyclomatic complexity <value> of func `smooth` is high (> 15)",
+    "metric": 32,
+    "scope": "smooth",
+    "context": "",
+    "guard": "",
+    "source": ""
+  },
+  {
+    "rule": "gocyclo",
+    "path": "glyph/glyph.go",
+    "message": "cyclomatic complexity <value> of func `validate` is high (> 15)",
+    "metric": 20,
+    "scope": "validate",
+    "context": "",
+    "guard": "",
+    "source": ""
+  },
+  {
+    "rule": "tagliatelle",
+    "path": "preview/wire.go",
+    "message": "json(snake): got 'Composition' want 'composition'",
+    "metric": null,
+    "scope": "package",
+    "context": "",
+    "guard": "",
+    "source": "Composition *c.Request `json:\",omitempty\"`"
+  },
+  {
+    "rule": "tagliatelle",
+    "path": "composition/composition.go",
+    "message": "json(snake): got 'Counts' want 'counts'",
+    "metric": null,
+    "scope": "package",
+    "context": "",
+    "guard": "",
+    "source": "Counts       []uint64 `json:\",omitempty\"`"
+  },
+  {
+    "rule": "tagliatelle",
+    "path": "preview/wire.go",
+    "message": "json(snake): got 'Error' want 'error'",
+    "metric": null,
+    "scope": "package",
+    "context": "",
+    "guard": "",
+    "source": "Error       string `json:\",omitempty\"`"
+  },
+  {
+    "rule": "tagliatelle",
+    "path": "preview/wire.go",
+    "message": "json(snake): got 'Finishing' want 'finishing'",
+    "metric": null,
+    "scope": "package",
+    "context": "",
+    "guard": "",
+    "source": "Finishing   *f.Request `json:\",omitempty\"`"
+  },
+  {
+    "rule": "tagliatelle",
+    "path": "preview/wire.go",
+    "message": "json(snake): got 'Glyph' want 'glyph'",
+    "metric": null,
+    "scope": "package",
+    "context": "",
+    "guard": "",
+    "source": "Glyph       *g.Request `json:\",omitempty\"`"
+  },
+  {
+    "rule": "tagliatelle",
+    "path": "composition/composition.go",
+    "message": "json(snake): got 'NegativeLUT' want 'negative_lut'",
+    "metric": null,
+    "scope": "package",
+    "context": "",
+    "guard": "",
+    "source": "NegativeLUT   []byte `json:\",omitempty\"`"
+  },
+  {
+    "rule": "tagliatelle",
+    "path": "wasm/runner.go",
+    "message": "json(snake): got 'engineABI' want 'engine_abi'",
+    "metric": null,
+    "scope": "package",
+    "context": "",
+    "guard": "",
+    "source": "EngineABI   string `json:\"engineABI\"`"
+  },
+  {
+    "rule": "tagliatelle",
+    "path": "wasm/runner.go",
+    "message": "json(snake): got 'entryPoint' want 'entry_point'",
+    "metric": null,
+    "scope": "package",
+    "context": "",
+    "guard": "",
+    "source": "EntryPoint  string `json:\"entryPoint\"`"
+  },
+  {
+    "rule": "tagliatelle",
+    "path": "wasm/runner.go",
+    "message": "json(snake): got 'memoryBytes' want 'memory_bytes'",
+    "metric": null,
+    "scope": "package",
+    "context": "",
+    "guard": "",
+    "source": "MemoryBytes uint64 `json:\"memoryBytes\"`"
+  },
+  {
+    "rule": "nestif",
+    "path": "finishing/finishing.go",
+    "message": "`if r.Operation == \"dose\"` has complex nested blocks (complexity: <value>)",
+    "metric": 6,
+    "scope": "PlanRequest",
+    "context": "case \"dose\",\"color\"",
+    "guard": "",
+    "source": "r.Operation == \"dose\""
+  },
+  {
+    "rule": "nestif",
+    "path": "composition/composition.go",
+    "message": "`if r.Operation == \"layer\"` has complex nested blocks (complexity: <value>)",
+    "metric": 7,
+    "scope": "Render",
+    "context": "case \"page\",\"layer\"",
+    "guard": "",
+    "source": "r.Operation == \"layer\""
+  },
+  {
+    "rule": "errcheck",
+    "path": "codec/codec.go",
+    "message": "Error return value of `z.Close` is not checked",
+    "metric": null,
+    "scope": "pngMetadata",
+    "context": "for off+12 <= len(b) | if kind == \"iCCP\"/then | stmt z.Close()",
+    "guard": "",
+    "source": "z.Close()"
+  },
+  {
+    "rule": "unconvert",
+    "path": "kernels/catalog.go",
+    "message": "unnecessary conversion",
+    "metric": null,
+    "scope": "applyCatalog",
+    "context": "for y < f.Height | for x < f.Width | case fx.Grain,fx.Distress | stmt cx, cy := div(int64(x)+int64(c.OriginX), sx), div(int64(y)+int64(c.OriginY), sy)",
+    "guard": "",
+    "source": "cx, cy := div(int64(x)+int64(c.OriginX), sx), div(int64(y)+int64(c.OriginY), sy)"
+  },
+  {
+    "rule": "unconvert",
+    "path": "kernels/catalog.go",
+    "message": "unnecessary conversion",
+    "metric": null,
+    "scope": "applyCatalog",
+    "context": "for y < f.Height | for x < f.Width | case fx.Stipple | stmt xx, yy := int64(x)+int64(c.OriginX), int64(y)+int64(c.OriginY)",
+    "guard": "",
+    "source": "xx, yy := int64(x)+int64(c.OriginX), int64(y)+int64(c.OriginY)"
+  },
+  {
+    "rule": "nestif",
+    "path": "kernels/catalog.go",
+    "message": "`if r.Operation.Version >= 2` has complex nested blocks (complexity: <value>)",
+    "metric": 21,
+    "scope": "applyCatalog",
+    "context": "for y < f.Height | for x < f.Width | case fx.Stipple",
+    "guard": "",
+    "source": "r.Operation.Version >= 2"
+  },
+  {
+    "rule": "govet",
+    "path": "kernels/screen.go",
+    "message": "shadow: declaration of \"e\" shadows declaration at line <n>",
+    "metric": null,
+    "scope": "screen",
+    "context": "for y < g.h | if e != nil/then | stmt e := check()",
+    "guard": "e4e19c6a4bc1965c202e146863cab653a57f3caa633425c1edccc18d73441742",
+    "source": "e := check()"
+  },
+  {
+    "rule": "errcheck",
+    "path": "codec/codec.go",
+    "message": "Error return value is not checked",
+    "metric": null,
+    "scope": "rgba",
+    "context": "for y < h | for x < w | if ok/else | if ok/else | stmt p = color.NRGBAModel.Convert(im.At(x+bounds.Min.X, y+bounds.Min.Y)).(color.NRGBA)",
+    "guard": "",
+    "source": "p = color.NRGBAModel.Convert(im.At(x+bounds.Min.X, y+bounds.Min.Y)).(color.NRGBA)"
+  },
+  {
+    "rule": "nestif",
+    "path": "composition/draw.go",
+    "message": "`if y == e.ymax && y < ymax` has complex nested blocks (complexity: <value>)",
+    "metric": 11,
+    "scope": "*work.polygon",
+    "context": "for y <= ymax | for i < n",
+    "guard": "",
+    "source": "y == e.ymax && y < ymax"
+  },
+  {
+    "rule": "staticcheck",
+    "path": "wasm/abi/codec.go",
+    "message": "QF1001: could apply De Morgan's law",
+    "metric": null,
+    "scope": "Decode",
+    "context": "if !((u(b, 4) == 1 && header == 112) || (u(b, 4) == 2 && header == 128)) || len(b) < int(header)/then | stmt if !((u(b, 4) == 1 && header == 112) || (u(b, 4) == 2 && header == 128)) || len(b) < int(header) {\n\treturn fx.Request{}, 0, fx.ErrInvalid\n}",
+    "guard": "",
+    "source": "if !((u(b, 4) == 1 && header == 112) || (u(b, 4) == 2 && header == 128)) || len(b) < int(header) {\n\treturn fx.Request{}, 0, fx.ErrInvalid\n}"
+  },
+  {
+    "rule": "govet",
+    "path": "glyph/glyph_test.go",
+    "message": "shadow: declaration of \"e\" shadows declaration at line <n>",
+    "metric": null,
+    "scope": "TestBudgetAndOwnership",
+    "context": "if !errors.Is(e, fx.ErrBudget) || !reflect.DeepEqual(v, Result{})/then | stmt v, e := Render(ctx, r, l)",
+    "guard": "e77a2608d202328d36c0ff0a894c1e3a543d42ddcaed71f90fbee1df6967acb2",
+    "source": "v, e := Render(ctx, r, l)"
+  },
+  {
+    "rule": "unconvert",
+    "path": "codec/codec.go",
+    "message": "unnecessary conversion",
+    "metric": null,
+    "scope": "Decoder.Decode",
+    "context": "if bytes.HasPrefix(encoded, []byte(\"\\x89PNG\\r\\n\\x1a\\n\"))/else | stmt out.Pixels = raster.Buffer{Width: int(r.width), Height: int(r.height), Channels: 4, Pixels: C.GoBytes(unsafe.Pointer(r.pixels), C.int(r.width*r.height*4))}",
+    "guard": "",
+    "source": "out.Pixels = raster.Buffer{Width: int(r.width), Height: int(r.height), Channels: 4, Pixels: C.GoBytes(unsafe.Pointer(r.pixels), C.int(r.width*r.height*4))}"
+  },
+  {
+    "rule": "staticcheck",
+    "path": "raster/rotate.go",
+    "message": "QF1003: could use tagged switch on degrees",
+    "metric": null,
+    "scope": "Rotate",
+    "context": "if degrees == 180 || (degrees == 90 || degrees == 270) && (expand || b.Width == b.Height)/then | for y < h | for x < w | if degrees == 90/then | stmt if degrees == 90 {\n\tsx, sy = b.Width-1-y, x\n} else if degrees == 270 {\n\tsx, sy = y, b.Height-1-x\n}",
+    "guard": "",
+    "source": "if degrees == 90 {\n\tsx, sy = b.Width-1-y, x\n} else if degrees == 270 {\n\tsx, sy = y, b.Height-1-x\n}"
+  },
+  {
+    "rule": "staticcheck",
+    "path": "composition/pixels.go",
+    "message": "QF1003: could use tagged switch on degrees",
+    "metric": null,
+    "scope": "*work.rotate",
+    "context": "if degrees == 180 || (degrees == 90 || degrees == 270) && (expand || b.Width == b.Height)/then | range ysize | range xsize | if degrees == 90/then | stmt if degrees == 90 {\n\tsx, sy = b.Width-1-y, x\n} else if degrees == 270 {\n\tsx, sy = y, b.Height-1-x\n}",
+    "guard": "",
+    "source": "if degrees == 90 {\n\tsx, sy = b.Width-1-y, x\n} else if degrees == 270 {\n\tsx, sy = y, b.Height-1-x\n}"
+  },
+  {
+    "rule": "errcheck",
+    "path": "preview/wire.go",
+    "message": "Error return value of `json.Marshal` is not checked",
+    "metric": null,
+    "scope": "Process",
+    "context": "if e != nil || len(raw) > MaxWire/then | stmt raw, _ = json.Marshal(Response{Version: 1, Identity: out.Identity, Error: fx.ErrBudget.Error()})",
+    "guard": "",
+    "source": "raw, _ = json.Marshal(Response{Version: 1, Identity: out.Identity, Error: fx.ErrBudget.Error()})"
+  },
+  {
+    "rule": "staticcheck",
+    "path": "geometry/geometry.go",
+    "message": "QF1001: could apply De Morgan's law",
+    "metric": null,
+    "scope": "plan",
+    "context": "if r.Operation != AffineOp && r.Filter != Nearest && !p.identity/then | stmt p.horizontalFirst = !(int(b.Height)-int(r.Height) > 0 && int(b.Height)-int(r.Height) > 2*(int(b.Width)-int(r.Width)))",
+    "guard": "",
+    "source": "p.horizontalFirst = !(int(b.Height)-int(r.Height) > 0 && int(b.Height)-int(r.Height) > 2*(int(b.Width)-int(r.Width)))"
+  },
+  {
+    "rule": "govet",
+    "path": "finishing/finishing.go",
+    "message": "shadow: declaration of \"e\" shadows declaration at line <n>",
+    "metric": null,
+    "scope": "Render",
+    "context": "if r.Operation == \"fill\" || r.Operation == \"prepare\" || r.Operation == \"regions\" || r.Operation == \"select\" || r.Operation == \"mix\" || r.Operation == \"occupy\" || r.Operation == \"max\" || r.Operation == \"safe\" || r.Operation == \"clear\"/else | if r.Operation == \"finish\" || r.Operation == \"cover\" || r.Operation == \"over\"/else | if r.Operation == \"dose\"/then | range r.Films | stmt sample, e := g.Resize(ctx, film, r.Width, r.Height, g.Box, l)",
+    "guard": "",
+    "source": "sample, e := g.Resize(ctx, film, r.Width, r.Height, g.Box, l)"
+  },
+  {
+    "rule": "unconvert",
+    "path": "text/text.go",
+    "message": "unnecessary conversion",
+    "metric": null,
+    "scope": "*Font.run",
+    "context": "if r.pixels != nil/then | stmt out.Pixels = C.GoBytes(unsafe.Pointer(r.pixels), C.int(r.width*r.height))",
+    "guard": "",
+    "source": "out.Pixels = C.GoBytes(unsafe.Pointer(r.pixels), C.int(r.width*r.height))"
+  },
+  {
+    "rule": "govet",
+    "path": "geometry/geometry_test.go",
+    "message": "shadow: declaration of \"e\" shadows declaration at line <n>",
+    "metric": null,
+    "scope": "TestReducedResizeResources",
+    "context": "range []bool{false, true} | for at <= (1<<20)-baseline.remaining | stmt out, e := g.Render(&countingContext{context.Background(), at}, b, r, imagefx.DefaultLimits())",
+    "guard": "",
+    "source": "out, e := g.Render(&countingContext{context.Background(), at}, b, r, imagefx.DefaultLimits())"
+  },
+  {
+    "rule": "govet",
+    "path": "geometry/geometry_test.go",
+    "message": "shadow: declaration of \"e\" shadows declaration at line <n>",
+    "metric": null,
+    "scope": "TestReducedResizeResources",
+    "context": "range []bool{false, true} | if n != 0/then | stmt out, e := g.Render(context.Background(), b, r, l)",
+    "guard": "",
+    "source": "out, e := g.Render(context.Background(), b, r, l)"
+  },
+  {
+    "rule": "errcheck",
+    "path": "preview/wire_test.go",
+    "message": "Error return value of `json.Marshal` is not checked",
+    "metric": null,
+    "scope": "TestDecorationResponseAndMetadataBounds",
+    "context": "range []c.Request{\n\t{Operation: \"paint\", Width: 9, Height: 11, Image: b, Marks: []c.Mark{{Kind: \"box\", Coordinates: [4]float64{1, 1, 5, 5}, Ink: 255}}},\n\t{Operation: \"quarter\", Image: b},\n\t{Operation: \"ink\", Image: b, Ink: &c.InkSettings{EdgeRadius: 1, FillRadius: 1, Step: 4, LineWidth: 1}},\n} | stmt bad, _ := json.Marshal(out)",
+    "guard": "",
+    "source": "bad, _ := json.Marshal(out)"
+  },
+  {
+    "rule": "errcheck",
+    "path": "preview/wire_test.go",
+    "message": "Error return value of `json.Marshal` is not checked",
+    "metric": null,
+    "scope": "TestPresentationResponseValidation",
+    "context": "range []f.Request{\n\t{Operation: \"inspect\", Image: rgba, Coverage: gray, Selection: true, Width: 3, Height: 4, Box: [4]int{-2, -1, 6, 7}},\n\t{Operation: \"film-preview\", Image: gray, Width: 3, Height: 4, Box: [4]int{-2, -1, 6, 7}},\n\t{Operation: \"overlay\", Image: gray, Width: 3, Height: 4, Fill: true},\n\t{Operation: \"thumbnail\", Image: rgba, Value: 3},\n} | range []func(*p.Response){\n\tfunc(v *p.Response) { v.Finishing.Image.Width++ },\n\tfunc(v *p.Response) { v.Finishing.Image.Stride++ },\n\tfunc(v *p.Response) { v.Finishing.WorkingBytes-- },\n\tfunc(v *p.Response) { v.Finishing.Detail = gray },\n} | stmt b, _ := json.Marshal(bad)",
+    "guard": "",
+    "source": "b, _ := json.Marshal(bad)"
+  },
+  {
+    "rule": "govet",
+    "path": "glyph/glyph_test.go",
+    "message": "shadow: declaration of \"e\" shadows declaration at line <n>",
+    "metric": null,
+    "scope": "TestBudgetAndOwnership",
+    "context": "range []func(*fx.Limits){func(l *fx.Limits) { l.MaxPixels = 1 }, func(l *fx.Limits) { l.MaxBufferBytes = uint64(len(r.Font) - 1) }, func(l *fx.Limits) { l.MaxWorkingBytes = uint64(len(r.Font)) }} | if !errors.Is(e, fx.ErrBudget) || !reflect.DeepEqual(v, Result{})/then | stmt v, e := Render(ctx, r, l)",
+    "guard": "e77a2608d202328d36c0ff0a894c1e3a543d42ddcaed71f90fbee1df6967acb2",
+    "source": "v, e := Render(ctx, r, l)"
+  },
+  {
+    "rule": "errcheck",
+    "path": "preview/wire_test.go",
+    "message": "Error return value of `json.Marshal` is not checked",
+    "metric": null,
+    "scope": "TestAssemblyResponseShapeAndUnusedPlanes",
+    "context": "range []func(*p.Response){func(v *p.Response) { v.Composition.Page.Support.Pixels = nil }, func(v *p.Response) { v.Composition.Page.Coverage.Stride++ }, func(v *p.Response) { v.Composition.Layer.Values = b }, func(v *p.Response) { v.Composition.Page.Original = b }} | stmt bad, _ := json.Marshal(v)",
+    "guard": "",
+    "source": "bad, _ := json.Marshal(v)"
+  },
+  {
+    "rule": "errcheck",
+    "path": "preview/wire_test.go",
+    "message": "Error return value of `json.Unmarshal` is not checked",
+    "metric": null,
+    "scope": "TestAssemblyResponseShapeAndUnusedPlanes",
+    "context": "range []func(*p.Response){func(v *p.Response) { v.Composition.Page.Support.Pixels = nil }, func(v *p.Response) { v.Composition.Page.Coverage.Stride++ }, func(v *p.Response) { v.Composition.Layer.Values = b }, func(v *p.Response) { v.Composition.Page.Original = b }} | stmt json.Unmarshal(raw, &v)",
+    "guard": "",
+    "source": "json.Unmarshal(raw, &v)"
+  },
+  {
+    "rule": "errcheck",
+    "path": "preview/glyph_test.go",
+    "message": "Error return value of `json.Marshal` is not checked",
+    "metric": null,
+    "scope": "TestGlyphWire",
+    "context": "range []func(*p.Response){func(v *p.Response) { v.Glyph.Pixels = v.Glyph.Pixels[:1] }, func(v *p.Response) { v.Glyph.WorkingBytes = 0 }, func(v *p.Response) { v.Composition.WorkingBytes = 1 }, func(v *p.Response) { v.Finishing.WorkingBytes = 1 }, func(v *p.Response) { v.Identity = \"wrong\" }} | stmt b, _ := json.Marshal(out)",
+    "guard": "",
+    "source": "b, _ := json.Marshal(out)"
+  },
+  {
+    "rule": "govet",
+    "path": "preview/wire_test.go",
+    "message": "shadow: declaration of \"e\" shadows declaration at line <n>",
+    "metric": null,
+    "scope": "TestWireRejectsMalformedAndStaleOutput",
+    "context": "range []func(*p.Response){func(v *p.Response) { v.Identity = \"stale\" }, func(v *p.Response) { v.Finishing.Image.Width++ }, func(v *p.Response) { v.Finishing.Image.Pixels = v.Finishing.Image.Pixels[:1] }, func(v *p.Response) { v.Finishing.Image.Support = []byte{1} }, func(v *p.Response) { v.Composition.Page.Coverage = v.Finishing.Image }} | if !errors.Is(e, fx.ErrInvalid)/then | stmt _, e := p.Validate(bad, r, p.Identity(b))",
+    "guard": "",
+    "source": "_, e := p.Validate(bad, r, p.Identity(b))"
+  },
+  {
+    "rule": "errcheck",
+    "path": "preview/wire_test.go",
+    "message": "Error return value of `json.Marshal` is not checked",
+    "metric": null,
+    "scope": "TestWireRejectsMalformedAndStaleOutput",
+    "context": "range []func(*p.Response){func(v *p.Response) { v.Identity = \"stale\" }, func(v *p.Response) { v.Finishing.Image.Width++ }, func(v *p.Response) { v.Finishing.Image.Pixels = v.Finishing.Image.Pixels[:1] }, func(v *p.Response) { v.Finishing.Image.Support = []byte{1} }, func(v *p.Response) { v.Composition.Page.Coverage = v.Finishing.Image }} | stmt bad, _ := json.Marshal(v)",
+    "guard": "",
+    "source": "bad, _ := json.Marshal(v)"
+  },
+  {
+    "rule": "errcheck",
+    "path": "preview/wire_test.go",
+    "message": "Error return value of `json.Unmarshal` is not checked",
+    "metric": null,
+    "scope": "TestWireRejectsMalformedAndStaleOutput",
+    "context": "range []func(*p.Response){func(v *p.Response) { v.Identity = \"stale\" }, func(v *p.Response) { v.Finishing.Image.Width++ }, func(v *p.Response) { v.Finishing.Image.Pixels = v.Finishing.Image.Pixels[:1] }, func(v *p.Response) { v.Finishing.Image.Support = []byte{1} }, func(v *p.Response) { v.Composition.Page.Coverage = v.Finishing.Image }} | stmt json.Unmarshal(raw, &v)",
+    "guard": "",
+    "source": "json.Unmarshal(raw, &v)"
+  },
+  {
+    "rule": "govet",
+    "path": "geometry/geometry_test.go",
+    "message": "shadow: declaration of \"e\" shadows declaration at line <n>",
+    "metric": null,
+    "scope": "TestCancellationAtEveryCheckpoint",
+    "context": "range []g.Request{\n\t{Width: 3, Height: 5, Filter: g.Lanczos},\n\t{Width: 7, Height: 2, Filter: g.Lanczos},\n\t{Width: 2, Height: 7, Filter: g.Bicubic},\n\t{Operation: g.ResizeBoxOp, Width: 3, Height: 5, Filter: g.Box, Box: [4]float64{0, 0, 3, 5}},\n\t{Operation: g.AffineOp, Width: 7, Height: 9, Filter: g.Bilinear, Matrix: [6]float64{1, .2, 0, -.2, 1, 1}},\n} | for at <= checks | stmt out, e := g.Render(ctx, b, r, imagefx.DefaultLimits())",
+    "guard": "",
+    "source": "out, e := g.Render(ctx, b, r, imagefx.DefaultLimits())"
+  },
+  {
+    "rule": "errcheck",
+    "path": "preview/wire_test.go",
+    "message": "Error return value of `json.Marshal` is not checked",
+    "metric": null,
+    "scope": "TestRegionAndProtectionResponseValidation",
+    "context": "range []p.Request{\n\t{Version: 1, Finishing: &f.Request{Operation: \"regions\", Image: b, Coverage: b, RegionID: 2}},\n\t{Version: 1, Finishing: &f.Request{Operation: \"prepare\", Image: b, Coverage: b, Clip: b}},\n\t{Version: 1, Composition: &c.Request{Operation: \"protection\", Width: 2, Height: 1}},\n} | stmt bad, _ := json.Marshal(out)",
+    "guard": "",
+    "source": "bad, _ := json.Marshal(out)"
+  },
+  {
+    "rule": "staticcheck",
+    "path": "release_task_test.go",
+    "message": "QF1001: could apply De Morgan's law",
+    "metric": null,
+    "scope": "TestReleaseCheckNativeDependencySelection",
+    "context": "range []struct {\n\tname      string\n\tlocal     bool\n\tstale     bool\n\tpartial   bool\n\tversion   string\n\twantBuild bool\n\twantFail  bool\n}{\n\t{name: \"missing local build\", wantBuild: true},\n\t{name: \"relocated local build\", local: true, stale: true, wantBuild: true},\n\t{name: \"incomplete local build\", local: true, partial: true, wantBuild: true},\n\t{name: \"valid local build\", local: true},\n\t{name: \"external pinned build\", version: \"2.3.3\"},\n\t{name: \"external wrong version\", version: \"9.0.0\", wantFail: true},\n} | if tc.local/then | range []string{\"zlib-ng.h\", \"zconf-ng.h\", \"zlib_name_mangling-ng.h\"} | if !(tc.partial && f == \"zconf-ng.h\")/then | stmt if !(tc.partial && f == \"zconf-ng.h\") {\n\twrite(filepath.Join(native, \"include\", f), \"\", 0644)\n}",
+    "guard": "",
+    "source": "if !(tc.partial && f == \"zconf-ng.h\") {\n\twrite(filepath.Join(native, \"include\", f), \"\", 0644)\n}"
+  },
+  {
+    "rule": "errcheck",
+    "path": "release_task_test.go",
+    "message": "Error return value of `os.ReadFile` is not checked",
+    "metric": null,
+    "scope": "TestReleaseCheckNativeDependencySelection",
+    "context": "range []struct {\n\tname      string\n\tlocal     bool\n\tstale     bool\n\tpartial   bool\n\tversion   string\n\twantBuild bool\n\twantFail  bool\n}{\n\t{name: \"missing local build\", wantBuild: true},\n\t{name: \"relocated local build\", local: true, stale: true, wantBuild: true},\n\t{name: \"incomplete local build\", local: true, partial: true, wantBuild: true},\n\t{name: \"valid local build\", local: true},\n\t{name: \"external pinned build\", version: \"2.3.3\"},\n\t{name: \"external wrong version\", version: \"9.0.0\", wantFail: true},\n} | stmt calls, _ := os.ReadFile(log)",
+    "guard": "",
+    "source": "calls, _ := os.ReadFile(log)"
+  },
+  {
+    "rule": "noctx",
+    "path": "release_task_test.go",
+    "message": "os/exec.Command must not be called. use os/exec.CommandContext",
+    "metric": null,
+    "scope": "TestReleaseCheckNativeDependencySelection",
+    "context": "range []struct {\n\tname      string\n\tlocal     bool\n\tstale     bool\n\tpartial   bool\n\tversion   string\n\twantBuild bool\n\twantFail  bool\n}{\n\t{name: \"missing local build\", wantBuild: true},\n\t{name: \"relocated local build\", local: true, stale: true, wantBuild: true},\n\t{name: \"incomplete local build\", local: true, partial: true, wantBuild: true},\n\t{name: \"valid local build\", local: true},\n\t{name: \"external pinned build\", version: \"2.3.3\"},\n\t{name: \"external wrong version\", version: \"9.0.0\", wantFail: true},\n} | stmt cmd := exec.Command(filepath.Join(root, \"taskfile\"), \"release:check\")",
+    "guard": "",
+    "source": "cmd := exec.Command(filepath.Join(root, \"taskfile\"), \"release:check\")"
+  },
+  {
+    "rule": "govet",
+    "path": "finishing/regions_test.go",
+    "message": "shadow: declaration of \"e\" shadows declaration at line <n>",
+    "metric": null,
+    "scope": "TestRegionReplacementAndOverlap",
+    "context": "range []uint32{0, 255, 256, ^uint32(0)} | stmt out, e := f.Render(context.Background(), r, fx.DefaultLimits())",
+    "guard": "b9d35eb1e144f56d0ab80a7078e7dbe2898bb0c6ceff701766ebbff434f83ad5",
+    "source": "out, e := f.Render(context.Background(), r, fx.DefaultLimits())"
+  },
+  {
+    "rule": "unconvert",
+    "path": "quality_candidate_parity_test.go",
+    "message": "unnecessary conversion",
+    "metric": null,
+    "scope": "TestQualityCandidateNativeGuestParity",
+    "context": "range cases | stmt req := fx.Request{Operation: fx.Operation{ID: tc.id, Version: tc.version, Parameters: tc.params}, Frame: fx.Frame{Format: tc.format, Width: 32, Height: 32, Stride: uint32(32 * tc.format.Channels()), Pixels: pixels}, Context: fx.Context{DPI: 300, WidthMM: 2.7, HeightMM: 2.7}}",
+    "guard": "",
+    "source": "req := fx.Request{Operation: fx.Operation{ID: tc.id, Version: tc.version, Parameters: tc.params}, Frame: fx.Frame{Format: tc.format, Width: 32, Height: 32, Stride: uint32(32 * tc.format.Channels()), Pixels: pixels}, Context: fx.Context{DPI: 300, WidthMM: 2.7, HeightMM: 2.7}}"
+  },
+  {
+    "rule": "nestif",
+    "path": "kernels/neighborhood.go",
+    "message": "`if wood` has complex nested blocks (complexity: <value>)",
+    "metric": 7,
+    "scope": "contours",
+    "context": "range h | range w",
+    "guard": "",
+    "source": "wood"
+  },
+  {
+    "rule": "govet",
+    "path": "finishing/regions_test.go",
+    "message": "shadow: declaration of \"e\" shadows declaration at line <n>",
+    "metric": null,
+    "scope": "TestRegionReplacementAndOverlap",
+    "context": "range invalid | stmt out, e := f.Render(context.Background(), request, fx.DefaultLimits())",
+    "guard": "",
+    "source": "out, e := f.Render(context.Background(), request, fx.DefaultLimits())"
+  },
+  {
+    "rule": "govet",
+    "path": "composition/composition_test.go",
+    "message": "shadow: declaration of \"e\" shadows declaration at line <n>",
+    "metric": null,
+    "scope": "TestIncrementalAssemblyMatchesBatch",
+    "context": "range r.Parts | stmt out, e := c.Render(context.Background(), step, fx.DefaultLimits())",
+    "guard": "",
+    "source": "out, e := c.Render(context.Background(), step, fx.DefaultLimits())"
+  },
+  {
+    "rule": "govet",
+    "path": "composition/composition_test.go",
+    "message": "shadow: declaration of \"e\" shadows declaration at line <n>",
+    "metric": null,
+    "scope": "TestEveryCancellationCheckpointAndBudget",
+    "context": "range requests() | for n <= count | stmt got, e := c.Render(&counted{context.Background(), n}, r, fx.DefaultLimits())",
+    "guard": "",
+    "source": "got, e := c.Render(&counted{context.Background(), n}, r, fx.DefaultLimits())"
+  },
+  {
+    "rule": "govet",
+    "path": "finishing/finishing_test.go",
+    "message": "shadow: declaration of \"e\" shadows declaration at line <n>",
+    "metric": null,
+    "scope": "TestBudgetCancellationAndOwnership",
+    "context": "range rs | for n <= 100000-ctx.n | stmt got, e := f.Render(&counted{context.Background(), n}, r, fx.DefaultLimits())",
+    "guard": "",
+    "source": "got, e := f.Render(&counted{context.Background(), n}, r, fx.DefaultLimits())"
+  },
+  {
+    "rule": "govet",
+    "path": "finishing/finishing_test.go",
+    "message": "shadow: declaration of \"e\" shadows declaration at line <n>",
+    "metric": null,
+    "scope": "TestBudgetCancellationAndOwnership",
+    "context": "range rs | if allocations != 0/then | stmt got, e := f.Render(context.Background(), r, l)",
+    "guard": "bbeeda873d3176fceaf9799bdfad162db4458f2e360e218ebd42c2b0bd211280",
+    "source": "got, e := f.Render(context.Background(), r, l)"
+  },
+  {
+    "rule": "govet",
+    "path": "composition/wasm_test.go",
+    "message": "shadow: declaration of \"e\" shadows declaration at line <n>",
+    "metric": null,
+    "scope": "TestWazeroComposition",
+    "context": "range vectors | stmt r, e := m.ExportedFunction(\"process\").Call(ctx)",
+    "guard": "",
+    "source": "r, e := m.ExportedFunction(\"process\").Call(ctx)"
+  },
+  {
+    "rule": "govet",
+    "path": "geometry/wasm_test.go",
+    "message": "shadow: declaration of \"e\" shadows declaration at line <n>",
+    "metric": null,
+    "scope": "TestWazeroGeometry",
+    "context": "range vectors | stmt result, e := m.ExportedFunction(\"process\").Call(ctx)",
+    "guard": "",
+    "source": "result, e := m.ExportedFunction(\"process\").Call(ctx)"
+  },
+  {
+    "rule": "errcheck",
+    "path": "parity_test.go",
+    "message": "Error return value of `abi.Decode` is not checked",
+    "metric": null,
+    "scope": "TestContractsBudgetsAlphaAndPipeline",
+    "context": "range vectors(t) | stmt broken, _, _ = abi.Decode(b, false, l)",
+    "guard": "",
+    "source": "broken, _, _ = abi.Decode(b, false, l)"
+  },
+  {
+    "rule": "errcheck",
+    "path": "preview/wire_test.go",
+    "message": "Error return value of `json.Marshal` is not checked",
+    "metric": null,
+    "scope": "TestWireRejectsMalformedAndStaleOutput",
+    "context": "stmt budget, _ := json.Marshal(out)",
+    "guard": "",
+    "source": "budget, _ := json.Marshal(out)"
+  },
+  {
+    "rule": "errcheck",
+    "path": "composition/wasm_test.go",
+    "message": "Error return value of `compiled.Close` is not checked",
+    "metric": null,
+    "scope": "TestWazeroComposition",
+    "context": "stmt defer compiled.Close(ctx)",
+    "guard": "",
+    "source": "defer compiled.Close(ctx)"
+  },
+  {
+    "rule": "errcheck",
+    "path": "geometry/wasm_test.go",
+    "message": "Error return value of `compiled.Close` is not checked",
+    "metric": null,
+    "scope": "TestWazeroGeometry",
+    "context": "stmt defer compiled.Close(ctx)",
+    "guard": "",
+    "source": "defer compiled.Close(ctx)"
+  },
+  {
+    "rule": "errcheck",
+    "path": "preview/preview_test.go",
+    "message": "Error return value of `compiled.Close` is not checked",
+    "metric": null,
+    "scope": "TestGuestParity",
+    "context": "stmt defer compiled.Close(ctx)",
+    "guard": "",
+    "source": "defer compiled.Close(ctx)"
+  },
+  {
+    "rule": "errcheck",
+    "path": "glyph/engine_go.go",
+    "message": "Error return value of `m.Close` is not checked",
+    "metric": null,
+    "scope": "Render",
+    "context": "stmt defer m.Close(context.Background())",
+    "guard": "",
+    "source": "defer m.Close(context.Background())"
+  },
+  {
+    "rule": "errcheck",
+    "path": "composition/wasm_test.go",
+    "message": "Error return value of `m.Close` is not checked",
+    "metric": null,
+    "scope": "TestWazeroComposition",
+    "context": "stmt defer m.Close(ctx)",
+    "guard": "",
+    "source": "defer m.Close(ctx)"
+  },
+  {
+    "rule": "errcheck",
+    "path": "geometry/wasm_test.go",
+    "message": "Error return value of `m.Close` is not checked",
+    "metric": null,
+    "scope": "TestWazeroGeometry",
+    "context": "stmt defer m.Close(ctx)",
+    "guard": "",
+    "source": "defer m.Close(ctx)"
+  },
+  {
+    "rule": "errcheck",
+    "path": "preview/preview_test.go",
+    "message": "Error return value of `m.Close` is not checked",
+    "metric": null,
+    "scope": "TestGuestParity",
+    "context": "stmt defer m.Close(ctx)",
+    "guard": "",
+    "source": "defer m.Close(ctx)"
+  },
+  {
+    "rule": "errcheck",
+    "path": "preview/unused_test.go",
+    "message": "Error return value of `m.Close` is not checked",
+    "metric": null,
+    "scope": "TestGuestUnusedPlanesAndRecovery",
+    "context": "stmt defer m.Close(ctx)",
+    "guard": "",
+    "source": "defer m.Close(ctx)"
+  },
+  {
+    "rule": "errcheck",
+    "path": "composition/wasm_test.go",
+    "message": "Error return value of `rt.Close` is not checked",
+    "metric": null,
+    "scope": "TestWazeroComposition",
+    "context": "stmt defer rt.Close(ctx)",
+    "guard": "",
+    "source": "defer rt.Close(ctx)"
+  },
+  {
+    "rule": "errcheck",
+    "path": "preview/preview_test.go",
+    "message": "Error return value of `rt.Close` is not checked",
+    "metric": null,
+    "scope": "TestGuestParity",
+    "context": "stmt defer rt.Close(ctx)",
+    "guard": "",
+    "source": "defer rt.Close(ctx)"
+  },
+  {
+    "rule": "errcheck",
+    "path": "preview/unused_test.go",
+    "message": "Error return value of `rt.Close` is not checked",
+    "metric": null,
+    "scope": "TestGuestUnusedPlanesAndRecovery",
+    "context": "stmt defer rt.Close(ctx)",
+    "guard": "",
+    "source": "defer rt.Close(ctx)"
+  },
+  {
+    "rule": "errcheck",
+    "path": "geometry/wasm_test.go",
+    "message": "Error return value of `runtime.Close` is not checked",
+    "metric": null,
+    "scope": "TestWazeroGeometry",
+    "context": "stmt defer runtime.Close(ctx)",
+    "guard": "",
+    "source": "defer runtime.Close(ctx)"
+  },
+  {
+    "rule": "errcheck",
+    "path": "parity_test.go",
+    "message": "Error return value of `abi.Decode` is not checked",
+    "metric": null,
+    "scope": "TestGuestRejectsMalformedWireAndKeepsIsolation",
+    "context": "stmt expected, _, _ := abi.Decode(want, true, fx.DefaultLimits())",
+    "guard": "",
+    "source": "expected, _, _ := abi.Decode(want, true, fx.DefaultLimits())"
+  },
+  {
+    "rule": "govet",
+    "path": "composition/wasm_test.go",
+    "message": "shadow: declaration of \"e\" shadows declaration at line <n>",
+    "metric": null,
+    "scope": "TestWazeroComposition",
+    "context": "stmt m, e := rt.InstantiateModule(ctx, compiled, wazero.NewModuleConfig().WithName(\"\"))",
+    "guard": "",
+    "source": "m, e := rt.InstantiateModule(ctx, compiled, wazero.NewModuleConfig().WithName(\"\"))"
+  },
+  {
+    "rule": "govet",
+    "path": "geometry/wasm_test.go",
+    "message": "shadow: declaration of \"e\" shadows declaration at line <n>",
+    "metric": null,
+    "scope": "TestWazeroGeometry",
+    "context": "stmt m, e := runtime.InstantiateModule(ctx, compiled, wazero.NewModuleConfig().WithName(\"\"))",
+    "guard": "",
+    "source": "m, e := runtime.InstantiateModule(ctx, compiled, wazero.NewModuleConfig().WithName(\"\"))"
+  },
+  {
+    "rule": "errcheck",
+    "path": "composition/pixels.go",
+    "message": "Error return value of `strconv.ParseFloat` is not checked",
+    "metric": null,
+    "scope": "rotationAffine",
+    "context": "stmt n, _ := strconv.ParseFloat(strconv.FormatFloat(v, 'f', 15, 64), 64)",
+    "guard": "",
+    "source": "n, _ := strconv.ParseFloat(strconv.FormatFloat(v, 'f', 15, 64), 64)"
+  },
+  {
+    "rule": "errcheck",
+    "path": "raster/rotate.go",
+    "message": "Error return value of `strconv.ParseFloat` is not checked",
+    "metric": null,
+    "scope": "Rotate",
+    "context": "stmt n, _ := strconv.ParseFloat(strconv.FormatFloat(v, 'f', 15, 64), 64)",
+    "guard": "",
+    "source": "n, _ := strconv.ParseFloat(strconv.FormatFloat(v, 'f', 15, 64), 64)"
+  },
+  {
+    "rule": "errcheck",
+    "path": "kernels/screen.go",
+    "message": "Error return value of `strconv.ParseFloat` is not checked",
+    "metric": null,
+    "scope": "decimal15",
+    "context": "stmt r, _ := strconv.ParseFloat(s, 64)",
+    "guard": "",
+    "source": "r, _ := strconv.ParseFloat(s, 64)"
+  },
+  {
+    "rule": "errcheck",
+    "path": "parity_test.go",
+    "message": "Error return value of `abi.Decode` is not checked",
+    "metric": null,
+    "scope": "TestContractsBudgetsAlphaAndPipeline",
+    "context": "stmt r, _, _ := abi.Decode(b, false, l)",
+    "guard": "",
+    "source": "r, _, _ := abi.Decode(b, false, l)"
+  },
+  {
+    "rule": "errcheck",
+    "path": "parity_test.go",
+    "message": "Error return value of `r.Close` is not checked",
+    "metric": null,
+    "scope": "runner",
+    "context": "stmt r.Close()",
+    "guard": "",
+    "source": "r.Close()"
+  },
+  {
+    "rule": "errcheck",
+    "path": "glyph/glyph.go",
+    "message": "Error return value of `json.Marshal` is not checked",
+    "metric": null,
+    "scope": "Process",
+    "context": "stmt raw, _ := json.Marshal(out)",
+    "guard": "",
+    "source": "raw, _ := json.Marshal(out)"
+  },
+  {
+    "rule": "errcheck",
+    "path": "parity_test.go",
+    "message": "Error return value of `abi.Decode` is not checked",
+    "metric": null,
+    "scope": "TestGuestRejectsMalformedWireAndKeepsIsolation",
+    "context": "stmt request, _, _ := abi.Decode(original, false, fx.DefaultLimits())",
+    "guard": "",
+    "source": "request, _, _ := abi.Decode(original, false, fx.DefaultLimits())"
+  },
+  {
+    "rule": "errorlint",
+    "path": "glyph/engine_go.go",
+    "message": "non-wrapping format verb for fmt.Errorf. Use `%w` to format errors",
+    "metric": null,
+    "scope": "Render",
+    "context": "stmt return Result{}, fmt.Errorf(\"%w: glyph reactor: %v\", fx.ErrInvalid, e)",
+    "guard": "",
+    "source": "return Result{}, fmt.Errorf(\"%w: glyph reactor: %v\", fx.ErrInvalid, e)"
+  },
+  {
+    "rule": "tagliatelle",
+    "path": "preview/artifact/artifact.go",
+    "message": "json(snake): got 'effectSHA256' want 'effect_sha256'",
+    "metric": null,
+    "scope": "Compatible",
+    "context": "stmt var m struct {\n\tEffectSHA  string `json:\"effectSHA256\"`\n\tPreviewSHA string `json:\"previewSHA256\"`\n}",
+    "guard": "",
+    "source": "var m struct {\n\tEffectSHA  string `json:\"effectSHA256\"`\n\tPreviewSHA string `json:\"previewSHA256\"`\n}"
+  },
+  {
+    "rule": "tagliatelle",
+    "path": "preview/artifact/artifact.go",
+    "message": "json(snake): got 'previewSHA256' want 'preview_sha256'",
+    "metric": null,
+    "scope": "Compatible",
+    "context": "stmt var m struct {\n\tEffectSHA  string `json:\"effectSHA256\"`\n\tPreviewSHA string `json:\"previewSHA256\"`\n}",
+    "guard": "",
+    "source": "var m struct {\n\tEffectSHA  string `json:\"effectSHA256\"`\n\tPreviewSHA string `json:\"previewSHA256\"`\n}"
+  }
+]

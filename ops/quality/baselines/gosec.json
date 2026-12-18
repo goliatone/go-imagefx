@@ -1,0 +1,1472 @@
+[
+  {
+    "rule": "G115",
+    "path": "finishing/finishing.go",
+    "message": "integer overflow conversion int -> uint32",
+    "metric": null,
+    "scope": "PlanRequest",
+    "context": "case \"dose\",\"color\" | stmt p.Detail = shape(uint32(r.Box[2]-r.Box[0]), uint32(r.Box[3]-r.Box[1]), fx.RGBA8) | preceding b889c7bea70a86d2fe9148262b8f0361755ed36d6e6397b37b86c9f1a23346a2",
+    "guard": "",
+    "source": "uint32(r.Box[2] - r.Box[0])"
+  },
+  {
+    "rule": "G115",
+    "path": "finishing/finishing.go",
+    "message": "integer overflow conversion int -> uint32",
+    "metric": null,
+    "scope": "PlanRequest",
+    "context": "case \"dose\",\"color\" | stmt p.Detail = shape(uint32(r.Box[2]-r.Box[0]), uint32(r.Box[3]-r.Box[1]), fx.RGBA8) | preceding b889c7bea70a86d2fe9148262b8f0361755ed36d6e6397b37b86c9f1a23346a2",
+    "guard": "",
+    "source": "uint32(r.Box[3] - r.Box[1])"
+  },
+  {
+    "rule": "G115",
+    "path": "kernels/catalog.go",
+    "message": "integer overflow conversion int -> byte",
+    "metric": null,
+    "scope": "applyCatalog",
+    "context": "case fx.Curves | range 4 | for x < xs[j+1] | stmt lut[x] = byte(ys[j] + (2*(x-xs[j])*(ys[j+1]-ys[j])+d)/(2*d)) | preceding d47f6554f5d98688300366e200b1465560a7a9e9b7884c3117b851a54e3d47bf",
+    "guard": "",
+    "source": "byte(ys[j] + (2*(x-xs[j])*(ys[j+1]-ys[j])+d)/(2*d))"
+  },
+  {
+    "rule": "G115",
+    "path": "kernels/catalog.go",
+    "message": "integer overflow conversion int -> byte",
+    "metric": null,
+    "scope": "applyCatalog",
+    "context": "case fx.Levels | range lut | stmt lut[i] = byte(half(255 * math.Pow(math.Min(1, math.Max(0, (float64(i)-v[0])/(v[2]-v[0]))), v[1]))) | preceding 7ba81f80e8b2752e078d529e9359620612dc098e4a8cabf6a504d8eb76d69a7d",
+    "guard": "",
+    "source": "byte(half(255 * math.Pow(math.Min(1, math.Max(0, (float64(i)-v[0])/(v[2]-v[0]))), v[1])))"
+  },
+  {
+    "rule": "G115",
+    "path": "kernels/catalog.go",
+    "message": "integer overflow conversion uint64 -> byte",
+    "metric": null,
+    "scope": "applyCatalog",
+    "context": "case fx.Solarize | range lut | stmt lut[i] = byte(new(big.Int).Quo(q.Num(), q.Denom()).Uint64()) | preceding c44c7db931ed783e425151cc6d4e0adf2bf410766969c6ff30b038160a04ca30",
+    "guard": "",
+    "source": "byte(new(big.Int).Quo(q.Num(), q.Denom()).Uint64())"
+  },
+  {
+    "rule": "G115",
+    "path": "wasm/cmd/prepare/main.go",
+    "message": "integer overflow conversion uint64 -> int",
+    "metric": null,
+    "scope": "main",
+    "context": "for at < len(b) | if id == 7/then | range count | stmt n := int(read(b, &p)) | preceding cc7bb74f790262bcc7b0d26533c3bf689e81b125f398931926e7c6e9d79c1ef8",
+    "guard": "",
+    "source": "int(read(b, &p))"
+  },
+  {
+    "rule": "G115",
+    "path": "wasm/cmd/prepare/main.go",
+    "message": "integer overflow conversion uint64 -> int",
+    "metric": null,
+    "scope": "main",
+    "context": "for at < len(b) | stmt size := int(read(b, &at)) | preceding bfca416bcc6254cbe27cd17ae3c45b780794f5d23d1430599822f9ca46b9c2ea",
+    "guard": "",
+    "source": "int(read(b, &at))"
+  },
+  {
+    "rule": "G115",
+    "path": "kernels/catalog.go",
+    "message": "integer overflow conversion int64 -> uint64",
+    "metric": null,
+    "scope": "highlightRank",
+    "context": "for cy <= gy+1 | for cx <= gx+1 | stmt radial := uint64(15 * distance / (diameter * diameter)) | preceding 9dea96a18ea28abe9f400198a4328c4232eb12154c52cdc8f0ebff73d245a26e",
+    "guard": "",
+    "source": "uint64(15 * distance / (diameter * diameter))"
+  },
+  {
+    "rule": "G115",
+    "path": "kernels/catalog.go",
+    "message": "integer overflow conversion int64 -> uint64",
+    "metric": null,
+    "scope": "highlightCovered",
+    "context": "for cy <= gy+1 | for cx <= gx+1 | stmt radial := uint64(15 * distance / (diameter * diameter)) | preceding d93e5a7eb0a54d4c8f3a9bbd8a2ac32bcd5eadd24ae5ffbef5efc849874ecfb0",
+    "guard": "",
+    "source": "uint64(15 * distance / (diameter * diameter))"
+  },
+  {
+    "rule": "G115",
+    "path": "codec/codec.go",
+    "message": "integer overflow conversion int -> uint64",
+    "metric": null,
+    "scope": "pngMetadata",
+    "context": "for off+12 <= len(b) | if n > uint64(len(b)-off-12)/then | stmt if n > uint64(len(b)-off-12) {\n\treturn nil, nil, ErrDecode\n} | preceding 228e761df336dd58158186786a33f694d8f39caa7d9edef793ebe42b88576db1",
+    "guard": "",
+    "source": "uint64(len(b) - off - 12)"
+  },
+  {
+    "rule": "G115",
+    "path": "codec/codec.go",
+    "message": "integer overflow conversion uint64 -> int",
+    "metric": null,
+    "scope": "pngMetadata",
+    "context": "for off+12 <= len(b) | stmt off += int(n) + 12 | preceding 011e9ddc02619ea55cdb12be72f00b5f132c434d9af8ef2a90aac519970458f9",
+    "guard": "",
+    "source": "int(n)"
+  },
+  {
+    "rule": "G115",
+    "path": "codec/codec.go",
+    "message": "integer overflow conversion uint64 -> int",
+    "metric": null,
+    "scope": "pngMetadata",
+    "context": "for off+12 <= len(b) | stmt p := b[off+8 : off+8+int(n)] | preceding 93aba13567629e60f256d80ccfc03c6421c3197323843d22b1b43e5e46b49a92",
+    "guard": "",
+    "source": "int(n)"
+  },
+  {
+    "rule": "G115",
+    "path": "codec/codec.go",
+    "message": "integer overflow conversion int -> uint64",
+    "metric": null,
+    "scope": "webpMetadata",
+    "context": "for off+8 <= len(b) | if n > uint64(len(b)-off-8)/then | stmt if n > uint64(len(b)-off-8) {\n\tbreak\n} | preceding 82db65288a67b82e09f9f62750e290dbfee1b3c92cbcb068256841031ba01abc",
+    "guard": "",
+    "source": "uint64(len(b) - off - 8)"
+  },
+  {
+    "rule": "G115",
+    "path": "codec/codec.go",
+    "message": "integer overflow conversion uint64 -> int",
+    "metric": null,
+    "scope": "webpMetadata",
+    "context": "for off+8 <= len(b) | stmt off += 8 + int(n) + (int(n) & 1) | preceding 462539009e6f8e95941f4fa5dc381307030817468a7fd55792c4c69dc83f8119",
+    "guard": "",
+    "source": "int(n)"
+  },
+  {
+    "rule": "G115",
+    "path": "codec/codec.go",
+    "message": "integer overflow conversion uint64 -> int",
+    "metric": null,
+    "scope": "webpMetadata",
+    "context": "for off+8 <= len(b) | stmt off += 8 + int(n) + (int(n) & 1) | preceding 462539009e6f8e95941f4fa5dc381307030817468a7fd55792c4c69dc83f8119",
+    "guard": "",
+    "source": "int(n)"
+  },
+  {
+    "rule": "G115",
+    "path": "codec/codec.go",
+    "message": "integer overflow conversion uint64 -> int",
+    "metric": null,
+    "scope": "webpMetadata",
+    "context": "for off+8 <= len(b) | stmt p := b[off+8 : off+8+int(n)] | preceding 05174ec2f9a366322644dc5f041fb4160318defc9827a3a58a4aa3fd7ad0d24b",
+    "guard": "",
+    "source": "int(n)"
+  },
+  {
+    "rule": "G115",
+    "path": "glyph/cmd/stripname/main.go",
+    "message": "integer overflow conversion int -> uint64",
+    "metric": null,
+    "scope": "stripName",
+    "context": "for offset < len(src) | if id == 0/then | if n <= 0 || length > uint64(end-offset-n)/then | stmt if n <= 0 || length > uint64(end-offset-n) {\n\treturn nil, fmt.Errorf(\"invalid custom section name\")\n} | preceding f18b87f6df12d32138fd9087229bfc6888267e67627f5a1727d69f00af56ef96",
+    "guard": "",
+    "source": "uint64(end - offset - n)"
+  },
+  {
+    "rule": "G115",
+    "path": "glyph/cmd/stripname/main.go",
+    "message": "integer overflow conversion uint64 -> int",
+    "metric": null,
+    "scope": "stripName",
+    "context": "for offset < len(src) | if id == 0/then | stmt name := src[offset+n : offset+n+int(length)] | preceding 85a04c2f8e17cc69cd5b6e57d3808195184afcc1e2b039e3b55705680aef0f7d",
+    "guard": "",
+    "source": "int(length)"
+  },
+  {
+    "rule": "G115",
+    "path": "glyph/cmd/stripname/main.go",
+    "message": "integer overflow conversion int -> uint64",
+    "metric": null,
+    "scope": "stripName",
+    "context": "for offset < len(src) | if size > uint64(len(src)-offset)/then | stmt if size > uint64(len(src)-offset) {\n\treturn nil, fmt.Errorf(\"truncated section\")\n} | preceding ccf51237508e427f72470f3207f61971508829d44fa940748b24ae2f4bbf7681",
+    "guard": "",
+    "source": "uint64(len(src) - offset)"
+  },
+  {
+    "rule": "G115",
+    "path": "glyph/cmd/stripname/main.go",
+    "message": "integer overflow conversion uint64 -> int",
+    "metric": null,
+    "scope": "stripName",
+    "context": "for offset < len(src) | stmt end := offset + int(size) | preceding 491bc91a26bd7b9909d963d5ad97b789d34fd8e5afed874b587dda21c96a3229",
+    "guard": "",
+    "source": "int(size)"
+  },
+  {
+    "rule": "G115",
+    "path": "composition/pixels.go",
+    "message": "integer overflow conversion uint32 -> byte",
+    "metric": null,
+    "scope": "*work.multiply",
+    "context": "for y < a.Height | for x < a.Width | stmt out.Pixels[y*out.Stride+x] = byte(uint32(a.Pixels[y*a.Stride+x]) * uint32(b.Pixels[y*b.Stride+x]) / 255) | preceding 3688c0fe3cc288e1cab9a680bb760b10ebc21d59cd6628f6f270d13402a2132a",
+    "guard": "",
+    "source": "byte(uint32(a.Pixels[y*a.Stride+x]) * uint32(b.Pixels[y*b.Stride+x]) / 255)"
+  },
+  {
+    "rule": "G115",
+    "path": "composition/pixels.go",
+    "message": "integer overflow conversion uint32 -> byte",
+    "metric": null,
+    "scope": "*work.gray",
+    "context": "for y < b.Height | for x < b.Width | stmt v := byte((19595*uint32(p[0]) + 38470*uint32(p[1]) + 7471*uint32(p[2]) + 32768) >> 16) | preceding 5700e1a23a64e16a491a7eb388d300150981854ec1b58f67e13bccdf4d297ded",
+    "guard": "",
+    "source": "byte((19595*uint32(p[0]) + 38470*uint32(p[1]) + 7471*uint32(p[2]) + 32768) >> 16)"
+  },
+  {
+    "rule": "G115",
+    "path": "raster/composite.go",
+    "message": "integer overflow conversion uint32 -> byte",
+    "metric": null,
+    "scope": "AlphaComposite",
+    "context": "for y < dst.Height | for x < dst.Width | range 3 | stmt out.Pixels[i+c] = byte(div255(v+(128<<7)) >> 7) | preceding d85fb24f7df46faf4abee0fb482b02f9c30dffcfcc83a20468cfcd57ae1ce9fa",
+    "guard": "",
+    "source": "byte(div255(v+(128<<7)) >> 7)"
+  },
+  {
+    "rule": "G115",
+    "path": "composition/pixels.go",
+    "message": "integer overflow conversion uint32 -> byte",
+    "metric": null,
+    "scope": "*work.alpha",
+    "context": "for y < dst.Height | for x < dst.Width | range 3 | stmt p[c] = byte(div255(v+(128<<7)) >> 7) | preceding f1bf8851b25b35848b4a55eeb0b68b417a22d6b3af3d2bb9a29ac59637636716",
+    "guard": "",
+    "source": "byte(div255(v+(128<<7)) >> 7)"
+  },
+  {
+    "rule": "G115",
+    "path": "raster/composite.go",
+    "message": "integer overflow conversion uint32 -> byte",
+    "metric": null,
+    "scope": "AlphaComposite",
+    "context": "for y < dst.Height | for x < dst.Width | stmt out.Pixels[i+3] = byte(div255(outa + 128)) | preceding 44c4c7bbba0b893b7cb9fdf73f7a1f48fe5b67428b27aa064f96b5105e95254b",
+    "guard": "",
+    "source": "byte(div255(outa + 128))"
+  },
+  {
+    "rule": "G115",
+    "path": "composition/pixels.go",
+    "message": "integer overflow conversion uint32 -> byte",
+    "metric": null,
+    "scope": "*work.alpha",
+    "context": "for y < dst.Height | for x < dst.Width | stmt p[3] = byte(div255(alpha + 128)) | preceding ab2dbb74f20bd3ea9b2119ffe65577f86975dde68cdcd18229db91b0fc1a296c",
+    "guard": "",
+    "source": "byte(div255(alpha + 128))"
+  },
+  {
+    "rule": "G115",
+    "path": "kernels/catalog.go",
+    "message": "integer overflow conversion int -> byte",
+    "metric": null,
+    "scope": "applyCatalog",
+    "context": "for y < f.Height | for x < f.Width | case fx.Grain,fx.Distress | if r.Operation.ID == fx.Grain/else | if noise(cx, cy, uint32(v[1]), 4)*100 < uint64(v[0])*(1<<32)/then | range 3 | stmt b[k] = byte((int(b[k])*(100-int(v[3])) + target*int(v[3]) + 50) / 100) | preceding bd63c4bc0990747341302b12813b8e539d4024424efee5dde40c843abe61fc9b",
+    "guard": "",
+    "source": "byte((int(b[k])*(100-int(v[3])) + target*int(v[3]) + 50) / 100)"
+  },
+  {
+    "rule": "G115",
+    "path": "kernels/catalog.go",
+    "message": "integer overflow conversion int -> byte",
+    "metric": null,
+    "scope": "applyCatalog",
+    "context": "for y < f.Height | for x < f.Width | case fx.Grain,fx.Distress | if r.Operation.ID == fx.Grain/then | range 3 | stmt b[k] = byte(clamp(int(b[k])+int(delta), 0, 255)) | preceding a4ed2a7e3c5041555ad1ea71e55922ed4c0f22be60722b1aa83a51bb67444c66",
+    "guard": "",
+    "source": "byte(clamp(int(b[k])+int(delta), 0, 255))"
+  },
+  {
+    "rule": "G115",
+    "path": "kernels/catalog.go",
+    "message": "integer overflow conversion int -> byte",
+    "metric": null,
+    "scope": "applyCatalog",
+    "context": "for y < f.Height | for x < f.Width | case fx.Palette | stmt b[0], b[1], b[2] = byte(color>>16), byte(color>>8), byte(color) | preceding 9ca8c1a3621b509ca99b0d56a96b3dfaab23dc91b4ce43cb0c0baa8980c928f0",
+    "guard": "",
+    "source": "byte(color >> 16)"
+  },
+  {
+    "rule": "G115",
+    "path": "kernels/catalog.go",
+    "message": "integer overflow conversion int -> byte",
+    "metric": null,
+    "scope": "applyCatalog",
+    "context": "for y < f.Height | for x < f.Width | case fx.Palette | stmt b[0], b[1], b[2] = byte(color>>16), byte(color>>8), byte(color) | preceding 9ca8c1a3621b509ca99b0d56a96b3dfaab23dc91b4ce43cb0c0baa8980c928f0",
+    "guard": "",
+    "source": "byte(color >> 8)"
+  },
+  {
+    "rule": "G115",
+    "path": "kernels/catalog.go",
+    "message": "integer overflow conversion int -> byte",
+    "metric": null,
+    "scope": "applyCatalog",
+    "context": "for y < f.Height | for x < f.Width | case fx.Palette | stmt b[0], b[1], b[2] = byte(color>>16), byte(color>>8), byte(color) | preceding 9ca8c1a3621b509ca99b0d56a96b3dfaab23dc91b4ce43cb0c0baa8980c928f0",
+    "guard": "",
+    "source": "byte(color)"
+  },
+  {
+    "rule": "G115",
+    "path": "kernels/catalog.go",
+    "message": "integer overflow conversion uint64 -> uint32",
+    "metric": null,
+    "scope": "applyCatalog",
+    "context": "for y < f.Height | for x < f.Width | case fx.Stipple | if r.Operation.Version >= 2/then | if b[0] > 192/then | if r.Operation.Version == 2/else | if r.Operation.Version >= 5/then | if !clear && len(stippleNoiseA) != 0 && x/512 < f.Width/512 && b[0] < 255 && v[0] != 0/then | if stippleNoiseY != yy || stippleNoiseChunk != chunk/then | if stippleNoiseY == yy-1 && stippleNoiseChunk == chunk/else | range stippleNoiseA | stmt stippleNoiseA[i] = uint32(noise(int64(i)+base, yy-1, seed, 5)) | preceding caf022c21e5cf2ed6d4c8e1f59f970bb5aa6410b67bfefc5ba330d76ee85e56e",
+    "guard": "",
+    "source": "uint32(noise(int64(i)+base, yy-1, seed, 5))"
+  },
+  {
+    "rule": "G115",
+    "path": "kernels/catalog.go",
+    "message": "integer overflow conversion uint64 -> uint32",
+    "metric": null,
+    "scope": "applyCatalog",
+    "context": "for y < f.Height | for x < f.Width | case fx.Stipple | if r.Operation.Version >= 2/then | if b[0] > 192/then | if r.Operation.Version == 2/else | if r.Operation.Version >= 5/then | if !clear && len(stippleNoiseA) != 0 && x/512 < f.Width/512 && b[0] < 255 && v[0] != 0/then | if stippleNoiseY != yy || stippleNoiseChunk != chunk/then | range stippleNoiseB | stmt stippleNoiseB[i] = uint32(noise(int64(i)+base, yy, seed, 5)) | preceding 78443fa57c00fe26ab6e1bac63968cfbf6bf7796f85d1cf7231b22e60f663600",
+    "guard": "",
+    "source": "uint32(noise(int64(i)+base, yy, seed, 5))"
+  },
+  {
+    "rule": "G115",
+    "path": "kernels/catalog.go",
+    "message": "integer overflow conversion uint64 -> int64",
+    "metric": null,
+    "scope": "applyCatalog",
+    "context": "for y < f.Height | for x < f.Width | case fx.Stipple | if r.Operation.Version >= 2/then | stmt ox := int64(noise(cx, cy, seed, 1) % uint64(pitch-diameter+1)) | preceding 54fe2453356f48a75a5626abb20f81ac4985fdf86770efba72c718ba5ae55b89",
+    "guard": "",
+    "source": "int64(noise(cx, cy, seed, 1) % uint64(pitch-diameter+1))"
+  },
+  {
+    "rule": "G115",
+    "path": "kernels/catalog.go",
+    "message": "integer overflow conversion uint64 -> int64",
+    "metric": null,
+    "scope": "applyCatalog",
+    "context": "for y < f.Height | for x < f.Width | case fx.Stipple | if r.Operation.Version >= 2/then | stmt oy := int64(noise(cx, cy, seed, 2) % uint64(pitch-diameter+1)) | preceding 4f938e774f076cf6ab26ad29d6c58d34748b1f285f5248aec8ae5b84d1dfff0f",
+    "guard": "",
+    "source": "int64(noise(cx, cy, seed, 2) % uint64(pitch-diameter+1))"
+  },
+  {
+    "rule": "G115",
+    "path": "kernels/catalog.go",
+    "message": "integer overflow conversion uint64 -> int64",
+    "metric": null,
+    "scope": "applyCatalog",
+    "context": "for y < f.Height | for x < f.Width | case fx.Stipple | stmt dx0, dy0 := int64(noise(cx, cy, seed, 1)%uint64(pitch-diameter+1)), int64(noise(cx, cy, seed, 2)%uint64(pitch-diameter+1)) | preceding f4f0d4e4284e5ce9af172f9ef09379299fd29d1c21ef817705e1a026e01de73b",
+    "guard": "",
+    "source": "int64(noise(cx, cy, seed, 1) % uint64(pitch-diameter+1))"
+  },
+  {
+    "rule": "G115",
+    "path": "kernels/catalog.go",
+    "message": "integer overflow conversion uint64 -> int64",
+    "metric": null,
+    "scope": "applyCatalog",
+    "context": "for y < f.Height | for x < f.Width | case fx.Stipple | stmt dx0, dy0 := int64(noise(cx, cy, seed, 1)%uint64(pitch-diameter+1)), int64(noise(cx, cy, seed, 2)%uint64(pitch-diameter+1)) | preceding f4f0d4e4284e5ce9af172f9ef09379299fd29d1c21ef817705e1a026e01de73b",
+    "guard": "",
+    "source": "int64(noise(cx, cy, seed, 2) % uint64(pitch-diameter+1))"
+  },
+  {
+    "rule": "G115",
+    "path": "kernels/screen.go",
+    "message": "integer overflow conversion int -> uint32",
+    "metric": null,
+    "scope": "screen",
+    "context": "for y < g.h | for x < g.w | stmt mean := int((uint32(sum+n/2) * uint32(float32(1<<24)/float32(n))) >> 24) | preceding e3a32cb1256d8c75bd377778bb636f43f6b7bf24c837dbf375e826d751c146a1",
+    "guard": "",
+    "source": "uint32(sum + n/2)"
+  },
+  {
+    "rule": "G115",
+    "path": "stripes.go",
+    "message": "integer overflow conversion uint64 -> uint32",
+    "metric": null,
+    "scope": "Striped.Execute",
+    "context": "for y < r.Frame.Height | stmt n := uint32(min(rows, uint64(r.Frame.Height-y))) | preceding 1a6537c463d83cc8c6444639ad7d319ce66b31b90cd89c136de5409f3dbfb9e3",
+    "guard": "",
+    "source": "uint32(min(rows, uint64(r.Frame.Height-y)))"
+  },
+  {
+    "rule": "G602",
+    "path": "composition/draw.go",
+    "message": "slice index out of range",
+    "metric": null,
+    "scope": "*work.polygon",
+    "context": "for y <= ymax | for i < n | if y == e.ymax && y < ymax/then | stmt xx[j] = xx[j-1] | preceding eab0f871a02afedf460ff854ff73a47e4f3810c76b50ba86c7e0accf43264d65",
+    "guard": "",
+    "source": "xx[j] = xx[j-1]"
+  },
+  {
+    "rule": "G115",
+    "path": "codec/codec.go",
+    "message": "integer overflow conversion int -> int32",
+    "metric": null,
+    "scope": "Decoder.Decode",
+    "context": "if C.raster_color((*C.uchar)(unsafe.Pointer(&b.Pixels[0])), C.int(b.Width), C.int(b.Height), C.int(space), p, C.size_t(len(profile))) == 0/then | stmt if C.raster_color((*C.uchar)(unsafe.Pointer(&b.Pixels[0])), C.int(b.Width), C.int(b.Height), C.int(space), p, C.size_t(len(profile))) == 0 {\n\treturn Image{}, ErrProfile\n} | preceding 06a6205084f48ac12f737df5bc2c467a83ebacae5f2652d123c4abb062096762",
+    "guard": "",
+    "source": "C.int(b.Height)"
+  },
+  {
+    "rule": "G115",
+    "path": "codec/codec.go",
+    "message": "integer overflow conversion int -> int32",
+    "metric": null,
+    "scope": "Decoder.Decode",
+    "context": "if C.raster_color((*C.uchar)(unsafe.Pointer(&b.Pixels[0])), C.int(b.Width), C.int(b.Height), C.int(space), p, C.size_t(len(profile))) == 0/then | stmt if C.raster_color((*C.uchar)(unsafe.Pointer(&b.Pixels[0])), C.int(b.Width), C.int(b.Height), C.int(space), p, C.size_t(len(profile))) == 0 {\n\treturn Image{}, ErrProfile\n} | preceding 06a6205084f48ac12f737df5bc2c467a83ebacae5f2652d123c4abb062096762",
+    "guard": "",
+    "source": "C.int(b.Width)"
+  },
+  {
+    "rule": "G115",
+    "path": "codec/codec.go",
+    "message": "integer overflow conversion uint64 -> int32",
+    "metric": null,
+    "scope": "Decoder.Decode",
+    "context": "if bytes.HasPrefix(encoded, []byte(\"\\x89PNG\\r\\n\\x1a\\n\"))/else | if r.profile_len > 0/then | stmt profile = C.GoBytes(unsafe.Pointer(r.profile), C.int(r.profile_len)) | preceding b4520e1f754f6446c8fb6088aeaf2577bb8b464661df613e8559b44936574166",
+    "guard": "",
+    "source": "C.int(r.profile_len)"
+  },
+  {
+    "rule": "G306",
+    "path": "preview/cmd/metadata/main.go",
+    "message": "Expect WriteFile permissions to be 0600 or less",
+    "metric": null,
+    "scope": "main",
+    "context": "if e != nil/then | stmt e = os.WriteFile(\"preview/artifact/compatibility.json\", append(b, '\\n'), 0644) | preceding 7e3587dd44990d03ad6f1a80eaaf96b4eeaf0eb9178bc5980ed51b1bd379b6ae",
+    "guard": "",
+    "source": "os.WriteFile(\"preview/artifact/compatibility.json\", append(b, '\\n'), 0644)"
+  },
+  {
+    "rule": "G306",
+    "path": "wasm/cmd/prepare/main.go",
+    "message": "Expect WriteFile permissions to be 0600 or less",
+    "metric": null,
+    "scope": "main",
+    "context": "if e != nil/then | stmt e = os.WriteFile(os.Args[2], out, 0644) | preceding 5fd06a6aad4a7df420828fae24e9e085768f3141ca906291966868f5732a6099",
+    "guard": "",
+    "source": "os.WriteFile(os.Args[2], out, 0644)"
+  },
+  {
+    "rule": "G703",
+    "path": "wasm/cmd/prepare/main.go",
+    "message": "Path traversal via taint analysis: os.WriteFile",
+    "metric": null,
+    "scope": "main",
+    "context": "if e != nil/then | stmt e = os.WriteFile(os.Args[2], out, 0644) | preceding 5fd06a6aad4a7df420828fae24e9e085768f3141ca906291966868f5732a6099",
+    "guard": "",
+    "source": "os.WriteFile(os.Args[2], out, 0644)"
+  },
+  {
+    "rule": "G306",
+    "path": "wasm/cmd/prepare/main.go",
+    "message": "Expect WriteFile permissions to be 0600 or less",
+    "metric": null,
+    "scope": "main",
+    "context": "if err != nil/then | stmt err = os.WriteFile(filepath.Join(filepath.Dir(os.Args[2]), \"artifact.json\"), append(raw, '\\n'), 0644) | preceding a3a14383ba951fa0e089f7cc530623f7ebf92f0c9602c8c74a22296aa5b23a16",
+    "guard": "",
+    "source": "os.WriteFile(filepath.Join(filepath.Dir(os.Args[2]), \"artifact.json\"), append(raw, '\\n'), 0644)"
+  },
+  {
+    "rule": "G703",
+    "path": "wasm/cmd/prepare/main.go",
+    "message": "Path traversal via taint analysis: os.WriteFile",
+    "metric": null,
+    "scope": "main",
+    "context": "if err != nil/then | stmt err = os.WriteFile(filepath.Join(filepath.Dir(os.Args[2]), \"artifact.json\"), append(raw, '\\n'), 0644) | preceding a3a14383ba951fa0e089f7cc530623f7ebf92f0c9602c8c74a22296aa5b23a16",
+    "guard": "",
+    "source": "os.WriteFile(filepath.Join(filepath.Dir(os.Args[2]), \"artifact.json\"), append(raw, '\\n'), 0644)"
+  },
+  {
+    "rule": "G306",
+    "path": "wasm/cmd/prepare/main.go",
+    "message": "Expect WriteFile permissions to be 0600 or less",
+    "metric": null,
+    "scope": "main",
+    "context": "if err != nil/then | stmt err = os.WriteFile(sdk, append(append([]byte(\"// Generated from Go descriptors by wasm/cmd/prepare; do not hand-edit.\\nexport const operations = \"), ops...), ';', '\\n'), 0644) | preceding 4e3876acf61d77818050db83ae69eb22f194c51b8cc7cede192eaaaa27ed7646",
+    "guard": "",
+    "source": "os.WriteFile(sdk, append(append([]byte(\"// Generated from Go descriptors by wasm/cmd/prepare; do not hand-edit.\\nexport const operations = \"), ops...), ';', '\\n'), 0644)"
+  },
+  {
+    "rule": "G703",
+    "path": "wasm/cmd/prepare/main.go",
+    "message": "Path traversal via taint analysis: os.WriteFile",
+    "metric": null,
+    "scope": "main",
+    "context": "if err != nil/then | stmt err = os.WriteFile(sdk, append(append([]byte(\"// Generated from Go descriptors by wasm/cmd/prepare; do not hand-edit.\\nexport const operations = \"), ops...), ';', '\\n'), 0644) | preceding 4e3876acf61d77818050db83ae69eb22f194c51b8cc7cede192eaaaa27ed7646",
+    "guard": "",
+    "source": "os.WriteFile(sdk, append(append([]byte(\"// Generated from Go descriptors by wasm/cmd/prepare; do not hand-edit.\\nexport const operations = \"), ops...), ';', '\\n'), 0644)"
+  },
+  {
+    "rule": "G115",
+    "path": "wasm/abi/codec.go",
+    "message": "integer overflow conversion int64 -> uint64",
+    "metric": null,
+    "scope": "Encode",
+    "context": "if header == 128/then | stmt binary.LittleEndian.PutUint64(b[112:], uint64(c.OriginX)) | preceding 6eb76f5594601c6caf9ab58299a3eded21178ea48b93bc775e6cf0a260153092",
+    "guard": "",
+    "source": "uint64(c.OriginX)"
+  },
+  {
+    "rule": "G115",
+    "path": "wasm/abi/codec.go",
+    "message": "integer overflow conversion int64 -> uint64",
+    "metric": null,
+    "scope": "Encode",
+    "context": "if header == 128/then | stmt binary.LittleEndian.PutUint64(b[120:], uint64(c.OriginY)) | preceding dfe7ec7cd70bce6f53e6caa736818b360ce0a696cd9440972856d2f4e37b3b4a",
+    "guard": "",
+    "source": "uint64(c.OriginY)"
+  },
+  {
+    "rule": "G115",
+    "path": "wasm/abi/codec.go",
+    "message": "integer overflow conversion uint64 -> int64",
+    "metric": null,
+    "scope": "Decode",
+    "context": "if header == 128/then | stmt r.Context.OriginX = int64(binary.LittleEndian.Uint64(b[112:])) | preceding 40199a03a99ab916015937c87f984c0e197cbec2e19d86de1395e0ac59ec172c",
+    "guard": "",
+    "source": "int64(binary.LittleEndian.Uint64(b[112:]))"
+  },
+  {
+    "rule": "G115",
+    "path": "wasm/abi/codec.go",
+    "message": "integer overflow conversion uint64 -> int64",
+    "metric": null,
+    "scope": "Decode",
+    "context": "if header == 128/then | stmt r.Context.OriginY = int64(binary.LittleEndian.Uint64(b[120:])) | preceding c276fa7d06a079f233b5ec18c5396c245bf2e36b7a4fca6a55040b9b3d0afb36",
+    "guard": "",
+    "source": "int64(binary.LittleEndian.Uint64(b[120:]))"
+  },
+  {
+    "rule": "G115",
+    "path": "glyph/engine_go.go",
+    "message": "integer overflow conversion uint64 -> uint32",
+    "metric": null,
+    "scope": "Render",
+    "context": "if len(out) != 1 || uint32(out[0]) > 96<<20/then | stmt if len(out) != 1 || uint32(out[0]) > 96<<20 {\n\treturn Result{}, fx.ErrBudget\n} | preceding 5f6c16b0cabecc3dede63002fb28ef6576063a42f4b107288881f45a7fd03f62",
+    "guard": "",
+    "source": "uint32(out[0])"
+  },
+  {
+    "rule": "G115",
+    "path": "glyph/engine_go.go",
+    "message": "integer overflow conversion uint64 -> uint32",
+    "metric": null,
+    "scope": "Render",
+    "context": "if len(ptr) != 1 || ptr[0] == 0 || !m.Memory().Write(uint32(ptr[0]), input)/then | stmt if len(ptr) != 1 || ptr[0] == 0 || !m.Memory().Write(uint32(ptr[0]), input) {\n\treturn Result{}, fx.ErrBudget\n} | preceding c3f1c8c94a2d75797cd8fc45f69448e03ca13f846ef1a7b95bb4d898c80d4083",
+    "guard": "",
+    "source": "uint32(ptr[0])"
+  },
+  {
+    "rule": "G115",
+    "path": "codec/codec.go",
+    "message": "integer overflow conversion int -> uint64",
+    "metric": null,
+    "scope": "exifOrientation",
+    "context": "if off > uint64(len(b)-2)/then | stmt if off > uint64(len(b)-2) {\n\treturn 1\n} | preceding d3d472af613165cdc534eed5e9884bc764dd177b5367dd9f7041c8775ad99948",
+    "guard": "",
+    "source": "uint64(len(b) - 2)"
+  },
+  {
+    "rule": "G115",
+    "path": "finishing/presentation.go",
+    "message": "integer overflow conversion int -> uint32",
+    "metric": null,
+    "scope": "present",
+    "context": "if p.Detail.Width > 0/then | for y < p.Detail.Height | for x < p.Detail.Width | if sx >= 0 && sy >= 0 && sx < int(source.Width) && sy < int(source.Height)/then | stmt copy(out.Detail.Pixels[y*out.Detail.Stride+x*channels:][:channels], source.Pixels[uint32(sy)*source.Stride+uint32(sx)*channels:][:channels]) | preceding 63f7d37b08227e62f6237b62716d3a1daf81745308f1437e574e39138f088d0c",
+    "guard": "",
+    "source": "uint32(sx)"
+  },
+  {
+    "rule": "G115",
+    "path": "finishing/presentation.go",
+    "message": "integer overflow conversion int -> uint32",
+    "metric": null,
+    "scope": "present",
+    "context": "if p.Detail.Width > 0/then | for y < p.Detail.Height | for x < p.Detail.Width | if sx >= 0 && sy >= 0 && sx < int(source.Width) && sy < int(source.Height)/then | stmt copy(out.Detail.Pixels[y*out.Detail.Stride+x*channels:][:channels], source.Pixels[uint32(sy)*source.Stride+uint32(sx)*channels:][:channels]) | preceding 63f7d37b08227e62f6237b62716d3a1daf81745308f1437e574e39138f088d0c",
+    "guard": "",
+    "source": "uint32(sy)"
+  },
+  {
+    "rule": "G115",
+    "path": "geometry/geometry.go",
+    "message": "integer overflow conversion int -> byte",
+    "metric": null,
+    "scope": "Render",
+    "context": "if p.premultiply/then | for i < len(out.Pixels) | if a != 0 && a != 255/then | range 3 | stmt out.Pixels[i+c] = byte(min(255, 255*int(out.Pixels[i+c])/a)) | preceding 1e99ac0e15d8e263b4f659bd5c797e893c0cc275eb2dfa475d20f9c706ed1c4c",
+    "guard": "",
+    "source": "byte(min(255, 255*int(out.Pixels[i+c])/a))"
+  },
+  {
+    "rule": "G115",
+    "path": "geometry/geometry.go",
+    "message": "integer overflow conversion uint32 -> byte",
+    "metric": null,
+    "scope": "Render",
+    "context": "if p.premultiply/then | for y < b.Height | for x < b.Width | range 3 | stmt dst[c] = byte(((v >> 8) + v) >> 8) | preceding f7d8f87f25e7b3e37a356e6af69551c179d3ee5b1ae5fb86fd0d0a4c549640ba",
+    "guard": "",
+    "source": "byte(((v >> 8) + v) >> 8)"
+  },
+  {
+    "rule": "G115",
+    "path": "geometry/geometry.go",
+    "message": "integer overflow conversion int -> uint64",
+    "metric": null,
+    "scope": "plan",
+    "context": "if r.Operation != AffineOp && r.Filter != Nearest && !p.identity/then | if p.horizontal/then | stmt p.WorkingBytes += uint64(r.Width) * uint64(8+4*p.kx) | preceding faf8d81f8d3538a7e3b098249fd313da530b3dfcb76fc6c5eef162b0ee202238",
+    "guard": "",
+    "source": "uint64(8 + 4*p.kx)"
+  },
+  {
+    "rule": "G115",
+    "path": "geometry/geometry.go",
+    "message": "integer overflow conversion int -> uint64",
+    "metric": null,
+    "scope": "plan",
+    "context": "if r.Operation != AffineOp && r.Filter != Nearest && !p.identity/then | if p.vertical/then | stmt p.WorkingBytes += uint64(r.Height) * uint64(8+4*p.ky) | preceding c7b16694e8e734928eb05137559edb2368652d260d5cf769eb035da966ad7ee4",
+    "guard": "",
+    "source": "uint64(8 + 4*p.ky)"
+  },
+  {
+    "rule": "G115",
+    "path": "geometry/geometry.go",
+    "message": "integer overflow conversion int -> uint64",
+    "metric": null,
+    "scope": "plan",
+    "context": "if r.Operation != AffineOp && r.Filter != Nearest && !p.identity/then | stmt p.WorkingBytes += uint64(max(p.kx, p.ky)) * 8 | preceding 8d44a5a4f682b5a767f48dd5df4c19956a8dbce76e653b15f42c9d6d7dc1a178",
+    "guard": "",
+    "source": "uint64(max(p.kx, p.ky))"
+  },
+  {
+    "rule": "G115",
+    "path": "finishing/finishing.go",
+    "message": "integer overflow conversion int -> byte",
+    "metric": null,
+    "scope": "Render",
+    "context": "if r.Operation == \"fill\" || r.Operation == \"prepare\" || r.Operation == \"regions\" || r.Operation == \"select\" || r.Operation == \"mix\" || r.Operation == \"occupy\" || r.Operation == \"max\" || r.Operation == \"safe\" || r.Operation == \"clear\"/else | if r.Operation == \"finish\" || r.Operation == \"cover\" || r.Operation == \"over\"/else | if r.Operation == \"dose\"/else | range r.Films | for y < int(film.Height) | for x < int(film.Width) | range r.Tints[n] | stmt native.Pixels[i] = byte(int(native.Pixels[i]) * factor / 255) | preceding e37ec2e81f9cc5344a9c8de96894332ef236279eea4577b3a7bb4169f665d263",
+    "guard": "",
+    "source": "byte(int(native.Pixels[i]) * factor / 255)"
+  },
+  {
+    "rule": "G115",
+    "path": "finishing/finishing.go",
+    "message": "integer overflow conversion int -> byte",
+    "metric": null,
+    "scope": "Render",
+    "context": "if r.Operation == \"fill\" || r.Operation == \"prepare\" || r.Operation == \"regions\" || r.Operation == \"select\" || r.Operation == \"mix\" || r.Operation == \"occupy\" || r.Operation == \"max\" || r.Operation == \"safe\" || r.Operation == \"clear\"/else | if r.Operation == \"finish\" || r.Operation == \"cover\" || r.Operation == \"over\"/else | if r.Operation == \"dose\"/then | range []fx.Frame{out.Image, out.Detail} | range values[n] | range 3 | stmt b.Pixels[4*i+c] = byte(from[c] + d) | preceding 108a49560d19849268c7e6340a505b9e3c0a9c9be0ca482bad76771a3323d801",
+    "guard": "",
+    "source": "byte(from[c] + d)"
+  },
+  {
+    "rule": "G115",
+    "path": "finishing/finishing.go",
+    "message": "integer overflow conversion int -> byte",
+    "metric": null,
+    "scope": "Render",
+    "context": "if r.Operation == \"fill\" || r.Operation == \"prepare\" || r.Operation == \"regions\" || r.Operation == \"select\" || r.Operation == \"mix\" || r.Operation == \"occupy\" || r.Operation == \"max\" || r.Operation == \"safe\" || r.Operation == \"clear\"/then | for y < int(p.Image.Height) | for x < int(p.Image.Width) | stmt out.Image.Pixels[n] = byte(v) | preceding 7e67da0d55cb0acd81f69babf8fd9cde431ce4fdb8ce689a9b8b6a0bbcd8aaa6",
+    "guard": "",
+    "source": "byte(v)"
+  },
+  {
+    "rule": "G115",
+    "path": "finishing/presentation.go",
+    "message": "integer overflow conversion int -> uint32",
+    "metric": null,
+    "scope": "presentationPlan",
+    "context": "if r.Operation == \"inspect\" || r.Operation == \"film-preview\"/then | stmt p.Detail = shape(uint32(r.Box[2]-r.Box[0]), uint32(r.Box[3]-r.Box[1]), b.Format) | preceding 824b3a8775325b90d286efb6a620bbd17f832a59d0a9d96c1481a25d6f26ccb0",
+    "guard": "",
+    "source": "uint32(r.Box[2] - r.Box[0])"
+  },
+  {
+    "rule": "G115",
+    "path": "finishing/presentation.go",
+    "message": "integer overflow conversion int -> uint32",
+    "metric": null,
+    "scope": "presentationPlan",
+    "context": "if r.Operation == \"inspect\" || r.Operation == \"film-preview\"/then | stmt p.Detail = shape(uint32(r.Box[2]-r.Box[0]), uint32(r.Box[3]-r.Box[1]), b.Format) | preceding 824b3a8775325b90d286efb6a620bbd17f832a59d0a9d96c1481a25d6f26ccb0",
+    "guard": "",
+    "source": "uint32(r.Box[3] - r.Box[1])"
+  },
+  {
+    "rule": "G115",
+    "path": "finishing/presentation.go",
+    "message": "integer overflow conversion int -> byte",
+    "metric": null,
+    "scope": "present",
+    "context": "if r.Operation == \"inspect\"/then | for y < source.Height | for x < source.Width | range [3]int{212, 127, 142} | stmt dst[c] = byte(v) | preceding 8df583ffcaa552020a21ec790ad69d20a817608461d6b5bc8b3216cdba3237aa",
+    "guard": "",
+    "source": "byte(v)"
+  },
+  {
+    "rule": "G115",
+    "path": "kernels/kernels.go",
+    "message": "integer overflow conversion int -> byte",
+    "metric": null,
+    "scope": "Apply",
+    "context": "if r.Operation.ID == fx.Posterize/then | range 256 | stmt lut[v] = byte((2*255*q + levels - 1) / (2 * (levels - 1))) | preceding 1b6ab1140edbe55a7eb701ed60898f90a85d531fda9572fc00b0709ea6a9ad08",
+    "guard": "",
+    "source": "byte((2*255*q + levels - 1) / (2 * (levels - 1)))"
+  },
+  {
+    "rule": "G115",
+    "path": "kernels/catalog.go",
+    "message": "integer overflow conversion int64 -> uint64",
+    "metric": null,
+    "scope": "applyCatalog",
+    "context": "if r.Operation.ID == fx.Stipple/then | if r.Operation.Version >= 2/then | range dotSizes | for lo < hi | if 4*uint64(diameter*diameter)*weight >= uint64((2*mid+1)*(2*mid+1))*25500/then | stmt if 4*uint64(diameter*diameter)*weight >= uint64((2*mid+1)*(2*mid+1))*25500 {\n\tlo = mid + 1\n} else {\n\thi = mid\n} | preceding 84cbd36073807f22e930c574c658e529ed63e444464bd62e019e250dfd6b6f42",
+    "guard": "",
+    "source": "uint64((2*mid + 1) * (2*mid + 1))"
+  },
+  {
+    "rule": "G115",
+    "path": "kernels/catalog.go",
+    "message": "integer overflow conversion int64 -> uint64",
+    "metric": null,
+    "scope": "applyCatalog",
+    "context": "if r.Operation.ID == fx.Stipple/then | if r.Operation.Version >= 2/then | range dotSizes | for lo < hi | if 4*uint64(diameter*diameter)*weight >= uint64((2*mid+1)*(2*mid+1))*25500/then | stmt if 4*uint64(diameter*diameter)*weight >= uint64((2*mid+1)*(2*mid+1))*25500 {\n\tlo = mid + 1\n} else {\n\thi = mid\n} | preceding 84cbd36073807f22e930c574c658e529ed63e444464bd62e019e250dfd6b6f42",
+    "guard": "",
+    "source": "uint64(diameter * diameter)"
+  },
+  {
+    "rule": "G115",
+    "path": "pipeline.go",
+    "message": "integer overflow conversion int -> uint32",
+    "metric": null,
+    "scope": "Pipeline",
+    "context": "if uint32(len(ops)) > l.MaxSteps/then | stmt if uint32(len(ops)) > l.MaxSteps {\n\treturn Frame{}, ErrBudget\n} | preceding d5ced0357a3c3177a53517e3bba642c920079cd51ab474dd6b21b0c3aca01edb",
+    "guard": "",
+    "source": "uint32(len(ops))"
+  },
+  {
+    "rule": "G115",
+    "path": "kernels/neighborhood.go",
+    "message": "integer overflow conversion int -> uint64",
+    "metric": null,
+    "scope": "contours",
+    "context": "if wood && r.Operation.Version == 3 && int(v[2]) == 2/then | range h | range w | stmt sum += uint64(tone) | preceding a352fd76e569e357af9cce3d706949450ecfdbea24b91335ad11081aead64852",
+    "guard": "",
+    "source": "uint64(tone)"
+  },
+  {
+    "rule": "G115",
+    "path": "composition/masks.go",
+    "message": "integer overflow conversion int -> int32",
+    "metric": null,
+    "scope": "*work.morph",
+    "context": "range 2 | for line < lines | for i < length+r | stmt queue[tail] = int32(i) | preceding bd70973683f798e7890aba44c0ab0b6767c23b50fbaea0cbb6976969c699c09a",
+    "guard": "",
+    "source": "int32(i)"
+  },
+  {
+    "rule": "G115",
+    "path": "composition/masks.go",
+    "message": "integer overflow conversion int -> uint64",
+    "metric": null,
+    "scope": "*work.morph",
+    "context": "range 2 | if !w.reserve(uint64(length+2*r) * 4)/then | stmt if !w.reserve(uint64(length+2*r) * 4) {\n\treturn fx.Frame{}\n} | preceding c29bf911837bcdc328bc7ab671135415286d55b570c728b5a29c6eb66b93993c",
+    "guard": "",
+    "source": "uint64(length + 2*r)"
+  },
+  {
+    "rule": "G115",
+    "path": "composition/masks.go",
+    "message": "integer overflow conversion int -> uint32",
+    "metric": null,
+    "scope": "*work.blur",
+    "context": "range 2 | range 3 | for line < lines | if integer >= length/then | stmt acc += uint32(integer-length+1) * uint32(current.Pixels[index(line, length-1, current.Stride)]) | preceding fdb1ab463a5dd73e4571e4a0db697baa8b3d0977e69d63073ef52e3e23e31245",
+    "guard": "",
+    "source": "uint32(integer - length + 1)"
+  },
+  {
+    "rule": "G115",
+    "path": "composition/masks.go",
+    "message": "integer overflow conversion int -> uint32",
+    "metric": null,
+    "scope": "*work.blur",
+    "context": "range 2 | range 3 | for line < lines | stmt acc = uint32(current.Pixels[index(line, 0, current.Stride)]) * uint32(integer+1) | preceding c07b94ab4645cd37890050b729c3b84f7241244791471d0293768f15b6e43fc0",
+    "guard": "",
+    "source": "uint32(integer + 1)"
+  },
+  {
+    "rule": "G115",
+    "path": "kernels/neighborhood.go",
+    "message": "integer overflow conversion int -> byte",
+    "metric": null,
+    "scope": "smooth",
+    "context": "range 3 | stmt f.Pixels[i+k] = byte(clamp(half(float64(float64(src[i+k])*(1-strength))+float64(mean[k]*strength)), 0, 255)) | preceding fa120f5cfaf710dbe77db5cd0536d57e455fa8ab1ca640786fb998e68a9b19b0",
+    "guard": "",
+    "source": "byte(clamp(half(float64(float64(src[i+k])*(1-strength))+float64(mean[k]*strength)), 0, 255))"
+  },
+  {
+    "rule": "G602",
+    "path": "geometry/affine.go",
+    "message": "slice index out of range",
+    "metric": null,
+    "scope": "sample",
+    "context": "range channels | for j < n | if j > 0 && (y+j < 0 || y+j >= int(b.Height))/then | stmt rows[j] = rows[j-1] | preceding 90af775888f0c7d41d30556011a6b6d720ab143e50c32a1691d721386e8f3f80",
+    "guard": "",
+    "source": "rows[j] = rows[j-1]"
+  },
+  {
+    "rule": "G115",
+    "path": "kernels/neighborhood.go",
+    "message": "integer overflow conversion int -> byte",
+    "metric": null,
+    "scope": "contours",
+    "context": "range h | range w | if wood/then | if ink/then | stmt value = byte(half(float64(value) * (1 - v[0]))) | preceding 5c3a4ef6563eccfe3bc8e412631f701147c5e8a1a6edd6359f828a41b05bf8b1",
+    "guard": "",
+    "source": "byte(half(float64(value) * (1 - v[0])))"
+  },
+  {
+    "rule": "G602",
+    "path": "kernels/screen.go",
+    "message": "slice index out of range",
+    "metric": null,
+    "scope": "rotate",
+    "context": "range h | range w | range 4 | if j > 0 && (sy < 0 || sy >= g.h)/then | stmt rows[j] = rows[j-1] | preceding 3378db48079e65d441fc5406ee028fc709bd23b8f8bc3024a9535aa68629987b",
+    "guard": "",
+    "source": "rows[j] = rows[j-1]"
+  },
+  {
+    "rule": "G115",
+    "path": "kernels/screen.go",
+    "message": "integer overflow conversion int -> byte",
+    "metric": null,
+    "scope": "rotate",
+    "context": "range h | range w | stmt out.b[y*w+x] = byte(clamp(int(cubic(rows[0], rows[1], rows[2], rows[3], dy)), 0, 255)) | preceding 60c96b02dced833b836dbc1d8b412e3412d6b57f183248e384a85b16f40b15bb",
+    "guard": "",
+    "source": "byte(clamp(int(cubic(rows[0], rows[1], rows[2], rows[3], dy)), 0, 255))"
+  },
+  {
+    "rule": "G115",
+    "path": "codec/encode.go",
+    "message": "integer overflow conversion rune -> byte",
+    "metric": null,
+    "scope": "PNGWithOptions",
+    "context": "range keys | range key | stmt data = append(data, byte(r)) | preceding 3f1377dd901b6f7a8ebbf1ae8fd60f4c50dab719018d5c882653a5e2e5d32e55",
+    "guard": "1b7ea3be1ff382c4ae01ade19177209bb96a75116dfab22d1bf11f974bf6e87a",
+    "source": "byte(r)"
+  },
+  {
+    "rule": "G115",
+    "path": "codec/encode.go",
+    "message": "integer overflow conversion rune -> byte",
+    "metric": null,
+    "scope": "PNGWithOptions",
+    "context": "range keys | range value | stmt data = append(data, byte(r)) | preceding 72b94b904667f17bc001a4960a0397af91cb9522c03f6dd1f7f2cbd5e3faa45b",
+    "guard": "1b7ea3be1ff382c4ae01ade19177209bb96a75116dfab22d1bf11f974bf6e87a",
+    "source": "byte(r)"
+  },
+  {
+    "rule": "G115",
+    "path": "composition/masks.go",
+    "message": "integer overflow conversion int -> byte",
+    "metric": null,
+    "scope": "*work.mask",
+    "context": "range m.Strokes | range paint.Pixels | if s.Keep/else | stmt keep.Pixels[n] = byte(int(keep.Pixels[n]) * int(255-v) / 255) | preceding ab71b5184e048fb1472931b007f1ef63092761e6be821438ccddc305c172f8ca",
+    "guard": "",
+    "source": "byte(int(keep.Pixels[n]) * int(255-v) / 255)"
+  },
+  {
+    "rule": "G115",
+    "path": "geometry/resample.go",
+    "message": "integer overflow conversion int -> int32",
+    "metric": null,
+    "scope": "coeffs",
+    "context": "range n | stmt c.bounds[xx] = [2]int32{int32(start), int32(count)} | preceding e8edde339c1e833e6bb9ed0d776e45b4728ce4c2b3e67529e7e39c66cb9ff6e0",
+    "guard": "",
+    "source": "int32(count)"
+  },
+  {
+    "rule": "G115",
+    "path": "geometry/resample.go",
+    "message": "integer overflow conversion int -> int32",
+    "metric": null,
+    "scope": "coeffs",
+    "context": "range n | stmt c.bounds[xx] = [2]int32{int32(start), int32(count)} | preceding e8edde339c1e833e6bb9ed0d776e45b4728ce4c2b3e67529e7e39c66cb9ff6e0",
+    "guard": "",
+    "source": "int32(start)"
+  },
+  {
+    "rule": "G115",
+    "path": "composition/page.go",
+    "message": "integer overflow conversion int -> byte",
+    "metric": null,
+    "scope": "*work.page",
+    "context": "range r.Layers | range alpha.Pixels | stmt out.Coverage.Pixels[n] = byte(min(255, int(a)+int(out.Coverage.Pixels[n])*inverse/255)) | preceding 3ed99c8f52e98f08cfbe0edc5dc072dc708c5e83c1f25157d2c8f7ac4292f6d7",
+    "guard": "",
+    "source": "byte(min(255, int(a)+int(out.Coverage.Pixels[n])*inverse/255))"
+  },
+  {
+    "rule": "G115",
+    "path": "composition/page.go",
+    "message": "integer overflow conversion int -> byte",
+    "metric": null,
+    "scope": "*work.page",
+    "context": "range r.Layers | range alpha.Pixels | stmt out.Values.Pixels[n] = byte(min(255, int(dose.Pixels[n])+int(out.Values.Pixels[n])*inverse/255)) | preceding 939e105adbc8e52bd14a15e27715f76062300cb99adcc22b9bc03388dd72067e",
+    "guard": "",
+    "source": "byte(min(255, int(dose.Pixels[n])+int(out.Values.Pixels[n])*inverse/255))"
+  },
+  {
+    "rule": "G115",
+    "path": "composition/assembly.go",
+    "message": "integer overflow conversion int -> byte",
+    "metric": null,
+    "scope": "*work.assemble",
+    "context": "range r.Parts | for y < r.Height | for x < r.Width | stmt out.Coverage.Pixels[n] = byte(min(255, int(a)+int(out.Coverage.Pixels[n])*inverse/255)) | preceding a6fad56453adaecb51f911b8f33063bd6cd42f60d249c196bb40a34c5d3be0b7",
+    "guard": "",
+    "source": "byte(min(255, int(a)+int(out.Coverage.Pixels[n])*inverse/255))"
+  },
+  {
+    "rule": "G115",
+    "path": "composition/assembly.go",
+    "message": "integer overflow conversion int -> byte",
+    "metric": null,
+    "scope": "*work.assemble",
+    "context": "range r.Parts | for y < r.Height | for x < r.Width | stmt out.Values.Pixels[n] = byte(min(255, int(dose.Pixels[y*dose.Stride+x])+int(out.Values.Pixels[n])*inverse/255)) | preceding 5442a2b04e1a8aaa62d53667868fe12ad8caaad8ef3b98b42ba25e46b7af3a76",
+    "guard": "",
+    "source": "byte(min(255, int(dose.Pixels[y*dose.Stride+x])+int(out.Values.Pixels[n])*inverse/255))"
+  },
+  {
+    "rule": "G115",
+    "path": "testdata/qualify/main.go",
+    "message": "integer overflow conversion int -> byte",
+    "metric": null,
+    "scope": "main",
+    "context": "range requests | if *op == 18 || *op == 20/then | range f.Pixels | stmt f.Pixels[j] = byte((j*73 + j/int(w)*29) % 256) | preceding b0d93ed29d8e874dec67db0067ff56b212d66cac3a332f8d2f8cf7f3b2f9687d",
+    "guard": "34f49e2bf52a68124a2ad9f885b42a4cef1051412e1ea4225823fc2b53e24bd4",
+    "source": "byte((j*73 + j/int(w)*29) % 256)"
+  },
+  {
+    "rule": "G115",
+    "path": "testdata/qualify/main.go",
+    "message": "integer overflow conversion int -> byte",
+    "metric": null,
+    "scope": "main",
+    "context": "range requests | range f.Pixels | stmt f.Pixels[j] = byte((j*73 + j/int(w)*29) % 256) | preceding 0d198cb0d312f119fcb4289871e4f3286d877154505565b5ac3b3f064d2fec79",
+    "guard": "34f49e2bf52a68124a2ad9f885b42a4cef1051412e1ea4225823fc2b53e24bd4",
+    "source": "byte((j*73 + j/int(w)*29) % 256)"
+  },
+  {
+    "rule": "G115",
+    "path": "testdata/qualify/main.go",
+    "message": "integer overflow conversion uint -> uint32",
+    "metric": null,
+    "scope": "main",
+    "context": "range requests | stmt requests[i] = fx.Request{Operation: fx.Operation{ID: uint32(*op), Version: 1, Parameters: []float64{param}}, Frame: f, Context: fx.Context{DPI: 600, WidthMM: float64(w) * 25.4 / 600, HeightMM: float64(h) * 25.4 / 600, Seed: 137}} | preceding 1dd98d0e16f829f6329fa2fbca40c1722f32f3d7eaac1857f080b43ede5aff8a",
+    "guard": "",
+    "source": "uint32(*op)"
+  },
+  {
+    "rule": "G115",
+    "path": "testdata/qualify/main.go",
+    "message": "integer overflow conversion uint -> uint32",
+    "metric": null,
+    "scope": "main",
+    "context": "range requests | stmt w, h := uint32(*width), uint32(*height) | preceding d0beb81c818ba4fe08c07cc867f5c81331931b1e74b8324de090c3c1711e505d",
+    "guard": "",
+    "source": "uint32(*height)"
+  },
+  {
+    "rule": "G115",
+    "path": "testdata/qualify/main.go",
+    "message": "integer overflow conversion uint -> uint32",
+    "metric": null,
+    "scope": "main",
+    "context": "range requests | stmt w, h := uint32(*width), uint32(*height) | preceding d0beb81c818ba4fe08c07cc867f5c81331931b1e74b8324de090c3c1711e505d",
+    "guard": "",
+    "source": "uint32(*width)"
+  },
+  {
+    "rule": "G115",
+    "path": "raster/raster.go",
+    "message": "integer overflow conversion int -> int32",
+    "metric": null,
+    "scope": "DrawStrokes",
+    "context": "range strokes | stmt offsets = append(offsets, C.int(len(points)/2)) | preceding da1b37c418e7e4b9ca65c2cbff6a6d29bed697dfdbd064135538c2615fadd974",
+    "guard": "",
+    "source": "C.int(len(points) / 2)"
+  },
+  {
+    "rule": "G703",
+    "path": "wasm/cmd/prepare/main.go",
+    "message": "Path traversal via taint analysis: os.ReadFile",
+    "metric": null,
+    "scope": "main",
+    "context": "stmt b, e := os.ReadFile(os.Args[1]) | preceding 4a06baf9c3d7d3dfa0d4b72cc8de8904f00a1e51ef592cd00c6cf9119eca65fe",
+    "guard": "",
+    "source": "os.ReadFile(os.Args[1])"
+  },
+  {
+    "rule": "G115",
+    "path": "codec/encode.go",
+    "message": "integer overflow conversion int -> uint32",
+    "metric": null,
+    "scope": "PNGWithOptions",
+    "context": "stmt binary.BigEndian.PutUint32(b[:], uint32(len(data))) | preceding 286ab4df9bcde816c25d192b3acae07875d0d418544b37ae20f52d568368fafc",
+    "guard": "",
+    "source": "uint32(len(data))"
+  },
+  {
+    "rule": "G115",
+    "path": "codec/encode.go",
+    "message": "integer overflow conversion int -> uint32",
+    "metric": null,
+    "scope": "PNGWithOptions",
+    "context": "stmt binary.BigEndian.PutUint32(header[4:8], uint32(height)) | preceding 9a950832e2b4bca9e45d4426e07cfbc0dc860c1aaef4c7df27df60b4c68785d3",
+    "guard": "",
+    "source": "uint32(height)"
+  },
+  {
+    "rule": "G115",
+    "path": "codec/encode.go",
+    "message": "integer overflow conversion int -> uint32",
+    "metric": null,
+    "scope": "PNGWithOptions",
+    "context": "stmt binary.BigEndian.PutUint32(header[:4], uint32(width)) | preceding b501143e54663a029899acb509503b8bfa1d00b1f3680e5248708cb80c74ec21",
+    "guard": "",
+    "source": "uint32(width)"
+  },
+  {
+    "rule": "G703",
+    "path": "glyph/cmd/stripname/main.go",
+    "message": "Path traversal via taint analysis: os.ReadFile",
+    "metric": null,
+    "scope": "run",
+    "context": "stmt data, err := os.ReadFile(input) | preceding e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "guard": "",
+    "source": "os.ReadFile(input)"
+  },
+  {
+    "rule": "G304",
+    "path": "glyph/cmd/stripname/main.go",
+    "message": "Potential file inclusion via variable",
+    "metric": null,
+    "scope": "run",
+    "context": "stmt data, err := os.ReadFile(input) | preceding e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "guard": "",
+    "source": "os.ReadFile(input)"
+  },
+  {
+    "rule": "G115",
+    "path": "wasm/abi/codec.go",
+    "message": "integer overflow conversion int -> uint32",
+    "metric": null,
+    "scope": "Encode",
+    "context": "stmt fields := []uint32{Magic, version, header, 0, r.Operation.ID, r.Operation.Version, uint32(f.Format), f.Width, f.Height, f.Stride, f.SupportStride, uint32(len(f.Pixels)), uint32(len(f.Support)), uint32(len(r.Operation.Parameters))} | preceding c5c3446d96959103f85bd9eebcc5f3bb0d800242052f2e33aef1db934646c918",
+    "guard": "",
+    "source": "uint32(len(f.Pixels))"
+  },
+  {
+    "rule": "G115",
+    "path": "wasm/abi/codec.go",
+    "message": "integer overflow conversion int -> uint32",
+    "metric": null,
+    "scope": "Encode",
+    "context": "stmt fields := []uint32{Magic, version, header, 0, r.Operation.ID, r.Operation.Version, uint32(f.Format), f.Width, f.Height, f.Stride, f.SupportStride, uint32(len(f.Pixels)), uint32(len(f.Support)), uint32(len(r.Operation.Parameters))} | preceding c5c3446d96959103f85bd9eebcc5f3bb0d800242052f2e33aef1db934646c918",
+    "guard": "",
+    "source": "uint32(len(f.Support))"
+  },
+  {
+    "rule": "G115",
+    "path": "wasm/abi/codec.go",
+    "message": "integer overflow conversion int -> uint32",
+    "metric": null,
+    "scope": "Encode",
+    "context": "stmt fields := []uint32{Magic, version, header, 0, r.Operation.ID, r.Operation.Version, uint32(f.Format), f.Width, f.Height, f.Stride, f.SupportStride, uint32(len(f.Pixels)), uint32(len(f.Support)), uint32(len(r.Operation.Parameters))} | preceding c5c3446d96959103f85bd9eebcc5f3bb0d800242052f2e33aef1db934646c918",
+    "guard": "",
+    "source": "uint32(len(r.Operation.Parameters))"
+  },
+  {
+    "rule": "G115",
+    "path": "composition/masks.go",
+    "message": "integer overflow conversion int -> uint32",
+    "metric": null,
+    "scope": "*work.blur",
+    "context": "stmt fw := (uint32(1<<24) - uint32(integer*2+1)*ww) / 2 | preceding a3ae2b9146808e11d3f4363c5149b9719922aed34eb6274ac8a4725b0cefe378",
+    "guard": "",
+    "source": "uint32(integer*2 + 1)"
+  },
+  {
+    "rule": "G115",
+    "path": "wasm/abi/codec.go",
+    "message": "integer overflow conversion uint64 -> uint32",
+    "metric": null,
+    "scope": "Encode",
+    "context": "stmt header := uint32(fx.WireHeader(c)) | preceding e7ab726c367abc29deaf7a6a21c8d49add87665cf8a23251e25f9e81ea092396",
+    "guard": "",
+    "source": "uint32(fx.WireHeader(c))"
+  },
+  {
+    "rule": "G115",
+    "path": "kernels/catalog.go",
+    "message": "integer overflow conversion int64 -> uint32",
+    "metric": null,
+    "scope": "noise",
+    "context": "stmt n := uint32(x)*0x1F123BB5 + uint32(y)*0x5F356495 + seed + stream*0x9E3779B9 | preceding e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "guard": "",
+    "source": "uint32(x)"
+  },
+  {
+    "rule": "G115",
+    "path": "kernels/catalog.go",
+    "message": "integer overflow conversion int64 -> uint32",
+    "metric": null,
+    "scope": "noise",
+    "context": "stmt n := uint32(x)*0x1F123BB5 + uint32(y)*0x5F356495 + seed + stream*0x9E3779B9 | preceding e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "guard": "",
+    "source": "uint32(y)"
+  },
+  {
+    "rule": "G115",
+    "path": "glyph/glyph.go",
+    "message": "integer overflow conversion int -> uint64",
+    "metric": null,
+    "scope": "validate",
+    "context": "stmt n := uint64(len(r.Font) + len(r.Text) + utf8.RuneCountInString(r.Text)*4) | preceding 29e5366dc6dc0cb56058b6afde3f71e2d8ccce6c088410e186e891ae297a81a6",
+    "guard": "",
+    "source": "uint64(len(r.Font) + len(r.Text) + utf8.RuneCountInString(r.Text)*4)"
+  },
+  {
+    "rule": "G115",
+    "path": "raster/raster.go",
+    "message": "integer overflow conversion int -> int32",
+    "metric": null,
+    "scope": "GaussianBlur",
+    "context": "stmt ok := C.raster_blur((*C.uchar)(unsafe.Pointer(&b.Pixels[0])), (*C.uchar)(unsafe.Pointer(&out.Pixels[0])), C.int(b.Width), C.int(b.Height), C.double(radius)) | preceding dad9fa83df7d8d5b1023978bb68dc1659cf660624495cf2eebb631f78bc2b0a7",
+    "guard": "",
+    "source": "C.int(b.Height)"
+  },
+  {
+    "rule": "G115",
+    "path": "raster/raster.go",
+    "message": "integer overflow conversion int -> int32",
+    "metric": null,
+    "scope": "GaussianBlur",
+    "context": "stmt ok := C.raster_blur((*C.uchar)(unsafe.Pointer(&b.Pixels[0])), (*C.uchar)(unsafe.Pointer(&out.Pixels[0])), C.int(b.Width), C.int(b.Height), C.double(radius)) | preceding dad9fa83df7d8d5b1023978bb68dc1659cf660624495cf2eebb631f78bc2b0a7",
+    "guard": "",
+    "source": "C.int(b.Width)"
+  },
+  {
+    "rule": "G115",
+    "path": "raster/raster.go",
+    "message": "integer overflow conversion int -> int32",
+    "metric": null,
+    "scope": "drawMarks",
+    "context": "stmt ok := C.raster_draw((*C.uchar)(unsafe.Pointer(&out.Pixels[0])), C.int(w), C.int(h), C.int(len(marks)), &data[0]) | preceding 5f217913a47215c78324f3396913c552f66c160075418123d3eeef3a2a8b188f",
+    "guard": "",
+    "source": "C.int(h)"
+  },
+  {
+    "rule": "G115",
+    "path": "raster/raster.go",
+    "message": "integer overflow conversion int -> int32",
+    "metric": null,
+    "scope": "drawMarks",
+    "context": "stmt ok := C.raster_draw((*C.uchar)(unsafe.Pointer(&out.Pixels[0])), C.int(w), C.int(h), C.int(len(marks)), &data[0]) | preceding 5f217913a47215c78324f3396913c552f66c160075418123d3eeef3a2a8b188f",
+    "guard": "",
+    "source": "C.int(len(marks))"
+  },
+  {
+    "rule": "G115",
+    "path": "raster/raster.go",
+    "message": "integer overflow conversion int -> int32",
+    "metric": null,
+    "scope": "drawMarks",
+    "context": "stmt ok := C.raster_draw((*C.uchar)(unsafe.Pointer(&out.Pixels[0])), C.int(w), C.int(h), C.int(len(marks)), &data[0]) | preceding 5f217913a47215c78324f3396913c552f66c160075418123d3eeef3a2a8b188f",
+    "guard": "",
+    "source": "C.int(w)"
+  },
+  {
+    "rule": "G115",
+    "path": "raster/raster.go",
+    "message": "integer overflow conversion int -> int32",
+    "metric": null,
+    "scope": "PaintPolygon",
+    "context": "stmt ok := C.raster_polygon((*C.uchar)(unsafe.Pointer(&b.Pixels[0])), C.int(b.Width), C.int(b.Height), C.int(len(points)), &data[0], C.int(ink)) | preceding 6ca2616493a16b919c129ed6e4fdf9618961da270b708cb5912ee2eb7b48b437",
+    "guard": "",
+    "source": "C.int(b.Height)"
+  },
+  {
+    "rule": "G115",
+    "path": "raster/raster.go",
+    "message": "integer overflow conversion int -> int32",
+    "metric": null,
+    "scope": "PaintPolygon",
+    "context": "stmt ok := C.raster_polygon((*C.uchar)(unsafe.Pointer(&b.Pixels[0])), C.int(b.Width), C.int(b.Height), C.int(len(points)), &data[0], C.int(ink)) | preceding 6ca2616493a16b919c129ed6e4fdf9618961da270b708cb5912ee2eb7b48b437",
+    "guard": "",
+    "source": "C.int(b.Width)"
+  },
+  {
+    "rule": "G115",
+    "path": "raster/raster.go",
+    "message": "integer overflow conversion int -> int32",
+    "metric": null,
+    "scope": "PaintPolygon",
+    "context": "stmt ok := C.raster_polygon((*C.uchar)(unsafe.Pointer(&b.Pixels[0])), C.int(b.Width), C.int(b.Height), C.int(len(points)), &data[0], C.int(ink)) | preceding 6ca2616493a16b919c129ed6e4fdf9618961da270b708cb5912ee2eb7b48b437",
+    "guard": "",
+    "source": "C.int(len(points))"
+  },
+  {
+    "rule": "G115",
+    "path": "raster/raster.go",
+    "message": "integer overflow conversion int -> int32",
+    "metric": null,
+    "scope": "run",
+    "context": "stmt ok := C.raster_run((*C.uchar)(unsafe.Pointer(&b.Pixels[0])), C.int(b.Width), C.int(b.Height), C.int(b.Channels), (*C.uchar)(unsafe.Pointer(&out.Pixels[0])), C.int(w), C.int(h), C.int(op), C.int(f), (*C.double)(unsafe.Pointer(&m[0]))) | preceding 4517f78c30d963d60ae58fc202ba71f8cb68432d2900d1e0690c1fb933ed4b70",
+    "guard": "",
+    "source": "C.int(b.Channels)"
+  },
+  {
+    "rule": "G115",
+    "path": "raster/raster.go",
+    "message": "integer overflow conversion int -> int32",
+    "metric": null,
+    "scope": "run",
+    "context": "stmt ok := C.raster_run((*C.uchar)(unsafe.Pointer(&b.Pixels[0])), C.int(b.Width), C.int(b.Height), C.int(b.Channels), (*C.uchar)(unsafe.Pointer(&out.Pixels[0])), C.int(w), C.int(h), C.int(op), C.int(f), (*C.double)(unsafe.Pointer(&m[0]))) | preceding 4517f78c30d963d60ae58fc202ba71f8cb68432d2900d1e0690c1fb933ed4b70",
+    "guard": "",
+    "source": "C.int(b.Height)"
+  },
+  {
+    "rule": "G115",
+    "path": "raster/raster.go",
+    "message": "integer overflow conversion int -> int32",
+    "metric": null,
+    "scope": "run",
+    "context": "stmt ok := C.raster_run((*C.uchar)(unsafe.Pointer(&b.Pixels[0])), C.int(b.Width), C.int(b.Height), C.int(b.Channels), (*C.uchar)(unsafe.Pointer(&out.Pixels[0])), C.int(w), C.int(h), C.int(op), C.int(f), (*C.double)(unsafe.Pointer(&m[0]))) | preceding 4517f78c30d963d60ae58fc202ba71f8cb68432d2900d1e0690c1fb933ed4b70",
+    "guard": "",
+    "source": "C.int(b.Width)"
+  },
+  {
+    "rule": "G115",
+    "path": "raster/raster.go",
+    "message": "integer overflow conversion int -> int32",
+    "metric": null,
+    "scope": "run",
+    "context": "stmt ok := C.raster_run((*C.uchar)(unsafe.Pointer(&b.Pixels[0])), C.int(b.Width), C.int(b.Height), C.int(b.Channels), (*C.uchar)(unsafe.Pointer(&out.Pixels[0])), C.int(w), C.int(h), C.int(op), C.int(f), (*C.double)(unsafe.Pointer(&m[0]))) | preceding 4517f78c30d963d60ae58fc202ba71f8cb68432d2900d1e0690c1fb933ed4b70",
+    "guard": "",
+    "source": "C.int(h)"
+  },
+  {
+    "rule": "G115",
+    "path": "raster/raster.go",
+    "message": "integer overflow conversion int -> int32",
+    "metric": null,
+    "scope": "run",
+    "context": "stmt ok := C.raster_run((*C.uchar)(unsafe.Pointer(&b.Pixels[0])), C.int(b.Width), C.int(b.Height), C.int(b.Channels), (*C.uchar)(unsafe.Pointer(&out.Pixels[0])), C.int(w), C.int(h), C.int(op), C.int(f), (*C.double)(unsafe.Pointer(&m[0]))) | preceding 4517f78c30d963d60ae58fc202ba71f8cb68432d2900d1e0690c1fb933ed4b70",
+    "guard": "",
+    "source": "C.int(op)"
+  },
+  {
+    "rule": "G115",
+    "path": "raster/raster.go",
+    "message": "integer overflow conversion int -> int32",
+    "metric": null,
+    "scope": "run",
+    "context": "stmt ok := C.raster_run((*C.uchar)(unsafe.Pointer(&b.Pixels[0])), C.int(b.Width), C.int(b.Height), C.int(b.Channels), (*C.uchar)(unsafe.Pointer(&out.Pixels[0])), C.int(w), C.int(h), C.int(op), C.int(f), (*C.double)(unsafe.Pointer(&m[0]))) | preceding 4517f78c30d963d60ae58fc202ba71f8cb68432d2900d1e0690c1fb933ed4b70",
+    "guard": "",
+    "source": "C.int(w)"
+  },
+  {
+    "rule": "G115",
+    "path": "raster/raster.go",
+    "message": "integer overflow conversion int -> int32",
+    "metric": null,
+    "scope": "DrawStrokes",
+    "context": "stmt ok := C.raster_strokes((*C.uchar)(unsafe.Pointer(&out.Pixels[0])), C.int(w), C.int(h), C.int(len(strokes)), &points[0], &offsets[0], &radii[0], (*C.uchar)(unsafe.Pointer(&values[0]))) | preceding 1eb7559cd5022904e94902a1d91616b6d5b4410eba1d0a62acbac97e861fa0fe",
+    "guard": "",
+    "source": "C.int(h)"
+  },
+  {
+    "rule": "G115",
+    "path": "raster/raster.go",
+    "message": "integer overflow conversion int -> int32",
+    "metric": null,
+    "scope": "DrawStrokes",
+    "context": "stmt ok := C.raster_strokes((*C.uchar)(unsafe.Pointer(&out.Pixels[0])), C.int(w), C.int(h), C.int(len(strokes)), &points[0], &offsets[0], &radii[0], (*C.uchar)(unsafe.Pointer(&values[0]))) | preceding 1eb7559cd5022904e94902a1d91616b6d5b4410eba1d0a62acbac97e861fa0fe",
+    "guard": "",
+    "source": "C.int(len(strokes))"
+  },
+  {
+    "rule": "G115",
+    "path": "raster/raster.go",
+    "message": "integer overflow conversion int -> int32",
+    "metric": null,
+    "scope": "DrawStrokes",
+    "context": "stmt ok := C.raster_strokes((*C.uchar)(unsafe.Pointer(&out.Pixels[0])), C.int(w), C.int(h), C.int(len(strokes)), &points[0], &offsets[0], &radii[0], (*C.uchar)(unsafe.Pointer(&values[0]))) | preceding 1eb7559cd5022904e94902a1d91616b6d5b4410eba1d0a62acbac97e861fa0fe",
+    "guard": "",
+    "source": "C.int(w)"
+  },
+  {
+    "rule": "G115",
+    "path": "codec/encode.go",
+    "message": "integer overflow conversion int -> int32",
+    "metric": null,
+    "scope": "JPEG",
+    "context": "stmt p := C.raster_jpeg_data((*C.uchar)(unsafe.Pointer(&rgb[0])), C.int(width), C.int(height), C.int(quality), &n) | preceding 6e2166bed54c8bc8a6945b61c065b5ee68c4d331b16adeea47081c1ae51fe920",
+    "guard": "",
+    "source": "C.int(height)"
+  },
+  {
+    "rule": "G115",
+    "path": "codec/encode.go",
+    "message": "integer overflow conversion int -> int32",
+    "metric": null,
+    "scope": "JPEG",
+    "context": "stmt p := C.raster_jpeg_data((*C.uchar)(unsafe.Pointer(&rgb[0])), C.int(width), C.int(height), C.int(quality), &n) | preceding 6e2166bed54c8bc8a6945b61c065b5ee68c4d331b16adeea47081c1ae51fe920",
+    "guard": "",
+    "source": "C.int(width)"
+  },
+  {
+    "rule": "G115",
+    "path": "codec/encode.go",
+    "message": "integer overflow conversion int -> int32",
+    "metric": null,
+    "scope": "PNGWithOptions",
+    "context": "stmt p := C.raster_png_data((*C.uchar)(unsafe.Pointer(&pixels[0])), C.int(encodedWidth), C.int(height), C.int(channels), &n) | preceding b2b8fc6964070d0259712887abeab39ffec3c9c6a2b1424464eb3ed19ca56916",
+    "guard": "",
+    "source": "C.int(channels)"
+  },
+  {
+    "rule": "G115",
+    "path": "codec/encode.go",
+    "message": "integer overflow conversion int -> int32",
+    "metric": null,
+    "scope": "PNGWithOptions",
+    "context": "stmt p := C.raster_png_data((*C.uchar)(unsafe.Pointer(&pixels[0])), C.int(encodedWidth), C.int(height), C.int(channels), &n) | preceding b2b8fc6964070d0259712887abeab39ffec3c9c6a2b1424464eb3ed19ca56916",
+    "guard": "",
+    "source": "C.int(encodedWidth)"
+  },
+  {
+    "rule": "G115",
+    "path": "codec/encode.go",
+    "message": "integer overflow conversion int -> int32",
+    "metric": null,
+    "scope": "PNGWithOptions",
+    "context": "stmt p := C.raster_png_data((*C.uchar)(unsafe.Pointer(&pixels[0])), C.int(encodedWidth), C.int(height), C.int(channels), &n) | preceding b2b8fc6964070d0259712887abeab39ffec3c9c6a2b1424464eb3ed19ca56916",
+    "guard": "",
+    "source": "C.int(height)"
+  },
+  {
+    "rule": "G115",
+    "path": "wasm/abi/codec.go",
+    "message": "integer overflow conversion int64 -> uint32",
+    "metric": null,
+    "scope": "Encode",
+    "context": "stmt put(b, 64, uint32(c.OriginX)) | preceding c8da28eb2c13b864727c88a604eaad5bf9baedf528d767b3473b61ce2fd014d0",
+    "guard": "",
+    "source": "uint32(c.OriginX)"
+  },
+  {
+    "rule": "G115",
+    "path": "wasm/abi/codec.go",
+    "message": "integer overflow conversion int64 -> uint32",
+    "metric": null,
+    "scope": "Encode",
+    "context": "stmt put(b, 68, uint32(c.OriginY)) | preceding 34cb39d97ba2d720525f95155071b00969112500da7058492913fcc6e8731b3b",
+    "guard": "",
+    "source": "uint32(c.OriginY)"
+  },
+  {
+    "rule": "G115",
+    "path": "text/text.go",
+    "message": "integer overflow conversion int -> int32",
+    "metric": null,
+    "scope": "*Font.run",
+    "context": "stmt r := C.text_run((*C.uchar)(unsafe.Pointer(&f.data[0])), C.size_t(len(f.data)), (*C.uint32_t)(unsafe.Pointer(&points[0])), C.int(len(points)), C.double(size), C.int(flag), C.double(x), C.double(y)) | preceding ce3e2351a5986d6f8af20b98c0b2ad68bd188388b6e65eb6bb935d4d4dcc7fb2",
+    "guard": "",
+    "source": "C.int(flag)"
+  },
+  {
+    "rule": "G115",
+    "path": "text/text.go",
+    "message": "integer overflow conversion int -> int32",
+    "metric": null,
+    "scope": "*Font.run",
+    "context": "stmt r := C.text_run((*C.uchar)(unsafe.Pointer(&f.data[0])), C.size_t(len(f.data)), (*C.uint32_t)(unsafe.Pointer(&points[0])), C.int(len(points)), C.double(size), C.int(flag), C.double(x), C.double(y)) | preceding ce3e2351a5986d6f8af20b98c0b2ad68bd188388b6e65eb6bb935d4d4dcc7fb2",
+    "guard": "",
+    "source": "C.int(len(points))"
+  },
+  {
+    "rule": "G115",
+    "path": "wasm/abi/codec.go",
+    "message": "integer overflow conversion uint32 -> int32",
+    "metric": null,
+    "scope": "Decode",
+    "context": "stmt r := fx.Request{Operation: fx.Operation{ID: u(b, 16), Version: u(b, 20)}, Frame: fx.Frame{Format: fx.Format(u(b, 24)), Width: u(b, 28), Height: u(b, 32), Stride: u(b, 36), SupportStride: u(b, 40)}, Context: fx.Context{Seed: binary.LittleEndian.Uint64(b[56:]), OriginX: int64(int32(u(b, 64))), OriginY: int64(int32(u(b, 68))), Channel: u(b, 96), Pass: u(b, 100)}} | preceding 35e378d12a56ff924f0ea240e49212d8b75c85554885a2ecaaff2c866e884784",
+    "guard": "",
+    "source": "int32(u(b, 64))"
+  },
+  {
+    "rule": "G115",
+    "path": "wasm/abi/codec.go",
+    "message": "integer overflow conversion uint32 -> int32",
+    "metric": null,
+    "scope": "Decode",
+    "context": "stmt r := fx.Request{Operation: fx.Operation{ID: u(b, 16), Version: u(b, 20)}, Frame: fx.Frame{Format: fx.Format(u(b, 24)), Width: u(b, 28), Height: u(b, 32), Stride: u(b, 36), SupportStride: u(b, 40)}, Context: fx.Context{Seed: binary.LittleEndian.Uint64(b[56:]), OriginX: int64(int32(u(b, 64))), OriginY: int64(int32(u(b, 68))), Channel: u(b, 96), Pass: u(b, 100)}} | preceding 35e378d12a56ff924f0ea240e49212d8b75c85554885a2ecaaff2c866e884784",
+    "guard": "",
+    "source": "int32(u(b, 68))"
+  },
+  {
+    "rule": "G115",
+    "path": "glyph/engine_go.go",
+    "message": "integer overflow conversion uint64 -> uint32",
+    "metric": null,
+    "scope": "Render",
+    "context": "stmt raw, ok := m.Memory().Read(uint32(out[0]>>32), uint32(out[0])) | preceding 35ddfac9fed9c44d3b454972166e950fdac94611ae1259ac17d7a4dc9dd50d1d",
+    "guard": "",
+    "source": "uint32(out[0])"
+  },
+  {
+    "rule": "G115",
+    "path": "codec/encode.go",
+    "message": "integer overflow conversion uint64 -> int32",
+    "metric": null,
+    "scope": "JPEG",
+    "context": "stmt return C.GoBytes(unsafe.Pointer(p), C.int(n)), nil | preceding c60e0fba1006621711a79511f416cadd72cfa6ab955054baf3aaf6131475d3d0",
+    "guard": "",
+    "source": "C.int(n)"
+  },
+  {
+    "rule": "G115",
+    "path": "kernels/catalog.go",
+    "message": "integer overflow conversion int -> byte",
+    "metric": null,
+    "scope": "poster",
+    "context": "stmt return byte((510*q + n) / (2 * n)) | preceding 31a0584662cb50bc19bdba36e092fa7d435ad8cb24f032b4b5da76d2f595b8a2",
+    "guard": "",
+    "source": "byte((510*q + n) / (2 * n))"
+  },
+  {
+    "rule": "G306",
+    "path": "glyph/cmd/stripname/main.go",
+    "message": "Expect WriteFile permissions to be 0600 or less",
+    "metric": null,
+    "scope": "run",
+    "context": "stmt return os.WriteFile(output, data, 0644) | preceding e5b45a00e8ab575fd3243a3c0f1f74704f67dc2f405219a6c582d995dc9741bf",
+    "guard": "",
+    "source": "os.WriteFile(output, data, 0644)"
+  },
+  {
+    "rule": "G703",
+    "path": "glyph/cmd/stripname/main.go",
+    "message": "Path traversal via taint analysis: os.WriteFile",
+    "metric": null,
+    "scope": "run",
+    "context": "stmt return os.WriteFile(output, data, 0644) | preceding e5b45a00e8ab575fd3243a3c0f1f74704f67dc2f405219a6c582d995dc9741bf",
+    "guard": "",
+    "source": "os.WriteFile(output, data, 0644)"
+  },
+  {
+    "rule": "G115",
+    "path": "testdata/qualify/main.go",
+    "message": "integer overflow conversion int64 -> uint64",
+    "metric": null,
+    "scope": "main",
+    "context": "stmt rss := uint64(usage.Maxrss) | preceding f1673cb762e83157904c07b7db7080bb160a1810d3676dcef81826c57a194e76",
+    "guard": "",
+    "source": "uint64(usage.Maxrss)"
+  }
+]
