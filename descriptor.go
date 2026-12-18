@@ -54,6 +54,19 @@ func Descriptors() []Descriptor {
 			}
 			descriptors = append(descriptors, d)
 		}
+		if d.ID == Halftone && d.Version == 2 {
+			// Same wire format. V3 spreads Hybrid activation across the tonal range.
+			d.Version = 3
+			d.Parameters = append([]Parameter(nil), d.Parameters...)
+			descriptors = append(descriptors, d)
+			d.Version = 4
+			d.Parameters = append(append([]Parameter(nil), d.Parameters...), Parameter{"hybridStrength", 0, 1.5, false})
+			descriptors = append(descriptors, d)
+			// V5 retains the v4 activation curve and adds independent area spread.
+			d.Version = 5
+			d.Parameters = append(append([]Parameter(nil), d.Parameters...), Parameter{"sizeVariation", 0, 1.5, false})
+			descriptors = append(descriptors, d)
+		}
 		if d.ID == Stipple && d.Version == 1 {
 			d.Version = 2
 			descriptors = append(descriptors, d)

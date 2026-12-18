@@ -31,7 +31,7 @@ func planCatalog(r Request, p *Plan) error {
 			return &ParameterError{"red", "Set at least one positive mixer weight."}
 		}
 	case Halftone, ColorScreen:
-		if r.Operation.ID == Halftone && r.Operation.Version == 2 {
+		if r.Operation.ID == Halftone && r.Operation.Version >= 2 && r.Operation.Version <= 5 {
 			if e := full(); e != nil {
 				return e
 			}

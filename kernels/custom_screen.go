@@ -137,12 +137,82 @@ func (s *screenSpace) cellRanks(g fx.ScreenGeometry, hybrid bool) []int {
 	return ranks
 }
 
+// hybridArea distributes demand across a fraction a of the ranked sites.
+// Solve demand = a*(floor + (pivot-floor)*a) for a, then spread area
+// around the active mean. Earlier sites grow larger. The spread averages
+// to zero, shrinks to zero at the pivot and never shrinks an active mark.
+func hybridArea(demand, floor, pivot, strength, sizeVariation float64, rank int) float64 {
+	span := pivot - floor
+	a := 2 * demand / (floor + math.Sqrt(floor*floor+4*span*demand))
+	u := (float64(rank) + .5) / 4096
+	// Retain v3 arithmetic at the default, including mask rounding ties.
+	if strength == 1 && sizeVariation == 1 {
+		if u >= a {
+			return 0
+		}
+		return floor + span*(a+(1-a)*(a-2*u))
+	}
+
+	// Interpolate occupancy toward the v2 minimum masks or, above
+	// 100%, toward fewer sites filled to the pivot. Compensate in
+	// area so occupancy * mean stays equal to demand.
+	active := a
+	if strength < 1 {
+		active += (1 - strength) * (min(1., demand/floor) - a)
+	} else {
+		active += (strength - 1) * (demand/pivot - a)
+	}
+	if u >= active {
+		return 0
+	}
+	mean := demand / active
+	// Limit the symmetric spread by the nearer physical bound.
+	spread := min((mean-floor)*(1-a), (pivot-mean)*a)
+	// Occupancy is fixed above. Vary only the area around its mean.
+	// At 150% the smallest mark reaches the floor or the largest
+	// reaches the pivot. Both limiting masks remain nested as tone rises.
+	if sizeVariation <= 1 {
+		spread *= sizeVariation
+	} else {
+		limit := min(mean-floor, pivot-mean)
+		spread += 2 * (sizeVariation - 1) * (limit - spread)
+	}
+	return mean + spread*(1-2*u/active)
+}
+
+// Adjacent quadrants share one opening. Lines use one segment per period.
+func (s *screenSpace) gapRank(i, j, dx, dy int) int {
+	if s.shape != fx.ScreenLine {
+		if dx >= s.cell/2 {
+			i++
+		}
+		if dy >= s.cell/2 {
+			j++
+		}
+	}
+	return s.gaps.at(i, j)
+}
+
 func (s *screenSpace) periodic(r fx.Request, g fx.ScreenGeometry, check func() error) error {
 	f, v := r.Frame, r.Operation.Parameters
 	hybrid, line := v[0] == fx.ScreenHybrid, s.shape == fx.ScreenLine
 	ranks := s.cellRanks(g, hybrid)
 	c := float64(s.cell)
 	lo, hi := g.FirstTone, g.LastTone
+	strength, sizeVariation := 0., 0.
+	switch r.Operation.Version {
+	case 3:
+		strength, sizeVariation = 1, 1
+	case 4:
+		strength = v[14]
+		if strength > 0 {
+			sizeVariation = 1
+		}
+	case 5:
+		strength, sizeVariation = v[14], v[15]
+	}
+	progressive := hybrid && (strength > 0 || sizeVariation > 0)
+	pivot := g.HybridPivot()
 	jitter := 0
 	if hybrid && !line {
 		// Translate the complete nested mask within the periodic reference cell.
@@ -173,7 +243,15 @@ func (s *screenSpace) periodic(r fx.Request, g fx.ScreenGeometry, check func() e
 				center = u
 			}
 			q := s.dose(s.sample(center, b+c/2))
-			if q < lo {
+			// At full density use the original whole-core rule outside
+			// the printable range, including exact rank ties.
+			if progressive && (strength > 0 || (q >= lo && q <= hi)) {
+				if q < pivot {
+					q = hybridArea(q, lo, pivot, strength, sizeVariation, s.sites.at(i, j))
+				} else if q > pivot {
+					q = 1 - hybridArea(1-q, 1-hi, 1-pivot, strength, sizeVariation, s.gapRank(i, j, dx, dy))
+				}
+			} else if q < lo {
 				if hybrid {
 					if s.sites.at(i, j) >= half(4096*q/lo) {
 						continue
@@ -185,16 +263,7 @@ func (s *screenSpace) periodic(r fx.Request, g fx.ScreenGeometry, check func() e
 			} else if q > hi {
 				fill := q > (1+hi)/2
 				if hybrid {
-					gx, gy := i, j
-					if !line {
-						if dx >= s.cell/2 {
-							gx++
-						}
-						if dy >= s.cell/2 {
-							gy++
-						}
-					}
-					fill = s.gaps.at(gx, gy) >= half(4096*(1-q)/(1-hi))
+					fill = s.gapRank(i, j, dx, dy) >= half(4096*(1-q)/(1-hi))
 				}
 				if fill {
 					f.Pixels[dst] = 255

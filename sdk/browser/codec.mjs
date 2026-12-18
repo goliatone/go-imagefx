@@ -33,7 +33,7 @@ export function plan(request,maxWorkingBytes=2*1024**3){
  if(id===3&&v[0]>=v[2]||id===4&&(v[2]>v[1]||v[1]>v[0])||id===13&&v[4]>v[3]/2||id===14&&v[1]>v[4]/2)fail('invalid','parameter relationship');
  if([2,8].includes(id)){cellPx=Math.max(1,Math.floor(v[0]*dpi/25.4+.5));scratch+=Math.ceil(f.width/cellPx)*36;}
  if(id===22&&v[0]+v[1]+v[2]===0)parameter('red','positive mixer weight required');
- if(id===9&&operation.version===2){
+ if(id===9&&operation.version>=2&&operation.version<=5){
   if(originX!==0||originY!==0)fail('invalid','full-frame origin required');
   if(v[13]<=0||v[12]+v[13]>1+1e-12)parameter('phaseWeight','invalid exposure interval');
   const [mode,shape]=v, floor=mode===2?2:1;

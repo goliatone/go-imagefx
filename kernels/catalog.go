@@ -18,10 +18,14 @@ func div(a, b int64) int64 {
 }
 func mod(a, b int64) int64 { return a - div(a, b)*b }
 func noise(x, y int64, seed, stream uint32) uint64 {
-	n := uint32(x)*0x1F123BB5 + uint32(y)*0x5F356495 + seed + stream*0x9E3779B9
+	return uint64(noise32(x, y, seed, stream))
+}
+
+func noise32(x, y int64, seed, stream uint32) uint32 {
+	n := uint32(x&math.MaxUint32)*0x1F123BB5 + uint32(y&math.MaxUint32)*0x5F356495 + seed + stream*0x9E3779B9
 	n = (n ^ (n >> 16)) * 0x45D9F3B
 	n = (n ^ (n >> 16)) * 0x45D9F3B
-	return uint64(n ^ (n >> 16))
+	return n ^ (n >> 16)
 }
 
 // highlightCutoff compensates for overlapping candidates so that increasing
@@ -165,8 +169,10 @@ func applyCatalog(r fx.Request, p fx.Plan, check func() error) error {
 		return bayer(r, p, check)
 	}
 	switch r.Operation.ID {
+	case fx.Stipple:
+		return stipple(r, check)
 	case fx.Halftone, fx.ColorScreen:
-		if r.Operation.ID == fx.Halftone && r.Operation.Version == 2 {
+		if r.Operation.ID == fx.Halftone && r.Operation.Version >= 2 && r.Operation.Version <= 5 {
 			return customScreen(r, p, check)
 		}
 		return screen(r, p, check)
@@ -221,10 +227,6 @@ func applyCatalog(r fx.Request, p fx.Plan, check func() error) error {
 	type family struct{ nx, ny, phase int64 }
 	families := []family{}
 	var pitch, diameter int64
-	var dotSizes [256]int64
-	var stippleNoiseA, stippleNoiseB []uint32
-	stippleNoiseY := int64(-1 << 63)
-	stippleNoiseChunk := int64(-1)
 	if r.Operation.ID == fx.Hatch {
 		pitch = int64(max(2, half(v[3]*c.DPI/25.4)))
 		diameter = int64(min(int(pitch/2), max(1, half(v[4]*c.DPI/25.4))))
@@ -235,43 +237,11 @@ func applyCatalog(r fx.Request, p fx.Plan, check func() error) error {
 			families = append(families, family{nx, ny, mod(nx*mod(c.OriginX, pitch*1e6)+ny*mod(c.OriginY, pitch*1e6), pitch*1e6)})
 		}
 	}
-	if r.Operation.ID == fx.Stipple {
-		pitch = int64(max(2, half(v[4]*c.DPI/25.4)))
-		diameter = int64(min(int(pitch/2), max(1, half(v[1]*c.DPI/25.4))))
-
-		if r.Operation.Version >= 5 && diameter == 2 && f.Width >= 512 {
-			stippleNoiseA = make([]uint32, 513)
-			stippleNoiseB = make([]uint32, 513)
-		}
-
-		if r.Operation.Version >= 2 {
-			// A per-request lookup bounds per-pixel work and computes the same
-			// rounded, tone-dependent diameter using integer arithmetic.
-			for tone := range dotSizes {
-				weight := uint64(tone) * uint64(v[0])
-				lo, hi := int64(0), diameter
-				for lo < hi {
-					mid := (lo + hi) / 2
-					if 4*uint64(diameter*diameter)*weight >= uint64((2*mid+1)*(2*mid+1))*25500 {
-						lo = mid + 1
-					} else {
-						hi = mid
-					}
-				}
-				dotSizes[tone] = lo
-			}
-		}
-	}
 	for y := uint32(0); y < f.Height; y++ {
 		if e := check(); e != nil {
 			return e
 		}
 		for x := uint32(0); x < f.Width; x++ {
-			if r.Operation.ID == fx.Stipple && r.Operation.Version >= 2 && x > 0 && x%4096 == 0 {
-				if e := check(); e != nil {
-					return e
-				}
-			}
 			i := int(y*f.Stride + x*f.Format.Channels())
 			b := f.Pixels[i:]
 			active := len(f.Support) == 0 || f.Support[y*f.SupportStride+x] != 0
@@ -343,72 +313,6 @@ func applyCatalog(r fx.Request, p fx.Plan, check func() error) error {
 				if clear {
 					b[0] = 255
 				}
-			case fx.Stipple:
-				xx, yy := int64(x)+int64(c.OriginX), int64(y)+int64(c.OriginY)
-				cx, cy := div(xx, pitch), div(yy, pitch)
-				lx, ly := mod(xx, pitch), mod(yy, pitch)
-				seed := uint32(v[3])
-				dx0, dy0 := int64(noise(cx, cy, seed, 1)%uint64(pitch-diameter+1)), int64(noise(cx, cy, seed, 2)%uint64(pitch-diameter+1))
-				dx, dy := 2*(lx-dx0)-(diameter-1), 2*(ly-dy0)-(diameter-1)
-				dot := lx >= dx0 && lx < dx0+diameter && ly >= dy0 && ly < dy0+diameter && dx*dx+dy*dy <= diameter*diameter
-				clear := b[0] == 255 || (dot && noise(cx, cy, seed, 0)*255*100 < uint64(b[0])*uint64(v[0])*(1<<32))
-				if r.Operation.Version >= 2 {
-					actual := dotSizes[b[0]]
-					// The center is fixed for the maximum diameter, independent of
-					// input tone; smaller openings are nested in larger ones.
-					ox := int64(noise(cx, cy, seed, 1) % uint64(pitch-diameter+1))
-					oy := int64(noise(cx, cy, seed, 2) % uint64(pitch-diameter+1))
-					ux, uy := 2*(lx-ox)-(diameter-1), 2*(ly-oy)-(diameter-1)
-					if r.Operation.Version >= 4 && diameter%2 == 0 {
-						// Use one fixed pixel center at every tone, and clip
-						// to the maximum-diameter box. Odd-sized dots remain
-						// visible, nested and physically bounded.
-						ux--
-						uy--
-					}
-					clear = actual > 0 && ux*ux+uy*uy <= actual*actual
-					if r.Operation.Version >= 4 {
-						clear = clear && lx >= ox && lx < ox+diameter && ly >= oy && ly < oy+diameter
-					}
-					if b[0] > 192 {
-						if r.Operation.Version == 2 {
-							clear = clear || noise(cx, cy, seed, 5)*63 < uint64(b[0]-192)*(1<<32)
-						} else if r.Operation.Version >= 5 {
-							// Rank against the actual geometry; marks remain
-							// bounded and can merge as highlights brighten.
-							if !clear && len(stippleNoiseA) != 0 && x/512 < f.Width/512 && b[0] < 255 && v[0] != 0 {
-								chunk := int64(x) / 512
-								if stippleNoiseY != yy || stippleNoiseChunk != chunk {
-									base := chunk*512 + c.OriginX - 1
-									if stippleNoiseY == yy-1 && stippleNoiseChunk == chunk {
-										stippleNoiseA, stippleNoiseB = stippleNoiseB, stippleNoiseA
-									} else {
-										for i := range stippleNoiseA {
-											stippleNoiseA[i] = uint32(noise(int64(i)+base, yy-1, seed, 5))
-										}
-									}
-									for i := range stippleNoiseB {
-										stippleNoiseB[i] = uint32(noise(int64(i)+base, yy, seed, 5))
-									}
-									stippleNoiseY, stippleNoiseChunk = yy, chunk
-								}
-								i := int(x % 512)
-								clear = highlightCoveredTwo(stippleNoiseA[i], stippleNoiseA[i+1], stippleNoiseB[i], stippleNoiseB[i+1], uint64(b[0]-192), uint64(v[0]))
-							} else {
-								clear = clear || highlightCovered(xx, yy, diameter, seed, uint64(b[0]-192), uint64(v[0]))
-							}
-						} else {
-							// Individual bounded marks can merge in highlights.
-							rank, count := highlightRank(xx, yy, diameter, seed, r.Operation.Version >= 4)
-							clear = clear || (count > 0 && rank < highlightCutoff[count][int(b[0])-192])
-						}
-					}
-				}
-				clear = (clear != (v[2] != 0)) && active
-				b[0] = 0
-				if clear {
-					b[0] = 255
-				}
 			default:
 				return fx.ErrUnsupported
 			}
@@ -416,6 +320,7 @@ func applyCatalog(r fx.Request, p fx.Plan, check func() error) error {
 	}
 	return check()
 }
+
 func bayer(r fx.Request, p fx.Plan, check func() error) error {
 	f := r.Frame
 	cell := p.CellPx

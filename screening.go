@@ -32,6 +32,12 @@ type ScreenGeometry struct {
 	WorkUnits           uint64
 }
 
+// HybridPivot is the coverage at which all marks and openings meet
+// on the same mask in progressive Hybrid screens. Asymmetric minimums move this point.
+func (g ScreenGeometry) HybridPivot() float64 {
+	return (g.FirstTone + g.LastTone) / 2
+}
+
 // ScreenDistance uses half-width units. The squared value avoids square
 // roots in the per-pixel loop. Lines are infinite except for FM stamps.
 func ScreenDistance(shape int, x, y float64) float64 {
