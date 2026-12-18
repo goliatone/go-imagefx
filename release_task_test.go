@@ -104,3 +104,66 @@ func TestReleaseCheckNativeDependencySelection(t *testing.T) {
 		})
 	}
 }
+
+func TestReleaseRejectsConcurrentChanges(t *testing.T) {
+	script, err := os.ReadFile("taskfile")
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, change := range []string{"source", "head", "branch", "changelog"} {
+		t.Run(change, func(t *testing.T) {
+			// Only synthetic inputs enter this disposable Git repository.
+			// The changelog stub always stops before any release commit.
+			cmd := exec.Command("bash", "-eu", "-c", `
+export HOME=$PWD GIT_CONFIG_NOSYSTEM=1
+mkdir bin repo snapshots
+export PATH="$PWD/bin:$PATH" TMPDIR="$PWD/snapshots" LIVE="$PWD/repo"
+cat > bin/go <<'SH'
+#!/bin/sh
+set -e
+case "$1" in
+  env) echo pkg-config ;;
+  mod) echo '{}' ;;
+  test)
+    case "$CHANGE" in
+      source) echo changed > "$LIVE/input" ;;
+      head) git -C "$LIVE" commit --quiet --allow-empty -m concurrent ;;
+      branch) git -C "$LIVE" switch --quiet -c concurrent ;;
+    esac ;;
+esac
+SH
+printf '#!/bin/sh\necho 2.3.3\n' > bin/pkg-config
+cat > bin/git-cliff <<'SH'
+#!/bin/sh
+[ "$CHANGE" = changelog ] || exit 42
+echo changed > "$LIVE/input"
+echo generated > "$4"
+SH
+chmod +x bin/*
+cd repo
+git init -q
+git config user.name fixture
+git config user.email fixture@example.invalid
+git remote add origin "$HOME/disabled"
+mkdir glyph preview
+echo 0.1.0 > .version
+echo original > input
+echo original > CHANGELOG.md
+echo 'test "$(cat input)" = original' > glyph/check-reproducible.sh
+echo 'echo verified' > preview/check-reproducible.sh
+git add .
+git commit -qm fixture
+if bash -c "$SCRIPT" ./taskfile release minor; then exit 1; fi
+test "$(cat .version)" = 0.1.0
+test "$(cat CHANGELOG.md)" = original
+for dir in "$TMPDIR"/imagefx-release.*; do test ! -d "$dir"; done
+`)
+			cmd.Dir = t.TempDir()
+			cmd.Env = []string{"PATH=" + os.Getenv("PATH"), "SCRIPT=" + string(script), "CHANGE=" + change}
+			output, err := cmd.CombinedOutput()
+			if err != nil || !strings.Contains(string(output), "verified") || !strings.Contains(string(output), "Release aborted. Branch, HEAD or working tree changed") {
+				t.Fatalf("expected successful snapshot checks and a guarded abort, got %v: %s", err, output)
+			}
+		})
+	}
+}

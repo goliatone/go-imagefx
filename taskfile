@@ -12,7 +12,7 @@ version:bump() {
 # Use the caller's native configuration when available. Otherwise install the
 # pinned encoder into the ignored package-local prefix and reuse it on later runs.
 native:prepare() {
-  local native_prefix="$PWD/tmp/go-native" pc_cmd pc_dir prefix version using_local=0
+  local native_prefix=${1:-"$PWD/tmp/go-native"} pc_cmd pc_dir prefix version using_local=0
   # go env resolves the same executable Go uses, including quoted paths and go env -w.
   pc_cmd=$(GOWORK=off go env PKG_CONFIG)
   [[ -n $pc_cmd ]] && command -v "$pc_cmd" >/dev/null || { echo "Cannot find Go's pkg-config executable: $pc_cmd" >&2; return 1; }
@@ -37,31 +37,55 @@ native:prepare() {
   version=$("$pc_cmd" --modversion zlib-ng) || { echo 'zlib-ng was not found; see codec/README.md' >&2; return 1; }
   [[ $version == 2.3.3 ]] || { echo "zlib-ng 2.3.3 is required; pkg-config selected $version" >&2; return 1; }
 }
-release:check() {
-  native:prepare
+release:verify() {
+  native:prepare "$1"
   GOWORK=off go test ./...
   sh glyph/check-reproducible.sh
   sh preview/check-reproducible.sh
 }
-release() {
-  local level=${1:-patch} tag branch
-  command -v git-cliff >/dev/null || { echo 'Install git-cliff first' >&2; return 1; }
-  git rev-parse --is-inside-work-tree >/dev/null
-  [[ -z $(git status --porcelain) ]] || { echo 'Commit all changes before releasing' >&2; return 1; }
-  [[ -z $(go mod edit -json | grep '"Replace"' || true) ]] || { echo 'Remove local module replacements before releasing' >&2; return 1; }
-  branch=$(git symbolic-ref --quiet --short HEAD) || { echo 'A branch is required' >&2; return 1; }
-  git remote get-url origin >/dev/null
-  tag="v$(version:bump "$level")"
-  git rev-parse -q --verify "refs/tags/$tag" >/dev/null && { echo "Tag $tag already exists" >&2; return 1; }
-  release:check
-  git cliff --tag "$tag" --output CHANGELOG.md
-  printf '%s\n' "${tag#v}" > .version
-  git add .version CHANGELOG.md
-  git commit -m "chore: release $tag"
-  git tag -a "$tag" -m "Release $tag"
-  git push origin "$branch"
-  git push origin "$tag"
+release:check() { release:verify "$PWD/tmp/go-native"; }
+release:guard() {
+  local status
+  status=$(git status --porcelain --untracked-files=all)
+  if [[ $(git symbolic-ref --quiet --short HEAD) != "$1" || $(git rev-parse HEAD) != "$2" || -n $status ]]; then
+    echo 'Release aborted. Branch, HEAD or working tree changed during release. Review changes before retrying.' >&2
+    return 1
+  fi
 }
+release() (
+  local level=${1:-patch} tag branch head status root=$PWD release_head
+  command -v git-cliff >/dev/null || { echo 'Install git-cliff first' >&2; return 1; }
+  branch=$(git symbolic-ref --quiet --short HEAD) || { echo 'A branch is required' >&2; return 1; }
+  head=$(git rev-parse --verify HEAD)
+  status=$(git status --porcelain --untracked-files=all)
+  [[ -z $status ]] || { echo 'Commit all changes before releasing' >&2; return 1; }
+  git remote get-url origin >/dev/null
+  # The subshell's EXIT trap runs after function locals go out of scope.
+  work=$(mktemp -d "${TMPDIR:-/tmp}/imagefx-release.XXXXXX")
+  trap 'rm -rf "$work"' EXIT
+  mkdir "$work/source"
+  git archive "$head" | tar -xf - -C "$work/source"
+  tag="v$(cd "$work/source" && version:bump "$level")"
+  git rev-parse -q --verify "refs/tags/$tag" >/dev/null && { echo "Tag $tag already exists" >&2; return 1; }
+  (
+    cd "$work/source"
+    module=$(GOWORK=off go mod edit -json)
+    [[ $module != *'"Replace"'* ]] || { echo 'Remove local module replacements before releasing' >&2; return 1; }
+    release:verify "$root/tmp/go-native"
+  )
+  release:guard "$branch" "$head"
+  git cliff --tag "$tag" --output "$work/CHANGELOG.md"
+  release:guard "$branch" "$head"
+  cp "$work/CHANGELOG.md" CHANGELOG.md
+  printf '%s\n' "${tag#v}" > .version
+  git commit --only -m "chore: release $tag" -- .version CHANGELOG.md
+  release_head=$(git rev-parse HEAD)
+  [[ $(git rev-parse "$release_head^") == "$head" ]] || { echo 'Release aborted. Release commit does not follow the validated HEAD.' >&2; return 1; }
+  release:guard "$branch" "$release_head"
+  git tag -a "$tag" "$release_head" -m "Release $tag"
+  git push origin "$release_head:refs/heads/$branch"
+  git push origin "$tag"
+)
 # Quality checks default to the released module graph.
 export GOWORK="${GOWORK:-off}"
 
