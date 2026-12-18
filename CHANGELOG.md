@@ -1,10 +1,34 @@
 # Changelog
 
+# [0.2.0](https://github.com/goliatone/go-imagefx/compare/v0.1.7...v0.2.0) - (2026-12-18)
+
+## <!-- 0 -->🚀 Features
+
+- **halftone:** Add hybrid size and density controls in v6 ([5702d38](https://github.com/goliatone/go-imagefx/commit/5702d380e1059dc164141d703553829a0cfc6229))  - (goliatone)
+
+## <!-- 1 -->🐛 Bug Fixes
+
+- **release:** Validate a pinned commit and stop on concurrent edits ([6dcefc7](https://github.com/goliatone/go-imagefx/commit/6dcefc7e0a274c5932420cdc941bd276cb02b1d5))  - (goliatone)
+
+## <!-- 16 -->➕ Add
+
+- Improvements on halftone ([8a1af71](https://github.com/goliatone/go-imagefx/commit/8a1af715d77816fafddc95853fb498bc00bfd37a))  - (goliatone)
+- Custom screens and operations ([577dde1](https://github.com/goliatone/go-imagefx/commit/577dde1a5cffb681881265ad2e1bbfdd1c600bc4))  - (goliatone)
+
+## <!-- 7 -->⚙️ Miscellaneous Tasks
+
+- Release and linters ([31cd333](https://github.com/goliatone/go-imagefx/commit/31cd33376b84020d85c8d26c2cfcf19e28fd3dd1))  - (goliatone)
+- Update tests ([fafa95f](https://github.com/goliatone/go-imagefx/commit/fafa95f98a530fe110315ce79d233d2c53c75cce))  - (goliatone)
+
 # [0.1.7](https://github.com/goliatone/go-imagefx/compare/v0.1.6...v0.1.7) - (2026-11-30)
 
 ## <!-- 16 -->➕ Add
 
 - Stipples v6 ([cf545d0](https://github.com/goliatone/go-imagefx/commit/cf545d0eb94395fa734386bece7c8efc83af8641))  - (goliatone)
+
+## <!-- 7 -->⚙️ Miscellaneous Tasks
+
+- Release v0.1.7 ([22975ca](https://github.com/goliatone/go-imagefx/commit/22975cae011e9cba763682ad2d735adeb5d95d48))  - (goliatone)
 
 # [0.1.6](https://github.com/goliatone/go-imagefx/compare/v0.1.5...v0.1.6) - (2026-11-30)
 
