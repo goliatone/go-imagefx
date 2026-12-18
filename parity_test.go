@@ -269,6 +269,11 @@ func TestCatalogResourceAndVersionBoundaries(t *testing.T) {
 				continue
 			}
 			r.Operation.Version = d.Version
+			if d.ID == fx.Halftone && d.Version == 2 {
+				// The frozen v1 vector has three slots. Keep its phase and pitch.
+				v := r.Operation.Parameters
+				r.Operation.Parameters = []float64{0, 0, 0, v[0], .6, 0, 0, 1, 0, 0, 0, 1, v[1], v[2]}
+			}
 			if _, e = fx.PlanRequest(r, l); e != nil {
 				t.Fatalf("%s: registered version %d rejected: %v", v.Name, d.Version, e)
 			}
