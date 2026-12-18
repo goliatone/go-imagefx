@@ -166,6 +166,9 @@ func applyCatalog(r fx.Request, p fx.Plan, check func() error) error {
 	}
 	switch r.Operation.ID {
 	case fx.Halftone, fx.ColorScreen:
+		if r.Operation.ID == fx.Halftone && r.Operation.Version == 2 {
+			return customScreen(r, p, check)
+		}
 		return screen(r, p, check)
 	case fx.AdaptiveThreshold, fx.Photocopy:
 		return localThreshold(r, check)
@@ -282,6 +285,9 @@ func applyCatalog(r fx.Request, p fx.Plan, check func() error) error {
 				if clear {
 					b[0] = 255
 				}
+			case fx.ChannelMixer:
+				gray := byte(half((v[0]*float64(b[0]) + v[1]*float64(b[1]) + v[2]*float64(b[2])) / (v[0] + v[1] + v[2])))
+				b[0], b[1], b[2] = gray, gray, gray
 			case fx.Palette:
 				if b[3] == 0 {
 					continue
