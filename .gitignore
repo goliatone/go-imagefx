@@ -6,3 +6,5 @@ go.work.sum
 
 # Local native encoder build used by release checks.
 /tmp/go-native/
+
+.tools/

@@ -20,6 +20,7 @@ const (
 	Woodcut           uint32 = 19
 	Grain             uint32 = 20
 	Distress          uint32 = 21
+	ChannelMixer      uint32 = 22
 )
 
 func catalogDescriptors() []Descriptor {
@@ -30,6 +31,12 @@ func catalogDescriptors() []Descriptor {
 		{Photographic, 1, "photographic", Transmission8, Transmission8, Point, []Parameter{}},
 		{Bayer4, 1, "bayer-4", Transmission8, Transmission1, Scanline, []Parameter{{"grainMm", 0.05, 2, false}}},
 		{Halftone, 1, "halftone", Transmission8, Transmission1, WholeFrame, []Parameter{{"lpi", 5, 75, false}, {"phaseStart", 0, 1, false}, {"phaseWeight", 0, 1, false}}},
+		{Halftone, 2, "halftone", Transmission8, Transmission1, WholeFrame, []Parameter{
+			{"mode", 0, 2, true}, {"shape", 0, 5, true}, {"angle", 0, 179, true}, {"lpi", 5, 75, false},
+			{"markMm", .05, 2, false}, {"minMarkMm", 0, 1, false}, {"minGapMm", 0, 1, false},
+			{"midtone", .5, 2.5, false}, {"detail", 0, 1, false}, {"grid", 0, 1, true},
+			{"variation", 0, 1, false}, {"seed", 1, 4294967295, true}, {"phaseStart", 0, 1, false}, {"phaseWeight", 0, 1, false}}},
+		{ChannelMixer, 1, "channel-mixer", RGBA8, RGBA8, Point, []Parameter{{"red", 0, 100, false}, {"green", 0, 100, false}, {"blue", 0, 100, false}}},
 		{ColorScreen, 1, "color-screen", Transmission8, Transmission8, WholeFrame, []Parameter{{"angle", 0, 179, false}, {"lpi", 5, 75, false}, {"pattern", 0, 2, true}}},
 		{AdaptiveThreshold, 1, "adaptive-threshold", Transmission8, Transmission1, Neighborhood, []Parameter{{"bias", -64, 64, true}, {"invert", 0, 1, true}, {"radiusMm", 0.1, 5, false}}},
 		{Photocopy, 1, "photocopy", Transmission8, Transmission1, Neighborhood, []Parameter{{"cutoff", 1, 254, true}, {"detail", 0, 400, true}, {"invert", 0, 1, true}, {"radiusMm", 0.1, 5, false}}},

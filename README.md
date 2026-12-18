@@ -165,7 +165,36 @@ qualification host; full workflow latency/cache checks remain an integration gat
 
 ## Repeatable checks
 
-From the module root (supply native dependencies and `PKG_CONFIG_PATH` as described in [codec/README.md](codec/README.md)):
+Run `./taskfile go:quality:check` for the source-read-only gate: baseline
+regression tests, formatting, Go tests, race tests, lint, vulnerability and gosec
+scans, and GoHawk. The `go:quality:all` task first applies `gofmt` and `go fix`
+and runs strict lint and gosec checks; review its changes. Individual tasks include
+`go:test`, `go:race`, `go:vet`, `go:lint`, `go:security:all`, and `go:gohawk`.
+Package patterns can scope individual checks; the baseline gate checks the whole
+module. `go:lint:new` uses `origin/main` by default (`GO_LINT_NEW_FROM_REV` can
+override it). The gate defaults to `GOWORK=off`; set `GOWORK` explicitly to use
+a workspace.
+
+Quality tasks prepare zlib-ng using the same selection and pinned local build as
+`release:check`; the other native dependencies must be installed as described in
+[codec/README.md](codec/README.md). The first local build requires network access,
+CMake and a C compiler. CI also builds pinned libheif 1.23.7 with libde265
+rather than relying on Ubuntu’s older system package. Pinned Go tools are installed into `.tools/bin` when needed;
+`./taskfile go:tools:all` installs them in advance. Baseline comparisons require
+Python 3 and Go, and govulncheck requires access to the Go vulnerability database.
+
+Lint and gosec baselines record existing findings in `ops/quality/baselines`.
+They compare the flagged source, enclosing statement, and control-flow context,
+retaining occurrence counts and allowing complexity to decrease but not increase
+beyond the recorded value. Security identities also include preceding statements
+in enclosing blocks; changing that earlier code requires baseline review. Identical statements in one function are guarded by
+a fingerprint of the function body; changing that function requires review and
+a baseline refresh. After
+reviewing intentional changes or cleanup, refresh them with
+`./taskfile go:baseline:update:all`. Strict `go:lint` and `go:security:gosec`
+report the full backlog.
+
+Additional checks from the module root:
 
 ```sh
 go test -race ./...

@@ -3,6 +3,10 @@ import {operations} from './operations.mjs';
 export const HEADER=112, MAX_PIXELS=40_000_000, MAX_BUFFER=256*1024*1024;
 export const MAX_WIRE=MAX_BUFFER+128+256;
 export class ImageFXError extends Error {constructor(code,message){super(message);this.name='ImageFXError';this.code=code;}}
+const parameter=(key,reason)=>{
+ const error=new ImageFXError('invalid','parameter '+key+': '+reason);
+ error.field=key; throw error;
+};
 const fail=(code,message)=>{throw new ImageFXError(code,message);};
 const integer=(n,min,max)=>Number.isSafeInteger(n)&&n>=min&&n<=max;
 const finitePositive=n=>typeof n==='number'&&Number.isFinite(n)&&n>0;
@@ -21,14 +25,44 @@ export function plan(request,maxWorkingBytes=2*1024**3){
  const {operation,frame:f,context:c}=request;frameCheck(f);
  const d=operations.find(d=>d.ID===operation.id&&d.Version===operation.version);if(!d)fail('unsupported','operation');
  const v=operation.parameters;if(f.format!==d.Input||!Array.isArray(v)||v.length!==d.Parameters.length)fail('invalid','operation input');
- for(let i=0;i<v.length;i++){const p=d.Parameters[i],n=v[i];if(typeof n!=='number'||!Number.isFinite(n)||n<p.Min||n>p.Max||(p.Integer&&!Number.isInteger(n)))fail('invalid','parameter '+p.Name);}
+ for(let i=0;i<v.length;i++){const p=d.Parameters[i],n=v[i];if(typeof n!=='number'||!Number.isFinite(n)||n<p.Min||n>p.Max||(p.Integer&&!Number.isInteger(n)))parameter(p.Name,'value outside descriptor bounds');}
  const {dpi,widthMM,heightMM,originX=0,originY=0,seed=0n,channel=0,pass=0}=c;
  if(![dpi,widthMM,heightMM].every(finitePositive)||dpi>9600||!integer(originX,-Number.MAX_SAFE_INTEGER,Number.MAX_SAFE_INTEGER)||!integer(originY,-Number.MAX_SAFE_INTEGER,Number.MAX_SAFE_INTEGER)||!integer(channel,0,0xffffffff)||!integer(pass,0,0xffffffff)||typeof seed!=='bigint'||seed<0n||seed>0xffffffffffffffffn)fail('invalid','physical context');
  const id=operation.id;let cellPx=1,scratch=0;
  if(([2,8,11,12,17,18,19].includes(id)||(id===1&&operation.version>=3))&&(originX!==0||originY!==0))fail('invalid','full-frame origin required');
  if(id===3&&v[0]>=v[2]||id===4&&(v[2]>v[1]||v[1]>v[0])||id===13&&v[4]>v[3]/2||id===14&&v[1]>v[4]/2)fail('invalid','parameter relationship');
  if([2,8].includes(id)){cellPx=Math.max(1,Math.floor(v[0]*dpi/25.4+.5));scratch+=Math.ceil(f.width/cellPx)*36;}
- if([9,10].includes(id)){
+ if(id===22&&v[0]+v[1]+v[2]===0)parameter('red','positive mixer weight required');
+ if(id===9&&operation.version===2){
+  if(originX!==0||originY!==0)fail('invalid','full-frame origin required');
+  if(v[13]<=0||v[12]+v[13]>1+1e-12)parameter('phaseWeight','invalid exposure interval');
+  const [mode,shape]=v, floor=mode===2?2:1;
+  const m=Math.max(floor,Math.ceil(v[5]*dpi/25.4)),gap=Math.max(floor,Math.ceil(v[6]*dpi/25.4));
+  const envelope=[m,2*m,m,Math.ceil(m*Math.SQRT2),3*m,m][shape];
+  scratch=f.width*f.height*3+f.width*32+256*1024;
+  if(mode===1){
+   cellPx=Math.floor(v[4]*dpi/25.4+.5);
+   if(cellPx<envelope||cellPx<gap)parameter('markMm','stamp too small');
+  }else{
+   const raw=dpi/v[3];cellPx=even(raw);
+   if(raw<4||raw>256||cellPx<envelope+gap)parameter('lpi','screen period');
+   if(shape===5){
+    if(m+gap>=cellPx)parameter('lpi','no growth interval');
+   }else{
+    const distance=(x,y)=>[x*x+y*y,x*x+4*y*y,Math.max(x*x,y*y),(x+y)**2,Math.max(x*x,y*y,9*Math.min(x*x,y*y))][shape];
+    const edge=cellPx-gap,high=distance(edge,edge);
+    let first=0,last=0;
+    for(let y=0;y<cellPx;y++)for(let x=0;x<cellPx;x++){
+     const d=distance(Math.abs(2*x+1-cellPx),Math.abs(2*y+1-cellPx));
+     if(d<=envelope**2)first++;
+     if(d<high)last++;
+    }
+    if(shape===2)last=cellPx*cellPx-gap*gap;
+    if(Math.max(1,first)>=Math.min(cellPx*cellPx-1,last))parameter('lpi','no growth interval');
+   }
+   scratch+=cellPx*cellPx*64;
+  }
+ }else if([9,10].includes(id)){
   const continuous=id===10&&v[2]===0,lpi=id===9?v[0]:v[1];if(!continuous){if(dpi/lpi<4||dpi/lpi>256)fail('invalid','screen cells');cellPx=even(dpi/lpi);}
   if(id===9&&v[2]<=0)fail('invalid','phase weight');scratch=f.pixels.byteLength*3+cellPx*cellPx*24;
   if(id===10&&!continuous&&v[0]!==0){const a=v[0]*Math.PI/180,co=Math.cos(a),si=Math.sin(a),w=f.width,h=f.height;const rw=Math.ceil(Math.abs(w*co)+Math.abs(h*si))+2,rh=Math.ceil(Math.abs(h*co)+Math.abs(w*si))+2,ww=Math.ceil(Math.abs(rw*co)+Math.abs(rh*si))+2,hh=Math.ceil(Math.abs(rh*co)+Math.abs(rw*si))+2;if(rw*rh+ww*hh>200_000_000)fail('budget','screen expansion');scratch+=2*rw*rh+ww*hh;}

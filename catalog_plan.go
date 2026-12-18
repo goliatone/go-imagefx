@@ -26,7 +26,17 @@ func planCatalog(r Request, p *Plan) error {
 		if v[2] > v[1] || v[1] > v[0] {
 			return ErrInvalid
 		}
+	case ChannelMixer:
+		if v[0]+v[1]+v[2] == 0 {
+			return &ParameterError{"red", "Set at least one positive mixer weight."}
+		}
 	case Halftone, ColorScreen:
+		if r.Operation.ID == Halftone && r.Operation.Version == 2 {
+			if e := full(); e != nil {
+				return e
+			}
+			return planScreen(r, p)
+		}
 		continuous := r.Operation.ID == ColorScreen && v[2] == 0
 		lpi := v[0]
 		if r.Operation.ID == ColorScreen {

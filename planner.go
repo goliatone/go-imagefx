@@ -19,6 +19,7 @@ type Request struct {
 	Context   Context
 }
 type Plan struct {
+	Screen                              ScreenGeometry
 	Descriptor                          Descriptor
 	CellPx                              uint32
 	EffectiveGrainMM                    float64
@@ -79,7 +80,7 @@ func planRequest(r Request, l Limits) (Plan, error) {
 	for i, p := range d.Parameters {
 		v := r.Operation.Parameters[i]
 		if !finite(v) || v < p.Min || v > p.Max || (p.Integer && v != math.Trunc(v)) {
-			return Plan{}, fmt.Errorf("%w: parameter %s", ErrInvalid, p.Name)
+			return Plan{}, &ParameterError{p.Name, "value outside descriptor bounds"}
 		}
 	}
 	c := r.Context

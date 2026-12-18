@@ -11,7 +11,7 @@ version:bump() {
 }
 # Use the caller's native configuration when available. Otherwise install the
 # pinned encoder into the ignored package-local prefix and reuse it on later runs.
-release:check() {
+native:prepare() {
   local native_prefix="$PWD/tmp/go-native" pc_cmd pc_dir prefix version using_local=0
   # go env resolves the same executable Go uses, including quoted paths and go env -w.
   pc_cmd=$(GOWORK=off go env PKG_CONFIG)
@@ -36,6 +36,9 @@ release:check() {
   fi
   version=$("$pc_cmd" --modversion zlib-ng) || { echo 'zlib-ng was not found; see codec/README.md' >&2; return 1; }
   [[ $version == 2.3.3 ]] || { echo "zlib-ng 2.3.3 is required; pkg-config selected $version" >&2; return 1; }
+}
+release:check() {
+  native:prepare
   GOWORK=off go test ./...
   sh glyph/check-reproducible.sh
   sh preview/check-reproducible.sh
@@ -59,8 +62,71 @@ release() {
   git push origin "$branch"
   git push origin "$tag"
 }
+# Quality checks default to the released module graph.
+export GOWORK="${GOWORK:-off}"
+
+# Tool versions match go-admin's quality suite. Install missing versions locally.
+GOVULNCHECK_VERSION=${GO_GOVULNCHECK_VERSION:-v1.8.0}
+GOSEC_VERSION=${GO_GOSEC_VERSION:-v2.29.1-0.20261015133444-707f2271f665}
+GOHAWK_VERSION=${GO_GOHAWK_VERSION:-v0.7.1}
+
+tool:ensure() {
+  local name=$1 target=$2 candidate bin_dir
+  bin_dir="${GO_QUALITY_BIN_DIR:-$PWD/.tools/bin}"
+  for candidate in "$bin_dir/$name" "$(command -v "$name" || true)" "$(go env GOPATH)/bin/$name"; do
+    [[ -x "$candidate" ]] || continue
+    if [[ $name == golangci-lint ]]; then
+      local version=${target##*@}
+      "$candidate" version | grep -q "version ${version#v}" && { printf '%s\n' "$candidate"; return; }
+    elif go version -m "$candidate" | awk -v pkg="${target%@*}" -v ver="${target##*@}" '$1 == "path" { p = ($2 == pkg) } $1 == "mod" { v = ($3 == ver) } END { exit !(p && v) }'; then
+      printf '%s\n' "$candidate"; return
+    fi
+  done
+  mkdir -p "$bin_dir"
+  echo "Installing $name ($target) into $bin_dir" >&2
+  GOBIN="$bin_dir" GOTOOLCHAIN="${GO_TOOLCHAIN:-local}" go install "$target" || return 1
+  printf '%s\n' "$bin_dir/$name"
+}
+tool:lint() { local version; version=$(cat .golangci-lint-version); tool:ensure golangci-lint "github.com/golangci/golangci-lint/v2/cmd/golangci-lint@$version"; }
+tool:vuln() { tool:ensure govulncheck "golang.org/x/vuln/cmd/govulncheck@$GOVULNCHECK_VERSION"; }
+tool:gosec() { tool:ensure gosec "github.com/securego/gosec/v2/cmd/gosec@$GOSEC_VERSION"; }
+tool:gohawk() { tool:ensure gohawk "github.com/kojah/gohawk@$GOHAWK_VERSION"; }
+go:tools:all() { tool:lint; tool:vuln; tool:gosec; tool:gohawk; }
+go:fmt() { while IFS= read -r -d '' file; do gofmt -w "$file"; done < <(find . \( -name .git -o -name .tools -o -name tmp \) -prune -o -name '*.go' -type f -print0); }
+go:fmt:check() {
+  local output
+  output=$(find . \( -name .git -o -name .tools -o -name tmp \) -prune -o -name '*.go' -type f -exec gofmt -l {} +)
+  [[ -z $output ]] || { printf 'Go files needing formatting:\n%s\n' "$output" >&2; return 1; }
+}
+go:fix() { go fix "${@:-./...}"; }
+go:test() { go test "${@:-./...}"; }
+go:race() { go test -race -count=1 "${@:-./...}"; }
+go:cover() { go test -coverprofile="${GO_COVERPROFILE:-coverage.out}" "${@:-./...}"; go tool cover -func "${GO_COVERPROFILE:-coverage.out}"; }
+go:vet() { go vet "${@:-./...}"; }
+go:lint() { local bin; bin=$(tool:lint); "$bin" run "${@:-./...}"; }
+go:lint:baseline() { local bin; bin=$(tool:lint); python3 tools/quality/baseline.py check golangci-lint "$bin"; }
+go:lint:fix() { local bin; bin=$(tool:lint); "$bin" run --fix "${@:-./...}"; }
+go:lint:new() { local bin; bin=$(tool:lint); "$bin" run --new-from-rev="${GO_LINT_NEW_FROM_REV:-origin/main}" --whole-files "${@:-./...}"; }
+go:lint:report() { local bin; bin=$(tool:lint); "$bin" run --issues-exit-code=0 "${@:-./...}"; }
+go:security:govulncheck() { local bin; bin=$(tool:vuln); "$bin" "${@:-./...}"; }
+go:security:gosec() { local bin; bin=$(tool:gosec); "$bin" "${@:-./...}"; }
+go:security:gosec:baseline() { local bin; bin=$(tool:gosec); python3 tools/quality/baseline.py check gosec "$bin"; }
+go:baseline:update:all() { local bin; bin=$(tool:lint); python3 tools/quality/baseline.py update golangci-lint "$bin"; bin=$(tool:gosec); python3 tools/quality/baseline.py update gosec "$bin"; }
+go:security:all() { go:security:govulncheck "$@"; go:security:gosec "$@"; }
+go:gohawk() { local bin; bin=$(tool:gohawk); "$bin" "${@:-./...}"; }
+go:quality:pr() { native:prepare; go:fmt:check; go:test "$@"; go:lint:new "$@"; }
+# CI uses the read-only gate; the all task also applies Go's automated fixes.
+go:quality:check() {
+  if (( $# )); then echo "go:quality:check requires full repository scope" >&2; return 2; fi
+  native:prepare
+  PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tools/quality -p 'test_*.py'; go:fmt:check; go:test; go:race; go:lint:baseline; go:security:govulncheck; go:security:gosec:baseline; go:gohawk
+}
+go:quality:all() { native:prepare; go:fmt; go:fix "$@"; go:fmt:check; go:test "$@"; go:race "$@"; go:lint "$@"; go:security:all "$@"; go:gohawk "$@"; }
+go:all() { go:quality:all "$@"; }
 case "${1:-help}" in
-  version:get|version:bump|release:check|release) task=$1; shift; "$task" "$@";;
-  help|-h|--help) echo 'Usage: ./taskfile {version:get|version:bump [patch|minor|major]|release:check|release [patch|minor|major]}' ;;
+  version:get|version:bump|release:check|release|go:tools:all|go:fmt|go:fmt:check) task=$1; shift; "$task" "$@";;
+  go:fix|go:test|go:race|go:cover|go:vet|go:lint|go:lint:baseline|go:lint:fix|go:lint:new|go:lint:report|go:security:govulncheck|go:security:gosec|go:security:gosec:baseline|go:security:all|go:baseline:update:all|go:gohawk) task=$1; shift; native:prepare; "$task" "$@";;
+  go:quality:pr|go:quality:check|go:quality:all|go:all) task=$1; shift; "$task" "$@";;
+  help|-h|--help) echo 'Usage: ./taskfile {version:get|version:bump|release:check|release|go:tools:all|go:fmt|go:fmt:check|go:fix|go:test|go:race|go:cover|go:vet|go:lint|go:lint:baseline|go:lint:fix|go:lint:new|go:lint:report|go:security:govulncheck|go:security:gosec|go:security:gosec:baseline|go:security:all|go:baseline:update:all|go:gohawk|go:quality:pr|go:quality:check|go:quality:all|go:all} [args...]';;
   *) echo "Unknown task: $1" >&2; exit 2;;
 esac

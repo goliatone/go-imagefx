@@ -41,7 +41,9 @@ func main() {
 	} else if *engine != "native" {
 		panic("unknown engine")
 	}
-	if *stripeBytes > 0 {executor=fx.Striped{Executor:executor,MaxBytes:*stripeBytes,Limits:fx.DefaultLimits()}}
+	if *stripeBytes > 0 {
+		executor = fx.Striped{Executor: executor, MaxBytes: *stripeBytes, Limits: fx.DefaultLimits()}
+	}
 	requests := make([]fx.Request, *concurrency)
 	for i := range requests {
 		w, h := uint32(*width), uint32(*height)
